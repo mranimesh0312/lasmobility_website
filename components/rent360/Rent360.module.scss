@@ -1147,3 +1147,163 @@ $stage-max: 660px;
     transition: none;
   }
 }
+
+// ---------- journey: scroll-driven layout ----------
+// Overrides the layout above. Vertical scrolling is the only control: no
+// sideways carousel on phones, no step-by-step clicking needed on desktop.
+
+// Phones and tablets: the 3D stage stays pinned; steps are a column of cards.
+@media (max-width: 991px) {
+  .track {
+    display: grid;
+    gap: $spacing-4;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .panel {
+    flex: none;
+  }
+
+  .panelCopy {
+    order: -1;
+  }
+
+  .screen {
+    flex: none;
+  }
+}
+
+// Desktop: the journey pins for its whole length. Rail | 3D stage with the
+// step copy under it | the step's product screen at its natural height.
+@media (min-width: 992px) {
+  .journey {
+    display: block;
+    height: calc(12 * 46vh + 100vh);
+  }
+
+  .journeyPin {
+    --card-w: 368px;
+    --stage-h: clamp(260px, calc(100vh - var(--site-header-h, 69px) - 330px), 620px);
+    position: sticky;
+    top: var(--site-header-h, 69px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: $spacing-10;
+    height: calc(100vh - var(--site-header-h, 69px));
+    padding: $spacing-5 0;
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .stageCol {
+    align-self: stretch;
+    align-items: start;
+    height: 100%;
+  }
+
+  .stage3d {
+    --rental-stage-shift: 0;
+    width: calc(100% - var(--card-w) - #{$spacing-8});
+    height: var(--stage-h);
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  .track {
+    height: 100%;
+  }
+
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--card-w);
+    column-gap: $spacing-8;
+    align-items: start;
+    height: 100%;
+  }
+
+  .screen {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    width: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    pointer-events: auto;
+
+    > div,
+    .panel & > div {
+      position: static;
+      width: 100%;
+      min-height: 0;
+      max-height: none;
+      border: 1px solid var(--border);
+      transform: none;
+      box-shadow: 0 30px 70px rgb(var(--black-rgb) / 0.35);
+    }
+  }
+
+  .panelCopy {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $spacing-3;
+    margin-top: calc(var(--stage-h) + #{$spacing-5});
+    padding: 0;
+
+    h3 {
+      font-size: clamp(1.8rem, 2.3vw, 2.5rem);
+    }
+
+    .panelBody {
+      max-width: 44rem;
+      font-size: 1rem;
+    }
+
+    // The details as one compact line of points.
+    .ticks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 $spacing-5;
+
+      li {
+        padding: 5px 0 5px 22px;
+        border: 0;
+        font-size: 13.5px;
+
+        &::before {
+          top: 14px;
+        }
+
+        &:last-child {
+          border: 0;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 1200px) {
+  .journeyPin {
+    --card-w: 384px;
+    grid-template-columns: 236px minmax(0, 1fr);
+  }
+
+  .rail {
+    position: relative;
+    top: auto;
+    display: flex;
+  }
+}
+
+@media (min-width: 992px) and (max-height: 800px) {
+  .panelCopy .ticks {
+    display: none;
+  }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./las-tokens.scss";
 import Navbar from "@/components/Navbar";
@@ -21,9 +22,11 @@ const display = Bricolage_Grotesque({
 });
 
 // Data labels: plates, readings, step numbers.
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const mono = localFont({
+  // JetBrains Mono (SIL Open Font License), latin subset, variable weight.
+  // Self-hosted: fetching it from Google at build time failed intermittently.
+  src: "./fonts/JetBrainsMono-latin.woff2",
+  weight: "400 500",
   variable: "--font-mono",
   display: "swap",
 });

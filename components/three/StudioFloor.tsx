@@ -92,8 +92,8 @@ export default function StudioFloor({ tier, opacity, radius = 34, color = PALETT
             transparent
             alphaMap={fade}
             depthWrite={false}
-            blur={[280, 70]}
-            resolution={1024}
+            blur={[200, 50]}
+            resolution={512}
             mixBlur={0.9}
             mixStrength={9}
             mixContrast={1}

@@ -62,7 +62,7 @@ export default function RentalStage({ step, className }: { step: number; classNa
         label={`3D scene, step ${s + 1} of ${RENTAL_STEPS}: ${SCENES[s]}`}
         camera={{ position: [9, 2.4, 6], fov: 30 }}
         continuous={!reduced}
-        maxTier="high"
+        maxTier="medium"
         onTier={setTier}
       >
         <RentalScene step={s} tier={tier} reduced={reduced} flash={flash} shift={shift} />

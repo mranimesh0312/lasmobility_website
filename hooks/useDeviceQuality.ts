@@ -12,6 +12,7 @@ export interface DeviceCapabilities {
 }
 
 const SOFTWARE_RENDERERS = /swiftshader|llvmpipe|software|basic render/i;
+const DEDICATED_GPU = /nvidia|geforce|quadro|radeon\s*(\(tm\)\s*)?(rx|pro)|intel\(r\) arc|apple m\d|apple gpu/i;
 
 function probe(): DeviceCapabilities {
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
@@ -34,9 +35,11 @@ function probe(): DeviceCapabilities {
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
   const narrow = window.innerWidth < 768;
 
-  let tier: QualityTier = "high";
+  // The high tier (reflections, bloom) is for dedicated graphics only: on
+  // integrated chips it made scrolling stutter, however many CPU cores there are.
+  let tier: QualityTier = "medium";
   if (!webgl || SOFTWARE_RENDERERS.test(renderer) || cores <= 2 || memory <= 2) tier = "low";
-  else if (coarsePointer || narrow || cores <= 4 || memory <= 4) tier = "medium";
+  else if (!coarsePointer && !narrow && cores > 4 && memory > 4 && DEDICATED_GPU.test(renderer)) tier = "high";
 
   // Manual override for QA and support: ?quality=low|medium|high
   const forced = new URLSearchParams(window.location.search).get("quality");
@@ -46,8 +49,8 @@ function probe(): DeviceCapabilities {
 }
 
 /**
- * GPU-aware quality tier. `high` gets postprocessing, reflections and DPR up
- * to 2; `medium` bloom-free with DPR 1.5; `low` (software GL, weak devices)
+ * GPU-aware quality tier. `high` (dedicated graphics) gets postprocessing,
+ * reflections and DPR up to 1.5; `medium` bloom-free with DPR 1.25; `low` (software GL, weak devices)
  * renders a minimal scene at DPR 1. PerformanceMonitor can lower it further.
  */
 export function useDeviceQuality(): DeviceCapabilities {
@@ -67,6 +70,6 @@ export function useDeviceQuality(): DeviceCapabilities {
 
 export const DPR_BY_TIER: Record<QualityTier, [number, number]> = {
   low: [1, 1],
-  medium: [1, 1.5],
-  high: [1, 2],
+  medium: [1, 1.25],
+  high: [1, 1.5],
 };
