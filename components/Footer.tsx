@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MapPin, Instagram, Linkedin, ArrowRight } from "lucide-react";
+import { Mail, MapPin, Phone, Instagram, Linkedin, ArrowRight } from "lucide-react";
 import ThemeLogo from "@/components/ThemeLogo";
+import { COMPANY } from "@/data/company";
 
 const platform = [
   { href: "/features",       label: "Features" },
+  { href: "/rent360",        label: "Rent360" },
   { href: "/solutions",      label: "Solutions" },
   { href: "/industries",     label: "Industries" },
   { href: "/ai-intelligence",label: "AI Intelligence" },
@@ -29,12 +31,12 @@ const features = [
 
 const socialLinks = [
   {
-    href: "https://www.instagram.com/lasmobility?igsh=MWptcjhza25udmgzbw%3D%3D&utm_source=qr",
+    href: COMPANY.instagram,
     label: "Instagram",
     icon: Instagram
   },
   {
-    href: "https://www.linkedin.com/company/lasmobility/",
+    href: COMPANY.linkedin,
     label: "LinkedIn",
     icon: Linkedin
   }
@@ -59,17 +61,29 @@ export default function Footer() {
             </p>
             <div className="mt-6 space-y-3">
               <a
-                href="mailto:support@lasmobility.com"
+                href={COMPANY.phoneHref}
+                className="flex items-center gap-2 text-sm transition hover:opacity-80"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                <Phone className="h-4 w-4 shrink-0" style={{ color: "var(--accent-text)" }} />
+                {COMPANY.phone}
+              </a>
+              <a
+                href={COMPANY.emailHref}
                 className="flex items-center gap-2 text-sm transition hover:opacity-80"
                 style={{ color: "var(--text-secondary)" }}
               >
                 <Mail className="h-4 w-4 shrink-0" style={{ color: "var(--accent-text)" }} />
-                support@lasmobility.com
+                {COMPANY.email}
               </a>
-              <div className="flex items-center gap-2 text-sm" style={{ color: "var(--text-secondary)" }}>
-                <MapPin className="h-4 w-4 shrink-0" style={{ color: "var(--accent-text)" }} />
-                Built for modern fleet teams worldwide
-              </div>
+              <address className="flex items-start gap-2 text-sm not-italic leading-6" style={{ color: "var(--text-secondary)" }}>
+                <MapPin className="mt-1 h-4 w-4 shrink-0" style={{ color: "var(--accent-text)" }} />
+                <span>
+                  {COMPANY.legalName}
+                  <br />
+                  {COMPANY.addressLines[0]}, {COMPANY.addressLines[1]}, {COMPANY.addressLines[2]}
+                </span>
+              </address>
             </div>
             <div className="mt-6 flex items-center gap-3">
               {socialLinks.map(({ href, label, icon: Icon }) => (
@@ -169,8 +183,8 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t px-4 py-5 sm:px-6 lg:px-8" style={{ borderColor: "var(--border)" }}>
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-sm sm:flex-row" style={{ color: "var(--text-muted)" }}>
-          <p>&copy; {new Date().getFullYear()} LAS Mobility. All rights reserved.</p>
-          <p>AI-Powered Fleet Intelligence Platform</p>
+          <p>&copy; {new Date().getFullYear()} {COMPANY.legalName} All rights reserved.</p>
+          <p>{COMPANY.brandLine}</p>
         </div>
       </div>
     </footer>

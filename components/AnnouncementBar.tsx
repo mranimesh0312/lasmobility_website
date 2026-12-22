@@ -7,6 +7,7 @@ import { X, Zap } from "lucide-react";
 const STORAGE_KEY = "las_announcement_dismissed_v2";
 
 const MESSAGES = [
+  "New: Rent360 — AI-Powered Rental & Leasing Management. Every Rental. One Connected Journey.",
   "AI-Enabled Fleet Intelligence Platform for Smarter Mobility Operations",
   "Real-Time GPS Vehicle Monitoring — Track Every Asset, Anywhere",
   "Smart Fleet Safety Analytics — Reduce Risk Across Your Fleet",
@@ -19,6 +20,10 @@ const MESSAGES = [
 ];
 
 const ROTATE_INTERVAL = 4000; // ms per message
+
+// Phone ticker: about 35 px a second (a 12 px character is ~6.5 px wide).
+const TICKER_TEXT = MESSAGES.join("  •  ");
+const TICKER_SECONDS = Math.round(TICKER_TEXT.length * 0.19);
 
 export default function AnnouncementBar() {
   const [visible, setVisible] = useState(false); // start hidden to avoid SSR flicker
@@ -107,15 +112,17 @@ export default function AnnouncementBar() {
                 </AnimatePresence>
               </div>
 
-              {/* Mobile: marquee of all messages */}
+              {/* Mobile: a slow, seamless ticker. Two copies of the line slide left by
+                  one copy's width, at a steady reading pace however long the line is. */}
               <div className="relative flex flex-1 overflow-hidden sm:hidden" style={{ height: "1.1rem" }}>
                 <motion.p
-                  className="absolute whitespace-nowrap text-xs font-semibold tracking-wide"
+                  className="absolute left-0 top-0 flex whitespace-nowrap text-xs font-semibold tracking-wide"
                   style={{ color: "var(--accent-text)" }}
-                  animate={{ x: ["100%", "-100%"] }}
-                  transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+                  animate={{ x: ["0%", "-50%"] }}
+                  transition={{ duration: TICKER_SECONDS, repeat: Infinity, ease: "linear" }}
                 >
-                  {MESSAGES.join("  •  ")}
+                  <span className="pr-8">{TICKER_TEXT}</span>
+                  <span className="pr-8" aria-hidden="true">{TICKER_TEXT}</span>
                 </motion.p>
               </div>
 

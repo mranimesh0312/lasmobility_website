@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 const routes = [
   "",
   "/features",
+  "/rent360",
   "/solutions",
   "/industries",
   "/ai-intelligence",

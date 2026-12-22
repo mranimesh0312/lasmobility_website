@@ -1,6 +1,7 @@
 @use "../../styles/las/variables" as *;
 @use "../../styles/las/mixins" as *;
 @use "../../styles/site/motion" as *;
+@use "../../styles/site/type" as *;
 
 // Phones, tablets and reduced-motion: a purpose-built layout, not a shrunken
 // desktop story. Nothing here pins or scrubs, and only the product-screen
@@ -32,40 +33,135 @@ $gutter: $spacing-4;
 }
 
 // ---------- hero ----------
+// Real footage fills the top of the screen and fades into the stage; the
+// headline sits low, in thumb reach, over the fade.
 .hero {
-  @extend %wrap;
-  display: grid;
-  gap: $spacing-6;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   // The sticky header already sits above this section in the flow.
-  padding-top: $spacing-6;
-  padding-bottom: $spacing-6;
+  min-height: calc(100svh - var(--site-header-h, 100px));
+  overflow: hidden;
 
   @include respond-up("md") {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    column-gap: $spacing-8;
-    padding-top: $spacing-10;
+    justify-content: center;
+    min-height: min(calc(100svh - var(--site-header-h, 100px)), 860px);
+  }
+}
+
+.reel {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: min(74%, 125vw);
+  object-fit: cover;
+  object-position: 50% 28%;
+
+  @include respond-up("md") {
+    left: auto;
+    right: 0;
+    width: 56%;
+    height: 100%;
+    object-position: 50% 20%;
+  }
+}
+
+.heroShade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(var(--stage-rgb) / 0.55) 0%, rgb(var(--stage-rgb) / 0) 16%),
+    linear-gradient(180deg, rgb(var(--stage-rgb) / 0) 24%, rgb(var(--stage-rgb) / 0.82) 46%, var(--stage) 58%);
+
+  @include respond-up("md") {
+    background:
+      linear-gradient(90deg, var(--stage) 44%, rgb(var(--stage-rgb) / 0.7) 56%, rgb(var(--stage-rgb) / 0) 78%),
+      linear-gradient(180deg, rgb(var(--stage-rgb) / 0) 60%, var(--stage) 86%);
+  }
+}
+
+.liveChip {
+  @include mono-label;
+  position: absolute;
+  top: $spacing-4;
+  left: max(#{$gutter}, env(safe-area-inset-left));
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid rgb(var(--white-rgb) / 0.16);
+  border-radius: 8px;
+  background: rgb(var(--stage-rgb) / 0.62);
+  color: rgb(var(--white-rgb) / 0.92);
+  backdrop-filter: blur(10px);
+
+  i {
+    font-style: normal;
+    color: var(--success-light);
   }
 
-  @include respond-up("lg") {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    min-height: calc(100svh - var(--site-header-h, 100px));
+  b {
+    min-width: 7ch;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  @include respond-up("md") {
+    top: auto;
+    left: auto;
+    right: $spacing-8;
+    bottom: 22%;
   }
 }
 
 .heroCopy {
+  @extend %wrap;
+  width: 100%;
+  min-width: 0;
+  padding-top: 40vw;
+  // Clears the floating assistant button so both actions stay tappable.
+  padding-bottom: 5.5rem;
+
+  @include respond-up("md") {
+    padding-top: $spacing-10;
+    padding-bottom: $spacing-10;
+
+    > div > * {
+      max-width: 46%;
+    }
+  }
+}
+
+// ---------- digital twin: the 3D vehicle and its sensors ----------
+.twin {
+  @extend %wrap;
+  display: grid;
+  gap: $spacing-4;
+  padding-top: $spacing-4;
+  padding-bottom: $spacing-10;
+
+  @include respond-up("md") {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    column-gap: $spacing-10;
+  }
+}
+
+.twinHead {
   min-width: 0;
 
-  // Phones: tighter hero so headline + primary CTA sit above the fold.
-  @include respond-to("sm") {
-    h1 {
-      margin-top: $spacing-3;
-      font-size: clamp(2rem, 9vw, 2.6rem);
-    }
-
-    p:first-child {
-      margin-bottom: 0;
-    }
+  @include respond-up("md") {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
   }
 }
 
@@ -74,6 +170,11 @@ $gutter: $spacing-4;
   gap: $spacing-3;
   min-width: 0;
   justify-items: center;
+
+  @include respond-up("md") {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
 
   // Configurator: one scrollable row on narrow phones, never wraps the page.
   > div:last-child {
@@ -108,7 +209,9 @@ $gutter: $spacing-4;
   min-width: 0;
 
   @include respond-up("md") {
-    grid-column: 1 / -1;
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
   }
 }
 
@@ -219,7 +322,7 @@ $gutter: $spacing-4;
 // ---------- telemetry rail ----------
 .telemetry {
   @extend %wrap;
-  padding-top: $spacing-4;
+  padding-top: $spacing-2;
   padding-bottom: $spacing-8;
 }
 

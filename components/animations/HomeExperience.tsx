@@ -10,11 +10,16 @@ import styles from "./ScrollStory.module.scss";
 const ScrollStory = dynamic(() => import("./ScrollStory"), { ssr: false, loading: () => <StageShell /> });
 const StoryStatic = dynamic(() => import("./StoryStatic"), { ssr: false, loading: () => <StageShell /> });
 
-/** Server-rendered first paint: the hero copy on the dark stage, no WebGL yet. */
+/**
+ * Server-rendered first paint: the hero copy on the dark stage, no WebGL yet.
+ * Below the cinematic breakpoint it already matches the static hero.
+ */
 function StageShell() {
   return (
-    <section className={`${styles.story} theme-dark-scope`} aria-label="LAS Mobility platform story">
+    <section className={`${styles.story} ${styles.shell} theme-dark-scope`} aria-label="LAS Mobility platform story">
       <div className={styles.stage}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={styles.shellReel} src="/hero-fleet-poster.jpg" alt="" aria-hidden="true" />
         <div className={styles.scrim} aria-hidden="true" />
         <header className={`${styles.panel} ${styles.hero}`}>
           <HeroCopy />

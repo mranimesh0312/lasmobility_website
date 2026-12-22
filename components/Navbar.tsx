@@ -138,6 +138,7 @@ const aboutNav = [
 
 const navLinks = [
   { label: "Features",       href: "/features",        dropdown: "features" },
+  { label: "Rent360",        href: "/rent360",         dropdown: null },
   { label: "Solutions",      href: "/solutions",       dropdown: "solutions" },
   { label: "Industries",     href: "/industries",      dropdown: "industries" },
   { label: "AI Intelligence",href: "/ai-intelligence", dropdown: "ai" },
@@ -277,6 +278,14 @@ export default function Navbar() {
                   >
                     {item.label}
                     {/* Coming Soon reads like the other links, marked with a quiet amber dot. */}
+                    {item.label === "Rent360" && (
+                      <span
+                        className="rounded px-1 py-px text-[9px] font-semibold uppercase leading-none tracking-wider"
+                        style={{ background: "var(--accent-glow)", color: "var(--accent-text)", boxShadow: "inset 0 0 0 1px var(--border-accent)" }}
+                      >
+                        New
+                      </span>
+                    )}
                     {item.label === "Coming Soon" && (
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "var(--warning)" }} aria-hidden="true" />
                     )}

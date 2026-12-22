@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "./las-tokens.scss";
 import Navbar from "@/components/Navbar";
@@ -9,6 +9,22 @@ import Providers from "@/components/Providers";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+// Display face for headlines; the width axis gives the condensed hero cut.
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["opsz", "wdth"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+// Data labels: plates, readings, step numbers.
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -31,6 +47,9 @@ export const metadata: Metadata = {
     "driver behavior monitoring",
     "fuel monitoring",
     "route optimization",
+    "car rental software",
+    "rental and leasing management",
+    "Rent360",
   ],
   openGraph: {
     type: "website",
@@ -74,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Blocking script: sets correct data-theme before first paint */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={inter.variable} suppressHydrationWarning>
+      <body className={`${inter.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
         <Providers>
           <Navbar />
           <main>{children}</main>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HomeExperience from "@/components/animations/HomeExperience";
 import StatsBar from "@/components/StatsBar";
+import Rent360Teaser from "@/components/rent360/Rent360Teaser";
 import AppReplica from "@/components/replica/AppReplica";
 import FeaturesSection from "@/components/FeaturesSection";
 import MobileAppPreview from "@/components/MobileAppPreview";
@@ -20,6 +21,7 @@ export default function Home() {
     <>
       <HomeExperience />
       <StatsBar />
+      <Rent360Teaser />
       <AppReplica />
       <FeaturesSection />
       <AIIntelligenceSection />

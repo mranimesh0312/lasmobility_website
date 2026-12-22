@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Mail, PhoneCall, Sparkles } from "lucide-react";
+import { Mail, MapPin, PhoneCall } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import { COMPANY } from "@/data/company";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -9,9 +10,9 @@ export const metadata: Metadata = {
 };
 
 const infoCards = [
-  { icon: Mail,      color: "var(--accent-text)", label: "support@lasmobility.com",            href: "mailto:support@lasmobility.com" },
-  { icon: PhoneCall, color: "var(--success)",             label: "Demo requests and product inquiries", href: null },
-  { icon: Sparkles,  color: "var(--violet)",             label: "AI fleet intelligence consultation",  href: null },
+  { icon: PhoneCall, color: "var(--success)",     label: COMPANY.phone,   href: COMPANY.phoneHref as string | null },
+  { icon: Mail,      color: "var(--accent-text)", label: COMPANY.email,   href: COMPANY.emailHref as string | null },
+  { icon: MapPin,    color: "var(--violet)",      label: `${COMPANY.legalName} · ${COMPANY.address}`, href: null as string | null },
 ];
 
 export default function ContactPage() {
@@ -38,11 +39,11 @@ export default function ContactPage() {
                 <Wrapper
                   key={label}
                   {...(href ? { href } : {})}
-                  className="flex items-center gap-3 rounded-xl border p-4 transition"
+                  className="flex items-start gap-3 rounded-xl border p-4 transition"
                   style={{ border: "1px solid var(--border)", background: "var(--bg-card)" }}
                 >
-                  <Icon className="h-5 w-5 shrink-0" style={{ color }} />
-                  <span className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>{label}</span>
+                  <Icon className="mt-0.5 h-5 w-5 shrink-0" style={{ color }} />
+                  <span className="text-sm font-semibold leading-6" style={{ color: "var(--text-primary)" }}>{label}</span>
                 </Wrapper>
               );
             })}

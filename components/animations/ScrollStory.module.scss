@@ -1,6 +1,7 @@
 @use "../../styles/las/variables" as *;
 @use "../../styles/las/mixins" as *;
 @use "../../styles/site/motion" as *;
+@use "../../styles/site/type" as *;
 
 // The story stage is a dark, cinematic "studio" in both site themes, like an
 // automotive configurator; sections after it follow the site theme.
@@ -112,20 +113,21 @@
   }
 }
 
+// The film's caption style: a short rule, then small capitals.
 .badge {
+  @include mono-label;
   display: inline-flex;
   align-items: center;
-  gap: $spacing-2;
-  margin: 0 0 $spacing-5;
-  padding: $spacing-1 $spacing-3;
-  border: 1px solid rgb(var(--accent-rgb) / 0.5);
-  border-radius: $radius-full;
-  background: rgb(var(--accent-rgb) / 0.1);
-  font-size: $font-size-sm;
-  font-weight: $font-weight-semibold;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  gap: $spacing-3;
+  margin: 0;
   color: var(--accent-text);
+
+  &::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--accent);
+  }
 }
 
 .heroLogo {
@@ -135,11 +137,19 @@
 }
 
 .heroTitle {
-  margin: $spacing-5 0 0;
-  font-size: clamp(2.4rem, 4vw, 4.6rem);
-  font-weight: $font-weight-bold;
-  line-height: 1.02;
-  letter-spacing: -0.032em;
+  @include display(86);
+  margin: $spacing-4 0 0;
+  font-size: clamp(3.1rem, 5.1vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+
+  // Phones: the headline is the hero.
+  @media (max-width: 767px) {
+    font-size: clamp(3rem, 15.6vw, 4.5rem);
+    line-height: 0.93;
+  }
 }
 
 // ---------- opening sequence (whole thing settles in ~1.2 s) ----------
@@ -234,7 +244,7 @@
 }
 
 .heroBody {
-  margin: $spacing-5 0 0;
+  margin: $spacing-4 0 0;
   max-width: 34rem;
   font-size: $font-size-lg;
   line-height: $line-height-relaxed;
@@ -246,6 +256,23 @@
   flex-wrap: wrap;
   gap: $spacing-3;
   margin-top: $spacing-8;
+}
+
+@media (max-width: 575px) {
+  .ctaRow:not(.ctaCenter) {
+    flex-wrap: nowrap;
+    gap: $spacing-2;
+    margin-top: $spacing-6;
+
+    > * {
+      flex: 1 1 0;
+      justify-content: center;
+      min-height: 52px;
+      padding-left: $spacing-3;
+      padding-right: $spacing-3;
+      white-space: nowrap;
+    }
+  }
 }
 
 .ctaCenter {
@@ -986,31 +1013,24 @@
 
 // ---------- hero proof row ----------
 .proof {
+  @include mono-label;
   display: flex;
   flex-wrap: wrap;
-  gap: $spacing-2 $spacing-5;
+  gap: $spacing-1 0;
   margin: $spacing-6 0 0;
   padding: 0;
   list-style: none;
+  color: rgb(var(--mist-rgb) / 0.62);
 
-  li {
-    position: relative;
-    padding-left: 18px;
-    font-size: $font-size-sm;
-    color: rgb(var(--mist-rgb) / 0.72);
+  li:not(:last-child)::after {
+    content: "/";
+    margin: 0 $spacing-2;
+    color: var(--accent);
+  }
 
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 50%;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px rgb(var(--accent-rgb) / 0.7);
-      transform: translateY(-50%);
-    }
+  // Phones keep the hero to one screen: headline, pitch, actions.
+  @media (max-width: 575px) {
+    display: none;
   }
 }
 
@@ -1083,5 +1103,81 @@
 @media (min-width: 1600px) {
   .heroBody {
     font-size: 1.2rem;
+  }
+}
+
+// ---------- server-rendered shell below the cinematic breakpoint ----------
+// Before the client picks a story, phones and tablets already get the static
+// hero's composition: footage still on top, copy low.
+.shellReel {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .shell .stage {
+    height: auto;
+    min-height: calc(100svh - var(--site-header-h, 100px));
+  }
+
+  .shell .scrim {
+    background: linear-gradient(180deg, rgb(var(--stage-rgb) / 0) 24%, rgb(var(--stage-rgb) / 0.82) 46%, var(--stage) 58%);
+  }
+
+  .shell .shellReel {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: min(74%, 125vw);
+    object-fit: cover;
+    object-position: 50% 28%;
+  }
+
+  .shell .hero {
+    position: relative;
+    left: 0;
+    width: auto;
+    min-height: inherit;
+    justify-content: flex-end;
+    padding: 40vw max(#{$spacing-4}, env(safe-area-inset-left)) 5.5rem;
+    pointer-events: auto;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 1023px) {
+  .shell .hero {
+    padding-left: $spacing-6;
+    padding-right: $spacing-6;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .shell .stage {
+    min-height: min(calc(100svh - var(--site-header-h, 100px)), 860px);
+  }
+
+  .shell .shellReel {
+    left: auto;
+    right: 0;
+    width: 56%;
+    height: 100%;
+    object-position: 50% 20%;
+  }
+
+  .shell .scrim {
+    background:
+      linear-gradient(90deg, var(--stage) 44%, rgb(var(--stage-rgb) / 0.7) 56%, rgb(var(--stage-rgb) / 0) 78%),
+      linear-gradient(180deg, rgb(var(--stage-rgb) / 0) 60%, var(--stage) 86%);
+  }
+
+  .shell .hero {
+    justify-content: center;
+    padding-top: $spacing-10;
+    padding-bottom: $spacing-10;
+
+    > div > * {
+      max-width: 46%;
+    }
   }
 }

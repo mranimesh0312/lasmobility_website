@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { ArrowRight, CalendarCheck, ChevronsRight, X } from "lucide-react";
 import HeroCopy from "./HeroCopy";
+import HeroReel from "./HeroReel";
 import ChapterDetail, { hasChapterDetail } from "./ChapterDetail";
 import HeroControls from "./HeroControls";
 import MotionReveal from "./MotionReveal";
@@ -31,6 +32,22 @@ const TELEMETRY: { label: string; value: string; status?: "ok" | "warn" }[] = [
   { label: "ETA", value: "18 min" },
   { label: "Device health", value: "Online", status: "ok" },
 ];
+
+/** One demo vehicle's status over the hero footage; the speed ticks gently. */
+function LiveChip() {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => !document.hidden && setT((x) => x + 1), 1600);
+    return () => window.clearInterval(id);
+  }, []);
+  return (
+    <p className={styles.liveChip} aria-hidden="true">
+      <span className={styles.statusDot} data-status="ok" />
+      DEMO-101 <i>Moving</i>
+      <b>{Math.round(58 + 5 * Math.sin(t / 2.2))} km/h</b>
+    </p>
+  );
+}
 
 /** Bottom sheet with one telematics component's details. */
 function SensorSheet({ id, onClose }: { id: ComponentId; onClose: () => void }) {
@@ -75,9 +92,9 @@ function SensorSheet({ id, onClose }: { id: ComponentId; onClose: () => void }) 
 
 /**
  * Story for phones, tablets and reduced-motion visitors: no pinning or
- * scroll-scrubbing. Headline and CTA first, then a touch-activated 3D
- * vehicle with sensor chips (bottom-sheet details), a swipeable telemetry
- * rail, chapters as cards on a route timeline, and a snapping carousel of
+ * scroll-scrubbing. Headline and CTA over real footage, a swipeable
+ * telemetry rail, a touch-activated 3D vehicle with sensor chips
+ * (bottom-sheet details), chapters as cards on a route timeline, and a snapping carousel of
  * real product screens.
  */
 export default function StoryStatic({ webgl }: { webgl: boolean }) {
@@ -113,37 +130,11 @@ export default function StoryStatic({ webgl }: { webgl: boolean }) {
   return (
     <section className={`${styles.static} theme-dark-scope`} aria-label="LAS Mobility platform story">
       <div className={styles.hero}>
+        <HeroReel className={styles.reel} />
+        <div className={styles.heroShade} aria-hidden="true" />
+        <LiveChip />
         <div className={styles.heroCopy}>
           <HeroCopy />
-        </div>
-        {webgl && (
-          <div className={styles.heroStageWrap}>
-            <VehicleStage
-              className={styles.heroStage}
-              paint={paint}
-              lighting={lighting}
-              headlights={headlights}
-              hazards={hazards}
-              highlight={sensor}
-              label="Interactive 3D vehicle"
-              coarsePointer
-            />
-            <HeroControls showZoom={false} />
-          </div>
-        )}
-        <div className={styles.sensors}>
-          <p className={styles.railHead}>
-            <span>Sensors in this vehicle</span>
-          </p>
-          <ul className={styles.chips}>
-            {HERO_HOTSPOTS.map((h) => (
-              <li key={h.id}>
-                <button type="button" className={styles.chip} aria-haspopup="dialog" onClick={() => setSensor(h.id)}>
-                  {COMPONENTS[h.id].label}
-                </button>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 
@@ -166,6 +157,40 @@ export default function StoryStatic({ webgl }: { webgl: boolean }) {
           ))}
         </ul>
       </div>
+
+      <div className={styles.twin}>
+        <div className={styles.twinHead}>
+          <p className={styles.eyebrow}>Inside every vehicle</p>
+          <h2 className={styles.title}>Tap a sensor. See what it reports.</h2>
+        </div>
+        {webgl && (
+          <div className={styles.heroStageWrap}>
+            <VehicleStage
+              className={styles.heroStage}
+              paint={paint}
+              lighting={lighting}
+              headlights={headlights}
+              hazards={hazards}
+              highlight={sensor}
+              label="Interactive 3D vehicle"
+              coarsePointer
+            />
+            <HeroControls showZoom={false} />
+          </div>
+        )}
+        <div className={styles.sensors}>
+          <ul className={styles.chips}>
+            {HERO_HOTSPOTS.map((h) => (
+              <li key={h.id}>
+                <button type="button" className={styles.chip} aria-haspopup="dialog" onClick={() => setSensor(h.id)}>
+                  {COMPONENTS[h.id].label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
 
       <ol className={styles.chapters}>
         {STORY_CHAPTERS.filter((c) => c.id !== "screens").map((c, i) => {

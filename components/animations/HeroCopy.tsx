@@ -35,12 +35,12 @@ export default function HeroCopy() {
 
   return (
     <div ref={root} style={{ display: "contents" }}>
-      <p className={`${styles.badge} ${styles.introRise}`} style={at(0)}>Next-gen fleet intelligence</p>
+      <p className={`${styles.badge} ${styles.introRise}`} style={at(0)}>AI-powered fleet intelligence</p>
       <h1 className={`${styles.heroTitle} ${styles.introMask}`}>
-        AI-powered fleet <span className={styles.accent}>intelligence</span> for modern mobility
+        Your fleet, <span className={styles.accent}>live</span> on one screen.
       </h1>
       <p className={`${styles.heroBody} ${styles.introRise}`} style={at(0.3)}>
-        Track vehicles in real time, monitor driver behaviour, control fuel and maintenance costs, and act on AI-driven insights, all from one command platform.
+        Track every vehicle in real time, coach drivers, control fuel and maintenance costs, and act on AI insights from one command platform.
       </p>
       <div className={`${styles.ctaRow} ${styles.introRise}`} style={at(0.42)}>
         <Link href="/contact" className={styles.ctaPrimary}>
