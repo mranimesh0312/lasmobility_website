@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
@@ -210,9 +210,10 @@ interface VehicleProps {
   still: boolean;
   highlight: ComponentId | null;
   solid: boolean;
+  onReady?: () => void;
 }
 
-function Vehicle({ rt, focus, onSelect, tier, compact, still, highlight, solid }: VehicleProps) {
+function Vehicle({ rt, focus, onSelect, tier, compact, still, highlight, solid, onReady }: VehicleProps) {
   const solidMix = useRef(0);
   const group = useRef<THREE.Group>(null);
   const anim = useRef(defaultAnimState());
@@ -233,8 +234,9 @@ function Vehicle({ rt, focus, onSelect, tier, compact, still, highlight, solid }
     if (compact) {
       // Telemetry on the compact stage: a reading band sweeps along the body.
       a.scan = r.mix.telemetry;
+      // It moves with the frames the road already asks for in this chapter;
+      // it does not keep the canvas rendering by itself.
       a.scanX = still ? 0.4 : Math.sin(frame.clock.elapsedTime * 1.05) * (SPEC.length / 2 + 0.2) + 0.1;
-      if (!still && r.mix.telemetry > 0.01) r.busy = true;
     }
     a.wheelSpeed = (r.mix.road * ROAD_SPEED) / SPEC.wheelRadius;
     // Lamps come on once the car has settled into its presentation pose.
@@ -251,12 +253,44 @@ function Vehicle({ rt, focus, onSelect, tier, compact, still, highlight, solid }
 
   return (
     <group ref={group}>
-      <VehicleModel paint={paint} anim={anim} highlight={highlight} lowDetail={tier === "low"} />
+      <VehicleModel paint={paint} anim={anim} highlight={highlight} lowDetail={tier === "low"} onReady={onReady} />
       {/* Inside the car's group, so the shadow turns with a drag and follows it onto the road. */}
       <VehicleShadow variant={HERO_VARIANT} />
       {compact ? <CompactReadings rt={rt} /> : <Anchors rt={rt} onSelect={onSelect} focus={focus} />}
     </group>
   );
+}
+
+/**
+ * Compiles every material once, right after mount. The road, the fleet, the
+ * GPS layer and the laptop start hidden; without this their shaders compile
+ * on the first frame they are needed, which shows up as a hitch in the
+ * middle of a scroll.
+ */
+function Prewarm({ ready }: { ready: number }) {
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    // Synchronous compile() on purpose: compileAsync() polls program status
+    // and throws where KHR_parallel_shader_compile is missing.
+    const run = () => {
+      try {
+        gl.compile(scene, camera);
+        invalidate();
+      } catch {
+        // Not fatal: the shaders then compile when first drawn.
+      }
+    };
+    const idle = typeof window.requestIdleCallback === "function";
+    const id = idle ? window.requestIdleCallback(run, { timeout: 1200 }) : window.setTimeout(run, 300);
+    return () => {
+      if (idle) window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, [gl, scene, camera, invalidate, ready]);
+  return null;
 }
 
 const COMPACT_READINGS: { at: [number, number, number]; label: string; value: string }[] = [
@@ -388,6 +422,10 @@ export default function StoryScene({ tier, screens, theme, interactive, onFocusS
   // Any store change (paint, lights, zoom, focus) needs a frame.
   useEffect(() => useExperienceStore.subscribe(() => invalidate()), [invalidate]);
 
+  // The glTF body arriving is one more set of materials to compile.
+  const [ready, setReady] = useState(0);
+  const onReady = useCallback(() => setReady((n) => n + 1), []);
+
   // A changed prop (highlight, paint preview) needs a frame on a demand canvas.
   useEffect(() => invalidate(), [highlight, solid, still, invalidate]);
 
@@ -416,9 +454,10 @@ export default function StoryScene({ tier, screens, theme, interactive, onFocusS
       <Highway rt={rt} lowDetail={tier === "low"} />
       <GpsLayer rt={rt} roofY={SPEC.roof} />
       <FleetNetwork rt={rt} mainRoof={SPEC.roof} labels={!compact} />
-      <Vehicle rt={rt} focus={focus} onSelect={setFocus} tier={tier} compact={compact} still={still} highlight={highlight} solid={solid} />
+      <Vehicle rt={rt} focus={focus} onSelect={setFocus} tier={tier} compact={compact} still={still} highlight={highlight} solid={solid} onReady={compact ? onReady : undefined} />
       <Laptop rt={rt} features={screens} theme={theme} position={[0.1, 0, 4.2]} faceAz={0.74} />
       <Effects tier={tier} />
+      {compact && <Prewarm ready={ready} />}
       <FrameDriver rt={rt} still={still} />
     </>
   );

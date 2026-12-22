@@ -2,14 +2,14 @@
 
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { AdaptiveDpr, PerformanceMonitor } from "@react-three/drei";
+import { PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
 import ThreeErrorBoundary from "./ThreeErrorBoundary";
 import WebGLFallback from "./WebGLFallback";
 import { DPR_BY_TIER, useDeviceQuality } from "@/hooks/useDeviceQuality";
 import { useExperienceStore, type QualityTier } from "@/stores/experienceStore";
 
-const LOWER: Record<QualityTier, QualityTier> = { high: "medium", medium: "low", low: "low" };
+const ORDER: QualityTier[] = ["low", "medium", "high"];
 
 /** Exposes R3F's invalidate() to code outside the Canvas (scroll handlers). */
 export const sceneInvalidators = new Set<() => void>();
@@ -66,32 +66,37 @@ interface SceneCanvasProps {
 /**
  * Canvas wrapper shared by every 3D surface:
  * - demand rendering by default, paused entirely while offscreen
- * - device-aware DPR, stepped down by PerformanceMonitor when frames drop
+ * - device-aware DPR; on desktop PerformanceMonitor can step the tier down
+ *   when frames drop, on touch screens the tier never changes after mount
+ *   (a step-down resizes the canvas and swaps scene detail, which shows up
+ *   as a blink in the middle of a scroll)
  * - WebGL-unavailable and runtime-error fallbacks
  */
 export default function SceneCanvas({ children, className, camera, continuous = false, label, maxTier, onTier }: SceneCanvasProps) {
   const caps = useDeviceQuality();
   const wrapper = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
-  const [tier, setTier] = useState<QualityTier>("medium");
+  // Steps taken down from the device's tier by PerformanceMonitor (desktop only).
+  const [drop, setDrop] = useState(0);
+  const base = maxTier && ORDER.indexOf(maxTier) < ORDER.indexOf(caps.tier) ? maxTier : caps.tier;
+  const tier = ORDER[Math.max(0, ORDER.indexOf(base) - drop)];
   const setQuality = useExperienceStore((s) => s.setQuality);
-  // A tier forced with ?quality= (QA, support) is not stepped down automatically.
+  // A tier forced with ?quality= (QA, support) is not stepped down automatically,
+  // and neither is the one a phone or tablet starts with.
   const [locked, setLocked] = useState(false);
   useEffect(() => {
-    setLocked(/^(low|medium|high)$/.test(new URLSearchParams(window.location.search).get("quality") ?? ""));
+    setLocked(
+      /^(low|medium|high)$/.test(new URLSearchParams(window.location.search).get("quality") ?? "") ||
+        // Phones and tablets keep the tier they start with.
+        window.matchMedia("(pointer: coarse), (max-width: 1023px)").matches
+    );
   }, []);
 
   useEffect(() => {
     if (caps.webgl === null) return;
-    const order: QualityTier[] = ["low", "medium", "high"];
-    const t = maxTier && order.indexOf(maxTier) < order.indexOf(caps.tier) ? maxTier : caps.tier;
-    setTier(t);
-  }, [caps.webgl, caps.tier, maxTier]);
-
-  useEffect(() => {
     onTier?.(tier);
     if (!maxTier) setQuality(tier);
-  }, [tier, onTier, maxTier, setQuality]);
+  }, [caps.webgl, tier, onTier, maxTier, setQuality]);
 
   useEffect(() => {
     const el = wrapper.current;
@@ -121,6 +126,9 @@ export default function SceneCanvas({ children, className, camera, continuous = 
           <Canvas
             frameloop={!visible ? "never" : continuous ? "always" : "demand"}
             dpr={DPR_BY_TIER[tier]}
+            // The canvas size is all the scene needs: re-measuring on every
+            // scroll re-set the drawing buffer while the page was moving.
+            resize={{ scroll: false }}
             camera={camera ?? { position: [6, 1.6, 6], fov: 32 }}
             gl={{
               antialias: tier !== "high",
@@ -140,8 +148,7 @@ export default function SceneCanvas({ children, className, camera, continuous = 
           >
             {/* R3F disposes the renderer and forces context loss on unmount. */}
             <InvalidateBridge visible={visible} />
-            {!locked && <PerformanceMonitor onDecline={() => setTier((t) => LOWER[t])} flipflops={2} />}
-            <AdaptiveDpr pixelated={false} />
+            {!locked && <PerformanceMonitor onDecline={() => setDrop((d) => Math.min(2, d + 1))} flipflops={2} />}
             <Suspense fallback={null}>
               {children}
               <ReadyKick />

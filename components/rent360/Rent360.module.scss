@@ -1152,11 +1152,47 @@ $stage-max: 660px;
 // Overrides the layout above. Vertical scrolling is the only control: no
 // sideways carousel on phones, no step-by-step clicking needed on desktop.
 
-// Phones and tablets: the 3D stage stays pinned; steps are a column of cards.
+// Phones and tablets: one pinned screen. Step strip, 3D stage, step copy;
+// each changes in place as the page scrolls, so nothing slides under the stage.
 @media (max-width: 991px) {
+  .journey {
+    height: calc(12 * 46svh + 100svh);
+  }
+
+  .journeyPin {
+    position: sticky;
+    top: var(--site-header-h, 69px);
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--site-header-h, 69px));
+    padding: $spacing-2 0 $spacing-4;
+  }
+
+  .rail {
+    flex: none;
+    margin-bottom: $spacing-2;
+  }
+
+  .stageCol {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .stage3d {
+    position: relative;
+    top: auto;
+    flex: 1 1 0;
+    height: auto;
+    min-height: 170px;
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+
   .track {
     display: grid;
-    gap: $spacing-4;
+    flex: none;
     margin: 0;
     padding: 0;
     overflow: visible;
@@ -1164,15 +1200,159 @@ $stage-max: 660px;
   }
 
   .panel {
+    grid-area: 1 / 1;
     flex: none;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 12px, 0);
+    transition: opacity $motion-panel ease, transform $motion-panel $ease-out-expo, visibility 0s $motion-panel;
+
+    &[data-active="true"] {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition-delay: 0s;
+    }
+  }
+
+  // The product screen opens in a sheet instead (full size, nothing cut).
+  .screen {
+    display: none;
   }
 
   .panelCopy {
-    order: -1;
+    gap: $spacing-3;
+    padding: $spacing-4 0 0;
+
+    h3 {
+      margin-top: $spacing-2;
+      font-size: clamp(1.5rem, 6.4vw, 1.9rem);
+    }
+
+    .panelBody {
+      margin-top: $spacing-2;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .ticks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 $spacing-4;
+
+      li {
+        padding: 4px 0 4px 20px;
+        border: 0;
+        font-size: 13px;
+
+        &::before {
+          top: 13px;
+          width: 12px;
+        }
+
+        &:last-child {
+          border: 0;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 991px) and (max-height: 700px) {
+  .panelCopy .ticks {
+    display: none;
+  }
+}
+
+.viewScreen {
+  // Left-aligned and short, so it stays clear of the floating assistant.
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  min-height: 48px;
+  padding: 0 $spacing-4;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 24%, transparent);
+  border-radius: 14px;
+  background: none;
+  font-size: 14.5px;
+  font-weight: $font-weight-semibold;
+  color: var(--text-primary);
+
+  svg {
+    color: var(--r-ink);
   }
 
-  .screen {
-    flex: none;
+  @include respond-up("lg") {
+    display: none;
+  }
+}
+
+.sheetScrim {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  background: rgb(5 8 12 / 0.66);
+}
+
+.sheet {
+  position: fixed;
+  z-index: 91;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-height: 88svh;
+  padding: 0 $spacing-3 max(#{$spacing-4}, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 22px 22px 0 0;
+  background: #eef4f7;
+  animation: sheet-up 0.32s $ease-out-expo;
+}
+
+.sheetBar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-3;
+  padding: $spacing-3 $spacing-1;
+  background: #eef4f7;
+
+  span {
+    @include mono-label;
+    color: #47596b;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #dbe5ec;
+    color: #0e2238;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translate3d(0, 24px, 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
   }
 }
 
@@ -1305,5 +1485,31 @@ $stage-max: 660px;
 @media (min-width: 992px) and (max-height: 800px) {
   .panelCopy .ticks {
     display: none;
+  }
+}
+
+// ---------- journey: calm step changes ----------
+// The outgoing step leaves first, then the incoming one arrives: the two are
+// never on screen together, which read as a flicker while scrolling.
+.panel {
+  transform: none;
+  transition: opacity 0.14s linear, visibility 0s 0.14s;
+
+  &[data-active="true"] {
+    transform: none;
+    transition: opacity 0.26s ease 0.14s, visibility 0s 0.14s;
+  }
+}
+
+// No white camera-flash frames on the inspection step: while scrolling they
+// look like the stage blinking.
+.stage3d [class*="flash"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel[data-active="true"] {
+    transition: none;
   }
 }
