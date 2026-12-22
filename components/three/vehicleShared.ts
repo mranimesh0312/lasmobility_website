@@ -176,11 +176,25 @@ export function createVehicleMaterials({ glassOpacity = 0.94, doubleSidedPaint =
     solid(caliper, 0.5),
   ];
   const owned: THREE.Material[] = [paint, paintAlt, glass, trim, cladding, chrome, tire, rim, disc, caliper, headlight, drl, tail, indicator, twinLines, node, nodeActive, holo];
+  // The twin and ghost fades switch these to their transparent shader variant.
+  for (const f of faders) if (!f.always) declareWarmVariant(f.m);
+  for (const m of [headlight, drl, tail, indicator]) declareWarmVariant(m);
   return { paint, paintAlt, glass, trim, cladding, chrome, tire, rim, disc, caliper, headlight, drl, tail, indicator, twinLines, node, nodeActive, holo, faders, lamps: [headlight, drl, tail, indicator], owned };
+}
+
+/**
+ * Tells the canvas warm-up (SceneCanvas) that this material is switched to
+ * transparent at runtime. Transparent and opaque are different shader
+ * programs: without this the second one is compiled the moment the fade
+ * starts, which froze the page for seconds on entering the twin chapter.
+ */
+function declareWarmVariant(m: THREE.Material) {
+  m.userData.warmVariants = [{ transparent: true }];
 }
 
 /** Registers an extra per-instance material (cloned glTF materials) for fading and disposal. */
 export function adoptMaterial(mats: VehicleMaterials, m: THREE.Material, twinOpacity = 0.14) {
+  if (!m.transparent) declareWarmVariant(m);
   mats.owned.push(m);
   mats.faders.push({ m, base: m.transparent ? m.opacity : 1, twin: twinOpacity, always: m.transparent });
 }

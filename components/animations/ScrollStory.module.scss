@@ -66,6 +66,41 @@
     radial-gradient(ellipse 60% 22% at 70% 82%, rgb(var(--accent-rgb) / 0.1), transparent 70%);
 }
 
+// ---------- hero film ----------
+// The home hero is the fleet film, full bleed. It sits over the 3D canvas
+// (and its opening veil), under the copy; the scroll handler fades it out
+// over the first step. Its own gradients keep the headline legible on any
+// frame of the footage.
+.heroFilm {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--stage);
+  will-change: opacity;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(var(--stage-rgb) / 0.9) 0%, rgb(var(--stage-rgb) / 0.66) 30%, rgb(var(--stage-rgb) / 0.06) 62%, rgb(var(--stage-rgb) / 0.12) 100%),
+      linear-gradient(0deg, rgb(var(--stage-rgb) / 0.7) 0%, rgb(var(--stage-rgb) / 0) 24%),
+      linear-gradient(180deg, rgb(var(--stage-rgb) / 0.5) 0%, rgb(var(--stage-rgb) / 0) 18%);
+  }
+}
+
+// The still frame and, over it, the video.
+.heroFilmMedia {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
 .scrimRight,
 .scrimBottom {
   position: absolute;
@@ -1106,32 +1141,43 @@
   }
 }
 
-// ---------- server-rendered shell below the cinematic breakpoint ----------
-// Before the client picks a story, phones and tablets already get the static
-// hero's composition: footage still on top, copy low.
-.shellReel {
-  display: none;
-}
-
+// ---------- shell layout below the cinematic breakpoint ----------
+// Shared by the home film hero and the 3D page's server-rendered first
+// paint: full-height stage, copy on the lower part of the screen.
 @media (max-width: 1023px) {
   .shell .stage {
     height: auto;
     min-height: calc(100svh - var(--site-header-h, 100px));
   }
 
-  .shell .scrim {
-    background: linear-gradient(180deg, rgb(var(--stage-rgb) / 0) 24%, rgb(var(--stage-rgb) / 0.82) 46%, var(--stage) 58%);
+  // Home film hero on phones and tablets: the copy sits on the lower half
+  // of the film.
+  .filmHero .heroFilm::after {
+    background: linear-gradient(
+      180deg,
+      rgb(var(--stage-rgb) / 0.45) 0%,
+      rgb(var(--stage-rgb) / 0) 16%,
+      rgb(var(--stage-rgb) / 0.1) 32%,
+      rgb(var(--stage-rgb) / 0.78) 54%,
+      rgb(var(--stage-rgb) / 0.95) 72%,
+      var(--stage) 100%
+    );
   }
 
-  .shell .shellReel {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: min(74%, 125vw);
-    object-fit: cover;
-    object-position: 50% 28%;
+  .filmHero .heroFilmMedia {
+    object-position: 50% 30%;
+  }
+
+  .shell .scrim {
+    background: linear-gradient(
+      180deg,
+      rgb(var(--stage-rgb) / 0.45) 0%,
+      rgb(var(--stage-rgb) / 0) 16%,
+      rgb(var(--stage-rgb) / 0.1) 32%,
+      rgb(var(--stage-rgb) / 0.78) 54%,
+      rgb(var(--stage-rgb) / 0.95) 72%,
+      var(--stage) 100%
+    );
   }
 
   .shell .hero {
@@ -1149,36 +1195,6 @@
   .shell .hero {
     padding-left: $spacing-6;
     padding-right: $spacing-6;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .shell .stage {
-    min-height: min(calc(100svh - var(--site-header-h, 100px)), 860px);
-  }
-
-  .shell .shellReel {
-    left: auto;
-    right: 0;
-    width: 56%;
-    height: 100%;
-    object-position: 50% 20%;
-  }
-
-  .shell .scrim {
-    background:
-      linear-gradient(90deg, var(--stage) 44%, rgb(var(--stage-rgb) / 0.7) 56%, rgb(var(--stage-rgb) / 0) 78%),
-      linear-gradient(180deg, rgb(var(--stage-rgb) / 0) 60%, var(--stage) 86%);
-  }
-
-  .shell .hero {
-    justify-content: center;
-    padding-top: $spacing-10;
-    padding-bottom: $spacing-10;
-
-    > div > * {
-      max-width: 46%;
-    }
   }
 }
 

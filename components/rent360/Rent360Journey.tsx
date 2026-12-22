@@ -11,6 +11,8 @@ import styles from "./Rent360.module.scss";
 
 // three.js stays out of the page bundle: the stage loads when the journey nears the viewport.
 const RentalStage = dynamic(() => import("@/components/three/RentalStage"), { ssr: false });
+// Fetch the 3D code (and with it the vehicle) while the top of the page is read.
+if (typeof window !== "undefined") void import("@/components/three/RentalStage");
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -32,7 +34,7 @@ export default function Rent360Journey() {
   const journey = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLOListElement>(null);
-  const { ref: stage, inView: stageNear } = useInView<HTMLDivElement>({ rootMargin: "500px", once: true });
+  const { ref: stage, inView: stageNear } = useInView<HTMLDivElement>({ rootMargin: "1600px", once: true });
 
   // The journey pins for its length; the scroll position picks the step.
   useEffect(() => {

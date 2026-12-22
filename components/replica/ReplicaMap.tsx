@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MapLibreMap, Marker, StyleSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { STATUS_META, type LiveStatus, type LngLat } from "@/data/appReplicaData";
@@ -96,7 +96,26 @@ export default function ReplicaMap({
     }
   };
 
+  // The map (its library and a WebGL context of its own) starts when the
+  // replica is about to scroll into view, not while the page is still loading.
+  const [near, setNear] = useState(false);
   useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        io.disconnect();
+      },
+      { rootMargin: "600px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!near) return;
     let cancelled = false;
     let instance: MapLibreMap | null = null;
     import("maplibre-gl").then((lib) => {
@@ -138,7 +157,7 @@ export default function ReplicaMap({
     };
     // The map is rebuilt only when the theme changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme]);
+  }, [theme, near]);
 
   useEffect(sync);
 

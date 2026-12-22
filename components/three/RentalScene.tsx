@@ -335,8 +335,12 @@ export default function RentalScene({ step, tier, reduced, flash, shift = 0 }: R
   const poolBoost = useRef(1);
   const fleetMix = useRef(0);
 
-  // Heavy layers mount the first time the journey gets near them, then stay.
-  const [seen, setSeen] = useState({ lineup: step <= 3, road: Math.abs(step - 7) <= 1, fleet: step >= 10 });
+  // Every layer is mounted from the start, so the canvas compiles all of their
+  // shaders in the background before the first frame and none of them hitches
+  // in mid-scroll. Low-tier devices (software rendering, no parallel compile)
+  // still mount the heavy ones the first time the journey gets near them.
+  const eager = tier !== "low";
+  const [seen, setSeen] = useState({ lineup: eager || step <= 3, road: eager || Math.abs(step - 7) <= 1, fleet: eager || step >= 10 });
   useEffect(() => {
     setSeen((s) => {
       const next = { lineup: s.lineup || step <= 3, road: s.road || Math.abs(step - 7) <= 1, fleet: s.fleet || step >= 10 };

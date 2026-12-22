@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, CalendarCheck, Mail, Phone } from "lucide-react";
-import HomeExperience from "@/components/animations/HomeExperience";
+import FilmHero from "@/components/animations/FilmHero";
 import DemoButton from "@/components/rent360/DemoButton";
 import Rent360Teaser from "@/components/rent360/Rent360Teaser";
 import AppReplica from "@/components/replica/AppReplica";
@@ -19,8 +19,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export default function HomePage() {
   return (
     <div className={s.page}>
-      {/* Hero: the animated 3D platform story */}
-      <HomeExperience />
+      {/* Hero: the fleet film. The animated 3D story opens from it, on /experience. */}
+      <FilmHero />
 
       <section className={s.statsBlock}>
         <dl className={s.stats}>

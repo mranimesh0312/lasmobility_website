@@ -48,6 +48,8 @@ function probe(): DeviceCapabilities {
   return { webgl, tier, coarsePointer, renderer };
 }
 
+let probed: DeviceCapabilities | null = null;
+
 /**
  * GPU-aware quality tier. `high` (dedicated graphics) gets postprocessing,
  * reflections and DPR up to 1.5; `medium` bloom-free with DPR 1.25; `low` (software GL, weak devices)
@@ -62,7 +64,10 @@ export function useDeviceQuality(): DeviceCapabilities {
   });
 
   useEffect(() => {
-    setCaps(probe());
+    // One probe per page view: it creates (and drops) a WebGL context, which
+    // is slow enough on some drivers to matter when every 3D surface asks.
+    probed ??= probe();
+    setCaps(probed);
   }, []);
 
   return caps;

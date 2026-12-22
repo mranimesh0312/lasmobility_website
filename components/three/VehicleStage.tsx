@@ -95,13 +95,13 @@ export default function VehicleStage({
   cameraPosition = [6.2, 2.1, 6.4],
   coarsePointer = false,
 }: VehicleStageProps) {
-  const [tier, setTier] = useState<QualityTier>("medium");
   const [touchActive, setTouchActive] = useState(false);
   const interactive = !coarsePointer || touchActive;
 
   return (
     <div className={`${styles.stage} ${className ?? ""}`}>
-      <SceneCanvas className={styles.canvas} label={label} camera={{ position: cameraPosition, fov: 32 }} maxTier="medium" onTier={setTier} continuous={hazards}>
+      <SceneCanvas className={styles.canvas} label={label} camera={{ position: cameraPosition, fov: 32 }} maxTier="medium" continuous={hazards}>
+        {(tier) => (
         <StageContent
           variant={variant}
           paint={paint}
@@ -114,6 +114,7 @@ export default function VehicleStage({
           interactive={interactive}
           tier={tier}
         />
+        )}
       </SceneCanvas>
       {coarsePointer && (
         <button type="button" className={styles.touchToggle} aria-pressed={touchActive} onClick={() => setTouchActive((v) => !v)}>

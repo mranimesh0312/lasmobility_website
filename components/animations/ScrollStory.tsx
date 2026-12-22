@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import SceneCanvas from "@/components/three/SceneCanvas";
+import StoryScene from "@/components/three/StoryScene";
 import { ArrowDown, ArrowRight, CalendarCheck, X } from "lucide-react";
 import { gsap, ScrollTrigger } from "./gsap";
 import { scrollToTarget } from "./SmoothScroll";
@@ -14,13 +15,11 @@ import { invalidateScenes } from "@/components/three/SceneCanvas";
 import { CTA_COPY, STORY_CHAPTERS, STORY_SCREEN_IDS } from "@/data/storyChapters";
 import { COMPONENTS } from "@/data/vehicleHotspots";
 import { featureById, type FeatureEntry } from "@/data/featureManifest";
-import { useExperienceStore, type QualityTier } from "@/stores/experienceStore";
+import { useExperienceStore } from "@/stores/experienceStore";
 import { useTheme } from "@/context/ThemeContext";
 import { useBookDemo } from "@/context/BookDemoContext";
 import styles from "./ScrollStory.module.scss";
 
-const SceneCanvas = dynamic(() => import("@/components/three/SceneCanvas"), { ssr: false });
-const StoryScene = dynamic(() => import("@/components/three/StoryScene"), { ssr: false });
 
 const CHAPTER_LABELS = ["Intro", "Fleet", "Road", "GPS", "Telemetry", "Twin", "Platform", "Screens", "Demo"];
 /** Scroll distance per chapter, as a fraction of the viewport height. */
@@ -46,8 +45,18 @@ export default function ScrollStory() {
   const inspector = useRef<HTMLElement>(null);
   const connector = useRef<SVGPathElement>(null);
   const connectorDot = useRef<SVGCircleElement>(null);
-  const [tier, setTier] = useState<QualityTier>("medium");
   const [chapter, setChapter] = useState(0);
+  // Chapter demos (four of them hold a map with its own WebGL context) mount
+  // when their chapter is next, the first one once the 3D scene has had the
+  // page to itself for a moment. Mounted at load they held up the hero.
+  const [reach, setReach] = useState(0);
+  useEffect(() => {
+    const id = window.setTimeout(() => setReach((r) => Math.max(r, 1)), 4000);
+    return () => window.clearTimeout(id);
+  }, []);
+  useEffect(() => {
+    if (chapter > 0) setReach((r) => Math.max(r, chapter + 1));
+  }, [chapter]);
   const [screenIndex, setScreenIndex] = useState(0);
   const focus = useExperienceStore((s) => s.focusHotspot);
   const setFocus = useExperienceStore((s) => s.setFocusHotspot);
@@ -227,8 +236,8 @@ export default function ScrollStory() {
   return (
     <section ref={root} className={`${styles.story} theme-dark-scope`} aria-label="LAS Mobility platform story">
       <div ref={stage} className={`${styles.stage} ${focusInfo && chapter === 0 ? styles.stageFocus : ""}`}>
-        <SceneCanvas className={styles.canvas} label="Interactive 3D vehicle" camera={{ position: [6, 1.6, 6], fov: 30 }} onTier={setTier}>
-          <StoryScene tier={tier} screens={screens} theme={theme} interactive onFocusScreen={onFocusScreen} />
+        <SceneCanvas className={styles.canvas} label="Interactive 3D vehicle" camera={{ position: [6, 1.6, 6], fov: 30 }}>
+          {(t) => <StoryScene tier={t} screens={screens} theme={theme} interactive onFocusScreen={onFocusScreen} />}
         </SceneCanvas>
         {/* Opening: the stage lifts out of darkness under a single light sweep. */}
         <div className={styles.introVeil} aria-hidden="true" />
@@ -270,7 +279,7 @@ export default function ScrollStory() {
               </p>
               <h2 className={styles.chapterTitle}>{c.title}</h2>
               <p className={styles.chapterBody}>{c.body}</p>
-              <ChapterDetail id={c.id} />
+              {i <= reach && <ChapterDetail id={c.id} />}
               {c.points && !hasChapterDetail(c.id) && (
                 <ul className={styles.points}>
                   {c.points.map((p) => (

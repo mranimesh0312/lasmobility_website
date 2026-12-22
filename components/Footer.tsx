@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MapPin, Phone, Instagram, Linkedin, ArrowRight } from "lucide-react";
+import { Mail, MapPin, Phone, Instagram, Linkedin, Facebook, ArrowRight } from "lucide-react";
 import ThemeLogo from "@/components/ThemeLogo";
 import { COMPANY } from "@/data/company";
 
@@ -39,6 +39,11 @@ const socialLinks = [
     href: COMPANY.linkedin,
     label: "LinkedIn",
     icon: Linkedin
+  },
+  {
+    href: COMPANY.facebook,
+    label: "Facebook",
+    icon: Facebook
   }
 ];
 

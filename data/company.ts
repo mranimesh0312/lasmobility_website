@@ -16,4 +16,5 @@ export const COMPANY = {
   address: "Sector-70A, Palra, Gurugram, Haryana – 122101, India",
   linkedin: "https://www.linkedin.com/company/lasmobility/",
   instagram: "https://www.instagram.com/lasmobility?igsh=MWptcjhza25udmgzbw%3D%3D&utm_source=qr",
+  facebook: "https://www.facebook.com/share/1GpgZDRwvm/?mibextid=wwXIfr",
 } as const;

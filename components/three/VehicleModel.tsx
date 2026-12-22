@@ -1,6 +1,6 @@
 "use client";
 
-import { Component, Suspense, useEffect, type MutableRefObject, type ReactNode } from "react";
+import { Component, useEffect, type MutableRefObject, type ReactNode } from "react";
 import { HERO_VARIANT, type ComponentId, type VehicleVariant } from "./vehicleSpecs";
 import ProceduralVehicle from "./ProceduralVehicle";
 import ConceptCar, { preloadConceptCar } from "./ConceptCar";
@@ -50,8 +50,8 @@ function Ready({ onReady }: { onReady?: () => void }) {
 
 /**
  * The vehicle shown on every 3D surface. The hero variant is a glTF model,
- * lazily loaded, with a procedural body of the same proportions standing in
- * while it loads or if it cannot be fetched; SUV, sedan and van are
+ * preloaded with the page, with a procedural body of the same proportions
+ * standing in if it cannot be fetched; SUV, sedan and van are
  * procedural. All of them share one material set and one animation contract
  * (paint cross-fade, wheel spin, lamps, hazards, x-ray twin).
  */
@@ -65,9 +65,10 @@ export default function VehicleModel({ variant = HERO_VARIANT, paint, anim, high
   if (variant !== "concept") return procedural;
   return (
     <ModelBoundary fallback={procedural}>
-      <Suspense fallback={procedural}>
-        <ConceptCar paint={paint} anim={anim} highlight={highlight} onComponentSelect={onComponentSelect} lowDetail={lowDetail} scanColor={scanColor} onReady={onReady} />
-      </Suspense>
+      {/* No Suspense here: the file is preloaded with the page and the canvas
+          waits for it, so the scene is built and its shaders compiled once,
+          with no stand-in body swapped out a moment later. */}
+      <ConceptCar paint={paint} anim={anim} highlight={highlight} onComponentSelect={onComponentSelect} lowDetail={lowDetail} scanColor={scanColor} onReady={onReady} />
     </ModelBoundary>
   );
 }

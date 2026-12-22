@@ -14,6 +14,7 @@ const ADMIN_RECIPIENTS = [
 
 const INSTAGRAM_URL = "https://www.instagram.com/lasmobility?igsh=MWptcjhza25udmgzbw%3D%3D&utm_source=qr";
 const LINKEDIN_URL = "https://www.linkedin.com/company/lasmobility/";
+const FACEBOOK_URL = "https://www.facebook.com/share/1GpgZDRwvm/?mibextid=wwXIfr";
 
 type GraphRecipient = {
   emailAddress: {
@@ -154,6 +155,12 @@ function emailShell(content: string) {
                   <td>
                     <a href="${LINKEDIN_URL}" style="display:inline-block;text-decoration:none;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px;color:#0891b2;font-size:12px;font-weight:800;">
                       <span style="font-size:14px;vertical-align:-1px;">in</span>&nbsp; LinkedIn
+                    </a>
+                  </td>
+                  <td style="width:10px;"></td>
+                  <td>
+                    <a href="${FACEBOOK_URL}" style="display:inline-block;text-decoration:none;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px;color:#0891b2;font-size:12px;font-weight:800;">
+                      <span style="font-size:14px;vertical-align:-1px;">f</span>&nbsp; Facebook
                     </a>
                   </td>
                 </tr>

@@ -5,7 +5,6 @@ import SceneCanvas from "./SceneCanvas";
 import RentalScene from "./RentalScene";
 import { clampStep, RENTAL_STEPS } from "./rentalPoses";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import type { QualityTier } from "@/stores/experienceStore";
 import styles from "./RentalStage.module.scss";
 
 /** What the vehicle is doing at each step, for assistive technology (the canvas shows no text). */
@@ -35,7 +34,6 @@ const SCENES = [
  * on an ancestor: the whole scene is then composed that far to the left.
  */
 export default function RentalStage({ step, className }: { step: number; className?: string }) {
-  const [tier, setTier] = useState<QualityTier>("medium");
   const reduced = useReducedMotion();
   const flash = useRef<HTMLDivElement>(null);
   const s = clampStep(step);
@@ -63,9 +61,8 @@ export default function RentalStage({ step, className }: { step: number; classNa
         camera={{ position: [9, 2.4, 6], fov: 30 }}
         continuous={!reduced}
         maxTier="medium"
-        onTier={setTier}
       >
-        <RentalScene step={s} tier={tier} reduced={reduced} flash={flash} shift={shift} />
+        {(tier) => <RentalScene step={s} tier={tier} reduced={reduced} flash={flash} shift={shift} />}
       </SceneCanvas>
       <div className={styles.vignette} aria-hidden="true" />
       <div ref={flash} className={styles.flash} aria-hidden="true" />

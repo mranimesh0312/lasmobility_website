@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import dynamic from "next/dynamic";
+import SceneCanvas from "@/components/three/SceneCanvas";
+import StoryScene from "@/components/three/StoryScene";
 import { X } from "lucide-react";
 import HeroCopy from "./HeroCopy";
 import HeroReel from "./HeroReel";
@@ -19,8 +20,6 @@ import { useTheme } from "@/context/ThemeContext";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import styles from "./StoryStatic.module.scss";
 
-const SceneCanvas = dynamic(() => import("@/components/three/SceneCanvas"), { ssr: false });
-const StoryScene = dynamic(() => import("@/components/three/StoryScene"), { ssr: false });
 
 /** From here up the stage sits beside the copy and the copy scrolls normally. */
 const WIDE = "(min-width: 992px)";

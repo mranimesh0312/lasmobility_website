@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
-import { ArrowRight, CalendarCheck } from "lucide-react";
+import { preload } from "react-dom";
+import { ArrowRight, Box, CalendarCheck } from "lucide-react";
 import styles from "./ScrollStory.module.scss";
 
 const at = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
@@ -11,11 +12,17 @@ const at = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 let introStart: number | null = null;
 
 /**
- * Hero headline + CTAs, shared by the cinematic, static and server-rendered
- * heroes. The opening reveal is CSS only (masked headline, short stagger,
+ * Hero headline + CTAs, shared by the home film hero (`experienceLink`: its
+ * second action opens the 3D page) and the 3D story's heroes. The opening reveal is CSS only (masked headline, short stagger,
  * done by ~1 s) so it runs from the first paint and needs no JavaScript.
  */
-export default function HeroCopy() {
+/** Start fetching the 3D page's code and model as soon as the visitor aims at its button. */
+function warmExperience() {
+  void import("./HomeExperience");
+  preload("/models/concept-car.glb", { as: "fetch", crossOrigin: "anonymous" });
+}
+
+export default function HeroCopy({ experienceLink = false }: { experienceLink?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
 
   // The copy is painted by the server shell first and remounted when the 3D
@@ -46,9 +53,15 @@ export default function HeroCopy() {
         <Link href="/contact" className={styles.ctaPrimary}>
           <CalendarCheck size={16} /> Book a free demo
         </Link>
-        <Link href="/features" className={styles.ctaGhost}>
-          Explore platform <ArrowRight size={16} />
-        </Link>
+        {experienceLink ? (
+          <Link href="/experience" className={styles.ctaGhost} onPointerEnter={warmExperience} onFocus={warmExperience} onTouchStart={warmExperience}>
+            <Box size={16} /> Explore in 3D
+          </Link>
+        ) : (
+          <Link href="/features" className={styles.ctaGhost}>
+            Explore platform <ArrowRight size={16} />
+          </Link>
+        )}
       </div>
       <ul className={`${styles.proof} ${styles.introRise}`} style={at(0.54)}>
         <li>Live GPS tracking</li>
