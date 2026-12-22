@@ -7,7 +7,8 @@ import Rent360Screen from "./Rent360Screens";
 import { BEYOND, CAPABILITIES, RENT360, RENTAL_MODELS } from "@/data/rent360";
 import DemoButton from "./DemoButton";
 import Rent360Film from "./Rent360Film";
-import Rent360Journey from "./Rent360Journey";
+import Rent360Steps from "./Rent360Steps";
+import Explore3DLink from "./Explore3DLink";
 import styles from "./Rent360.module.scss";
 
 /** Rent360: the rental and leasing module, told the way its film tells it. */
@@ -42,6 +43,7 @@ export default function Rent360Page() {
               <a href="#journey" className={styles.ghost}>
                 See the journey <ArrowDown size={16} />
               </a>
+              <Explore3DLink className={styles.ghost} />
             </div>
           </div>
           <Rent360Film className={styles.heroFilm} priority />
@@ -55,8 +57,11 @@ export default function Rent360Page() {
             <p className={styles.kicker}>The journey</p>
             <h2 className={styles.h2}>From the first enquiry to the final payment.</h2>
             <p className={styles.sub}>Twelve steps, one record. Follow a single rental the way your counter team will run it.</p>
+            <div className={styles.ctas}>
+              <Explore3DLink className={styles.ghost}>Watch this journey in 3D</Explore3DLink>
+            </div>
           </header>
-          <Rent360Journey />
+          <Rent360Steps />
         </div>
       </section>
 

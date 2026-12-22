@@ -5,6 +5,7 @@ const routes = [
   "/features",
   "/experience",
   "/rent360",
+  "/rent360/experience",
   "/solutions",
   "/industries",
   "/ai-intelligence",

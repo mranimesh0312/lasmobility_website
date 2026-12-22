@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { preload } from "react-dom";
 import Rent360Page from "@/components/rent360/Rent360Page";
 
 export const metadata: Metadata = {
@@ -15,7 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  // The journey's vehicle: fetched alongside the scripts, not after the 3D code has loaded.
-  preload("/models/concept-car.glb", { as: "fetch", crossOrigin: "anonymous" });
   return <Rent360Page />;
 }

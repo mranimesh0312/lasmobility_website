@@ -1220,7 +1220,9 @@ $stage-max: 660px;
   }
 
   // The product screen opens in a sheet instead (full size, nothing cut).
-  .screen {
+  // Scoped to the journey and the step list: other rows keep their screens.
+  .panel .screen,
+  .stepRow .screen {
     display: none;
   }
 
@@ -1511,5 +1513,28 @@ $stage-max: 660px;
   .panel,
   .panel[data-active="true"] {
     transition: none;
+  }
+}
+
+// ---------- steps: the journey as a plain list (no pin, no 3D) ----------
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepRow {
+  // Phones: copy only, the screen opens in a sheet; a rule keeps the rhythm.
+  @media (max-width: 991px) {
+    padding-top: $spacing-8;
+    border-top: 1px solid var(--border);
+
+    .beyondCopy h3 {
+      font-size: clamp(1.6rem, 7vw, 2.1rem);
+    }
+
+    .viewScreen {
+      margin-top: $spacing-5;
+    }
   }
 }
