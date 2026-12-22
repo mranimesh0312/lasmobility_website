@@ -176,8 +176,8 @@ export default function SolutionsPage() {
             Solutions
           </span>
           <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl" style={{ color: "var(--text-primary)" }}>
-            Fleet intelligence built around
-            <br />
+            Fleet intelligence built around{" "}
+            <br className="hidden sm:block" />
             <span style={{ color: "var(--success)" }}>how your fleet operates</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8" style={{ color: "var(--text-secondary)" }}>
@@ -204,8 +204,8 @@ export default function SolutionsPage() {
               { value: "↓ 22%",  label: "Avg cost reduction across fleets" },
               { value: "99.9%",  label: "Platform uptime SLA" },
             ].map(({ value, label }, i) => (
-              <div key={label} className="px-8 py-10 text-center" style={{ borderRight: i < 3 ? "1px solid var(--border)" : undefined }}>
-                <p className="text-3xl font-bold" style={{ color: "var(--success)" }}>{value}</p>
+              <div key={label} className={`px-2 py-7 text-center sm:px-8 sm:py-10 ${i % 2 === 0 ? "border-r" : i === 1 ? "lg:border-r" : ""} ${i < 2 ? "border-b lg:border-b-0" : ""}`} style={{ borderColor: "var(--border)" }}>
+                <p className="break-words text-2xl font-bold sm:text-3xl" style={{ color: "var(--success)" }}>{value}</p>
                 <p className="mt-1 text-sm" style={{ color: "var(--text-muted)" }}>{label}</p>
               </div>
             ))}
@@ -233,10 +233,10 @@ export default function SolutionsPage() {
                   <Image src={image} alt={title} fill className="object-cover opacity-80" sizes="(max-width:1024px) 100vw, 50vw" />
                   <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 40%, rgb(var(--ink-deep-rgb) / 0.85))" }} />
                   {/* Stats overlay */}
-                  <div className="absolute bottom-4 left-4 right-4 flex gap-3 lg:[direction:ltr]">
+                  <div className="absolute bottom-3 left-3 right-3 flex gap-2 sm:bottom-4 sm:left-4 sm:right-4 sm:gap-3 lg:[direction:ltr]">
                     {stats.map(({ value, label }) => (
-                      <div key={label} className="flex-1 rounded-xl px-3 py-2.5 text-center backdrop-blur-md" style={{ background: "rgb(var(--ink-deep-rgb) / 0.7)", border: "1px solid rgb(var(--white-rgb) / 0.1)" }}>
-                        <p className="text-lg font-bold" style={{ color }}>{value}</p>
+                      <div key={label} className="min-w-0 flex-1 rounded-xl px-1.5 py-2.5 text-center backdrop-blur-md sm:px-3" style={{ background: "rgb(var(--ink-deep-rgb) / 0.7)", border: "1px solid rgb(var(--white-rgb) / 0.1)" }}>
+                        <p className="text-sm font-bold sm:text-lg" style={{ color }}>{value}</p>
                         <p className="text-[10px] leading-tight" style={{ color: "rgb(var(--white-rgb) / 0.55)" }}>{label}</p>
                       </div>
                     ))}
@@ -244,7 +244,7 @@ export default function SolutionsPage() {
                 </div>
 
                 {/* Content panel */}
-                <div className="flex flex-col justify-center p-8 lg:[direction:ltr]">
+                <div className="flex flex-col justify-center p-6 sm:p-8 lg:[direction:ltr]">
                   <div className="flex items-center gap-3 mb-4">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: `color-mix(in srgb, ${color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 21%, transparent)` }}>
                       <Icon className="h-5 w-5" style={{ color }} />
@@ -253,16 +253,16 @@ export default function SolutionsPage() {
                   </div>
                   <h2 className="text-2xl font-bold leading-snug" style={{ color: "var(--text-primary)" }}>{headline}</h2>
                   <p className="mt-3 text-sm leading-7" style={{ color: "var(--text-secondary)" }}>{description}</p>
-                  <ul className="mt-5 grid grid-cols-2 gap-y-2 gap-x-4">
+                  <ul className="mt-5 grid gap-x-4 gap-y-2 sm:grid-cols-2">
                     {features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-xs" style={{ color: "var(--text-secondary)" }}>
+                      <li key={f} className="flex items-start gap-2 text-sm sm:text-xs" style={{ color: "var(--text-secondary)" }}>
                         <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color }} />
                         {f}
                       </li>
                     ))}
                   </ul>
                   <div className="mt-6">
-                    <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition hover:opacity-80"
+                    <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-80"
                       style={{ background: `color-mix(in srgb, ${color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 21%, transparent)`, color }}>
                       Get a demo for {title} <ArrowRight className="h-3.5 w-3.5" />
                     </Link>

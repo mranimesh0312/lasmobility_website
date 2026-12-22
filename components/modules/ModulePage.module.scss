@@ -423,6 +423,13 @@
     padding: 24px 16px;
     border-top: 1px solid var(--border);
 
+    // Phones: icon above the text, so the copy gets the full half-width
+    // instead of wrapping one word per line beside the icon.
+    @include respond-to("xs") {
+      flex-direction: column;
+      padding: 20px 12px;
+    }
+
     @include respond-up("lg") {
       padding: 28px 24px;
 

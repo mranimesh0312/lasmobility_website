@@ -1,69 +1,17 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import { createPortal } from "react-dom";
+import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowRight, Briefcase, CheckCircle2, ChevronDown, Code2,
-  Globe, Loader2, Mail, MapPin, Rocket, Search, Shield, SlidersHorizontal,
-  Star, Upload, Users, X, Zap,
+  ArrowDown, ArrowRight, Briefcase, ChevronDown, Globe, Mail, MapPin,
+  Rocket, Search, Star, Users, X, Zap,
 } from "lucide-react";
-import SectionHeader from "@/components/SectionHeader";
 import CTASection from "@/components/CTASection";
-import EmailInput from "@/components/EmailInput";
 import GlobalHiringMap from "@/components/GlobalHiringMap";
-import { useToast } from "@/context/ToastContext";
-
-/* ─── Country data for phone input ──────────────────────────────── */
-const COUNTRIES_PHONE = [
-  { code: "IN", name: "India",                dial: "+91"  },
-  { code: "US", name: "United States",        dial: "+1"   },
-  { code: "GB", name: "United Kingdom",       dial: "+44"  },
-  { code: "AE", name: "United Arab Emirates", dial: "+971" },
-  { code: "SA", name: "Saudi Arabia",         dial: "+966" },
-  { code: "AU", name: "Australia",            dial: "+61"  },
-  { code: "SG", name: "Singapore",            dial: "+65"  },
-  { code: "MY", name: "Malaysia",             dial: "+60"  },
-  { code: "DE", name: "Germany",              dial: "+49"  },
-  { code: "FR", name: "France",               dial: "+33"  },
-  { code: "CA", name: "Canada",               dial: "+1"   },
-  { code: "BR", name: "Brazil",               dial: "+55"  },
-  { code: "ZA", name: "South Africa",         dial: "+27"  },
-  { code: "NG", name: "Nigeria",              dial: "+234" },
-  { code: "KE", name: "Kenya",                dial: "+254" },
-  { code: "PK", name: "Pakistan",             dial: "+92"  },
-  { code: "BD", name: "Bangladesh",           dial: "+880" },
-  { code: "LK", name: "Sri Lanka",            dial: "+94"  },
-  { code: "PH", name: "Philippines",          dial: "+63"  },
-  { code: "ID", name: "Indonesia",            dial: "+62"  },
-  { code: "TH", name: "Thailand",             dial: "+66"  },
-  { code: "VN", name: "Vietnam",              dial: "+84"  },
-  { code: "JP", name: "Japan",                dial: "+81"  },
-  { code: "KR", name: "South Korea",          dial: "+82"  },
-  { code: "CN", name: "China",                dial: "+86"  },
-  { code: "QA", name: "Qatar",                dial: "+974" },
-  { code: "KW", name: "Kuwait",               dial: "+965" },
-  { code: "BH", name: "Bahrain",              dial: "+973" },
-  { code: "OM", name: "Oman",                 dial: "+968" },
-  { code: "EG", name: "Egypt",                dial: "+20"  },
-  { code: "TR", name: "Turkey",               dial: "+90"  },
-  { code: "PL", name: "Poland",               dial: "+48"  },
-  { code: "NL", name: "Netherlands",          dial: "+31"  },
-  { code: "IT", name: "Italy",                dial: "+39"  },
-  { code: "ES", name: "Spain",                dial: "+34"  },
-  { code: "NZ", name: "New Zealand",          dial: "+64"  },
-  { code: "HK", name: "Hong Kong",            dial: "+852" },
-  { code: "TW", name: "Taiwan",               dial: "+886" },
-  { code: "MA", name: "Morocco",              dial: "+212" },
-  { code: "NP", name: "Nepal",                dial: "+977" },
-].sort((a, b) => a.name.localeCompare(b.name));
-
-function flagPhone(code: string) {
-  return code
-    .toUpperCase()
-    .replace(/./g, (c) => String.fromCodePoint(0x1f1e6 - 65 + c.charCodeAt(0)));
-}
+import { COMPANY } from "@/data/company";
+import ApplyDialog from "./ApplyDialog";
+import s from "./Careers.module.scss";
 
 /* ─────────────────────────────────────────
    DATA
@@ -682,18 +630,8 @@ const jobs: Job[] = [
   },
 ];
 
-const deptColors: Record<string, string> = {
-  Engineering:         "rgb(var(--accent-rgb) / 0.15)",
-  Sales:               "rgb(var(--violet-rgb) / 0.15)",
-  Infrastructure:      "rgb(var(--warning-rgb) / 0.15)",
-  Product:             "rgb(var(--success-rgb) / 0.15)",
-  "Customer Success":  "rgba(236,72,153,0.15)",
-  "Human Resources":   "rgb(var(--violet-rgb) / 0.15)",
-  Operations:          "rgba(249,115,22,0.15)",
-  KAM:                 "rgb(var(--accent-rgb) / 0.15)",
-  "Accounts & Finance":"rgb(var(--warning-rgb) / 0.15)",
-};
-const deptText: Record<string, string> = {
+/** One small colour cue per department, from the site tokens. */
+const deptTone: Record<string, string> = {
   Engineering:         "var(--accent)",
   Sales:               "var(--violet)",
   Infrastructure:      "var(--warning)",
@@ -706,594 +644,86 @@ const deptText: Record<string, string> = {
 };
 
 /* ─────────────────────────────────────────
-   APPLICATION MODAL
+   JOB ROW
 ───────────────────────────────────────── */
 
-const ACCEPTED_MIME = [
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-];
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
-
-function ApplyModal({
-  job,
-  onClose,
-}: {
-  job: Job;
-  onClose: () => void;
-}) {
-  const { addToast } = useToast();
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail]       = useState("");
-  const [phone, setPhone]       = useState("");
-  const [selectedCountry, setSelectedCountry] = useState(
-    COUNTRIES_PHONE.find((c) => c.code === "IN")!
-  );
-  const [countryOpen, setCountryOpen]   = useState(false);
-  const [countrySearch, setCountrySearch] = useState("");
-  const [linkedin, setLinkedin] = useState("");
-  const [portfolio, setPortfolio] = useState("");
-  const [coverLetter, setCoverLetter] = useState("");
-  const [file, setFile]         = useState<File | null>(null);
-  const [fileError, setFileError] = useState<string | null>(null);
-  const [dragging, setDragging] = useState(false);
-  const [status, setStatus]     = useState<"idle" | "loading" | "success">("idle");
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const firstInputRef = useRef<HTMLInputElement>(null);
-  const countryRef   = useRef<HTMLDivElement>(null);
-  const searchRef    = useRef<HTMLInputElement>(null);
-
-  const filteredCountries = COUNTRIES_PHONE.filter(
-    (c) =>
-      c.name.toLowerCase().includes(countrySearch.toLowerCase()) ||
-      c.dial.includes(countrySearch)
-  );
-
-  // Focus search when country dropdown opens
-  useEffect(() => { if (countryOpen) searchRef.current?.focus(); }, [countryOpen]);
-
-  // Close country dropdown on outside click
-  useEffect(() => {
-    function handler(e: MouseEvent) {
-      if (countryRef.current && !countryRef.current.contains(e.target as Node)) {
-        setCountryOpen(false);
-        setCountrySearch("");
-      }
-    }
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
-
-  // Focus trap & Escape key
-  useEffect(() => {
-    firstInputRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
-
-  const validateFile = useCallback((f: File): string | null => {
-    if (!ACCEPTED_MIME.includes(f.type)) return "Only PDF, DOC, and DOCX files are accepted.";
-    if (f.size > MAX_FILE_BYTES) return `File is too large (${(f.size / 1024 / 1024).toFixed(1)} MB). Maximum 5 MB.`;
-    return null;
-  }, []);
-
-  const handleFileSelect = useCallback((f: File) => {
-    const err = validateFile(f);
-    setFileError(err);
-    setFile(err ? null : f);
-  }, [validateFile]);
-
-  const onDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    setDragging(false);
-    const dropped = e.dataTransfer.files[0];
-    if (dropped) handleFileSelect(dropped);
-  }, [handleFileSelect]);
-
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (status === "loading") return;
-    if (!file) { setFileError("Please upload your resume."); return; }
-
-    setStatus("loading");
-    const fd = new FormData();
-    fd.append("fullName", fullName);
-    fd.append("email", email);
-    fd.append("phone", `${selectedCountry.dial} ${phone}`.trim());
-    fd.append("linkedin", linkedin);
-    fd.append("portfolio", portfolio);
-    fd.append("coverLetter", coverLetter);
-    fd.append("jobTitle", job.title);
-    fd.append("resume", file);
-
-    try {
-      const res = await fetch("/api/apply", { method: "POST", body: fd });
-      const data = await res.json();
-      if (!res.ok) {
-        addToast(data?.error ?? "We could not submit your application right now. Please try again or contact support@lasmobility.com.", "error");
-        setStatus("idle");
-      } else {
-        setStatus("success");
-      }
-    } catch {
-      addToast("We could not submit your application right now. Please try again or contact support@lasmobility.com.", "error");
-      setStatus("idle");
-    }
-  };
-
-  const content = (
-    <div
-      className="fixed inset-0 z-[999] flex items-center justify-center p-4"
-      style={{ background: "rgb(var(--ink-deep-rgb) / 0.8)", backdropFilter: "blur(6px)" }}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Apply for ${job.title}`}
-    >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl"
-        style={{ background: "var(--bg-card)", border: "1px solid var(--border)", boxShadow: "var(--shadow-card)" }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between px-6 py-5 rounded-t-2xl"
-          style={{ background: "var(--bg-card)", borderBottom: "1px solid var(--border)" }}>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--accent-text)" }}>
-              Apply Now
-            </p>
-            <h2 className="mt-0.5 text-lg font-bold" style={{ color: "var(--text-primary)" }}>
-              {job.title}
-            </h2>
-          </div>
-          <button
-            onClick={onClose}
-            className="rounded-lg p-1.5 transition hover:opacity-60"
-            style={{ color: "var(--text-muted)" }}
-            aria-label="Close modal"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* Success state */}
-        {status === "success" ? (
-          <div className="flex flex-col items-center justify-center gap-4 px-8 py-16 text-center">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            >
-              <CheckCircle2 className="h-16 w-16" style={{ color: "var(--accent-text)" }} />
-            </motion.div>
-            <h3 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>
-              Application Received!
-            </h3>
-            <p className="text-sm leading-6" style={{ color: "var(--text-secondary)" }}>
-              Thank you for applying. We have received your application and will get back to you shortly.
-            </p>
-            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-              A confirmation has been sent to your email address.
-            </p>
-            <button onClick={onClose} className="btn-primary mt-2 rounded-xl px-6 py-2.5 text-sm">
-              Close
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={onSubmit} className="px-6 py-6 space-y-5">
-            {/* Full Name */}
-            <div>
-              <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--text-primary)" }}>
-                Full Name <span style={{ color: "var(--accent-text)" }}>*</span>
-              </label>
-              <input
-                ref={firstInputRef}
-                type="text"
-                required
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="Jane Smith"
-                className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition focus:ring-2"
-                style={{
-                  background: "var(--bg-base)",
-                  border: "1px solid var(--border)",
-                  color: "var(--text-primary)",
-                }}
-              />
-            </div>
-
-            {/* Email */}
-            <div>
-              <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--text-primary)" }}>
-                Email Address <span style={{ color: "var(--accent-text)" }}>*</span>
-              </label>
-              <EmailInput
-                value={email}
-                onChange={setEmail}
-                placeholder="jane@company.com"
-                required
-                className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition focus:ring-2"
-                style={{ background: "var(--bg-base)", border: "1px solid var(--border)", color: "var(--text-primary)" }}
-              />
-            </div>
-
-            {/* Phone */}
-            <div>
-              <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--text-primary)" }}>
-                Phone Number <span style={{ color: "var(--accent-text)" }}>*</span>
-              </label>
-              <div className="flex gap-2">
-                {/* Country selector */}
-                <div className="relative shrink-0" ref={countryRef}>
-                  <button
-                    type="button"
-                    onClick={() => setCountryOpen((v) => !v)}
-                    className="flex h-full min-h-[42px] items-center gap-1.5 rounded-xl px-3 text-sm outline-none transition"
-                    style={{
-                      background: "var(--bg-base)",
-                      border: `1px solid ${countryOpen ? "var(--accent)" : "var(--border)"}`,
-                      color: "var(--text-primary)",
-                      minWidth: "90px",
-                    }}
-                  >
-                    <span className="text-base leading-none">{flagPhone(selectedCountry.code)}</span>
-                    <span className="text-xs font-semibold" style={{ color: "var(--text-secondary)" }}>
-                      {selectedCountry.dial}
-                    </span>
-                    <ChevronDown
-                      className="h-3 w-3 shrink-0"
-                      style={{
-                        color: "var(--text-muted)",
-                        transform: countryOpen ? "rotate(180deg)" : "none",
-                        transition: "transform 0.2s",
-                      }}
-                    />
-                  </button>
-
-                  {countryOpen && (
-                    <div
-                      className="absolute left-0 top-full z-50 mt-1 w-64 overflow-hidden rounded-xl shadow-2xl"
-                      style={{
-                        background: "var(--bg-deep)",
-                        border: "1px solid var(--border-accent)",
-                        boxShadow: "0 16px 48px rgb(var(--black-rgb) / 0.5)",
-                      }}
-                    >
-                      {/* Search */}
-                      <div className="p-2" style={{ borderBottom: "1px solid var(--border)" }}>
-                        <div className="flex items-center gap-2 rounded-lg px-3 py-2" style={{ background: "var(--bg-card)" }}>
-                          <Search className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--text-muted)" }} />
-                          <input
-                            ref={searchRef}
-                            type="text"
-                            placeholder="Search country or code…"
-                            value={countrySearch}
-                            onChange={(e) => setCountrySearch(e.target.value)}
-                            className="flex-1 bg-transparent text-xs outline-none"
-                            style={{ color: "var(--text-primary)" }}
-                          />
-                        </div>
-                      </div>
-                      {/* List */}
-                      <ul className="max-h-48 overflow-y-auto py-1">
-                        {filteredCountries.length === 0 && (
-                          <li className="px-4 py-3 text-xs" style={{ color: "var(--text-muted)" }}>No results</li>
-                        )}
-                        {filteredCountries.map((c) => (
-                          <li key={c.code + c.dial}>
-                            <button
-                              type="button"
-                              className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm transition hover:opacity-80"
-                              style={{
-                                background:
-                                  selectedCountry.code === c.code
-                                    ? "var(--accent-glow)"
-                                    : "transparent",
-                                color: "var(--text-primary)",
-                              }}
-                              onClick={() => {
-                                setSelectedCountry(c);
-                                setCountryOpen(false);
-                                setCountrySearch("");
-                              }}
-                            >
-                              <span className="w-5 shrink-0 text-base leading-none">{flagPhone(c.code)}</span>
-                              <span className="flex-1 truncate text-xs" style={{ color: "var(--text-secondary)" }}>{c.name}</span>
-                              <span className="shrink-0 text-xs font-bold" style={{ color: "var(--accent-text)" }}>{c.dial}</span>
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-
-                {/* Number input */}
-                <input
-                  type="tel"
-                  required
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="98765 43210"
-                  className="min-w-0 flex-1 rounded-xl px-4 py-2.5 text-sm outline-none transition focus:ring-2"
-                  style={{ background: "var(--bg-base)", border: "1px solid var(--border)", color: "var(--text-primary)" }}
-                />
-              </div>
-            </div>
-
-            {/* LinkedIn */}
-            <div>
-              <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--text-primary)" }}>
-                LinkedIn Profile URL
-                <span className="ml-1.5 text-xs font-normal" style={{ color: "var(--text-muted)" }}>(optional)</span>
-              </label>
-              <input
-                type="url"
-                value={linkedin}
-                onChange={(e) => setLinkedin(e.target.value)}
-                placeholder="https://linkedin.com/in/janesmith"
-                className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition focus:ring-2"
-                style={{ background: "var(--bg-base)", border: "1px solid var(--border)", color: "var(--text-primary)" }}
-              />
-            </div>
-
-            {/* Portfolio */}
-            <div>
-              <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--text-primary)" }}>
-                Portfolio / Website URL
-                <span className="ml-1.5 text-xs font-normal" style={{ color: "var(--text-muted)" }}>(optional)</span>
-              </label>
-              <input
-                type="url"
-                value={portfolio}
-                onChange={(e) => setPortfolio(e.target.value)}
-                placeholder="https://janesmith.dev"
-                className="w-full rounded-xl px-4 py-2.5 text-sm outline-none transition focus:ring-2"
-                style={{ background: "var(--bg-base)", border: "1px solid var(--border)", color: "var(--text-primary)" }}
-              />
-            </div>
-
-            {/* Cover Letter */}
-            <div>
-              <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--text-primary)" }}>
-                Cover Letter
-                <span className="ml-1.5 text-xs font-normal" style={{ color: "var(--text-muted)" }}>(optional, 500 char max)</span>
-              </label>
-              <textarea
-                value={coverLetter}
-                onChange={(e) => setCoverLetter(e.target.value.slice(0, 500))}
-                rows={4}
-                placeholder="Tell us why you're excited about this role and what makes you a great fit..."
-                className="w-full resize-none rounded-xl px-4 py-2.5 text-sm outline-none transition focus:ring-2"
-                style={{ background: "var(--bg-base)", border: "1px solid var(--border)", color: "var(--text-primary)" }}
-              />
-              <p className="mt-1 text-right text-xs" style={{ color: "var(--text-muted)" }}>
-                {coverLetter.length}/500
-              </p>
-            </div>
-
-            {/* Resume Upload */}
-            <div>
-              <label className="block text-sm font-semibold mb-1.5" style={{ color: "var(--text-primary)" }}>
-                Resume / CV <span style={{ color: "var(--accent-text)" }}>*</span>
-              </label>
-              <div
-                role="button"
-                tabIndex={0}
-                onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-                onDragLeave={() => setDragging(false)}
-                onDrop={onDrop}
-                onClick={() => fileInputRef.current?.click()}
-                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") fileInputRef.current?.click(); }}
-                className="flex flex-col items-center justify-center gap-3 rounded-xl px-6 py-8 text-center cursor-pointer transition"
-                style={{
-                  border: `2px dashed ${dragging ? "var(--accent)" : "var(--border)"}`,
-                  background: dragging ? "var(--accent-glow)" : "var(--bg-base)",
-                }}
-              >
-                {file ? (
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-5 w-5 shrink-0" style={{ color: "var(--accent-text)" }} />
-                    <div className="text-left">
-                      <p className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>{file.name}</p>
-                      <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                        {(file.size / 1024).toFixed(0)} KB
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={(e) => { e.stopPropagation(); setFile(null); setFileError(null); }}
-                      className="ml-2 rounded p-0.5 hover:opacity-60"
-                      style={{ color: "var(--text-muted)" }}
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    <Upload className="h-7 w-7" style={{ color: "var(--text-muted)" }} />
-                    <div>
-                      <p className="text-sm font-medium" style={{ color: "var(--text-primary)" }}>
-                        Drag & drop or <span style={{ color: "var(--accent-text)" }}>browse files</span>
-                      </p>
-                      <p className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
-                        PDF, DOC, DOCX — max 5 MB
-                      </p>
-                    </div>
-                  </>
-                )}
-              </div>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                className="hidden"
-                onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFileSelect(f); }}
-              />
-              {fileError && (
-                <p className="mt-2 text-xs" style={{ color: "var(--danger)" }}>{fileError}</p>
-              )}
-            </div>
-
-            {/* Submit */}
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="btn-primary w-full flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold disabled:opacity-60"
-            >
-              {status === "loading" ? (
-                <><Loader2 className="h-4 w-4 animate-spin" /> Submitting…</>
-              ) : (
-                <>Submit Application</>
-              )}
-            </button>
-          </form>
-        )}
-      </motion.div>
-    </div>
-  );
-
-  if (typeof window === "undefined") return null;
-  return createPortal(content, document.body);
-}
-
-/* ─────────────────────────────────────────
-   JOB CARD
-───────────────────────────────────────── */
-
-function JobCard({ job, onApply }: { job: Job; onApply: (job: Job) => void }) {
+function JobRow({ job, onApply }: { job: Job; onApply: (job: Job) => void }) {
   const [expanded, setExpanded] = useState(false);
+  const detailsId = `job-${job.id}-details`;
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4 }}
-      className="rounded-2xl overflow-hidden"
-      style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
-    >
-      {/* Card header */}
-      <div className="px-6 py-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex-1 min-w-0">
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span
-                className="rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                style={{
-                  background: deptColors[job.department] ?? "var(--accent-glow)",
-                  color: deptText[job.department] ?? "var(--accent-text)",
-                }}
-              >
-                {job.department}
-              </span>
-            </div>
-            <h3 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>
-              {job.title}
-            </h3>
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-muted)" }}>
-                <MapPin className="h-3.5 w-3.5" /> {job.location}
-              </span>
-              <span className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-muted)" }}>
-                <Briefcase className="h-3.5 w-3.5" /> {job.type}
-              </span>
-              <span className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-muted)" }}>
-                <Users className="h-3.5 w-3.5" /> {job.experience}
-              </span>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={() => setExpanded((v) => !v)}
-              className="flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition hover:opacity-80"
-              style={{ border: "1px solid var(--border)", color: "var(--text-secondary)", background: "var(--bg-base)" }}
-              aria-expanded={expanded}
-            >
-              {expanded ? "Hide Details" : "View Details"}
-              <ChevronDown
-                className="h-3.5 w-3.5 transition-transform"
-                style={{ transform: expanded ? "rotate(180deg)" : "rotate(0deg)" }}
-              />
-            </button>
-            <button
-              onClick={() => onApply(job)}
-              className="btn-primary flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
-            >
-              Apply Now
-            </button>
-          </div>
+    <li className={s.job}>
+      <div className={s.jobTop}>
+        <div className={s.jobId}>
+          <p className={s.dept} style={{ "--dept": deptTone[job.department] } as React.CSSProperties}>
+            <i aria-hidden /> {job.department}
+          </p>
+          <h3 className={s.jobTitle}>{job.title}</h3>
+          <ul className={s.meta}>
+            <li>
+              <MapPin aria-hidden /> {job.location}
+            </li>
+            <li>
+              <Briefcase aria-hidden /> {job.type}
+            </li>
+            <li>
+              <Users aria-hidden /> {job.experience}
+            </li>
+          </ul>
         </div>
 
-        {/* Overview (always visible) */}
-        <p className="mt-4 text-sm leading-6" style={{ color: "var(--text-secondary)" }}>
-          {job.overview}
-        </p>
+        <p className={s.overview}>{job.overview}</p>
+
+        <div className={s.jobActions}>
+          <button type="button" className={s.primary} onClick={() => onApply(job)} aria-label={`Apply for ${job.title}`}>
+            Apply
+          </button>
+          <button
+            type="button"
+            className={s.ghost}
+            onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            aria-controls={detailsId}
+            aria-label={`${expanded ? "Hide" : "Show"} details for ${job.title}`}
+          >
+            Details <ChevronDown aria-hidden />
+          </button>
+        </div>
       </div>
 
-      {/* Expanded JD */}
       <AnimatePresence initial={false}>
         {expanded && (
           <motion.div
             key="jd"
+            id={detailsId}
+            className={s.jd}
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            style={{ overflow: "hidden", borderTop: "1px solid var(--border)" }}
           >
-            <div className="grid gap-6 px-6 py-6 sm:grid-cols-2">
-              <JDSection title="Responsibilities" items={job.responsibilities} icon={<Code2 className="h-4 w-4" style={{ color: "var(--accent-text)" }} />} />
-              <JDSection title="Required Skills" items={job.required} icon={<Shield className="h-4 w-4" style={{ color: "var(--accent-text)" }} />} />
-              <JDSection title="Nice to Have" items={job.preferred} icon={<Star className="h-4 w-4" style={{ color: "var(--accent-text)" }} />} />
+            <div className={s.jdGrid}>
+              <JDSection title="Responsibilities" items={job.responsibilities} />
+              <JDSection title="Required skills" items={job.required} />
+              <JDSection title="Nice to have" items={job.preferred} />
             </div>
-            <div className="px-6 pb-6">
-              <button
-                onClick={() => onApply(job)}
-                className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold"
-              >
-                Apply for this Role <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
+            <button type="button" className={`${s.primary} ${s.jdApply}`} onClick={() => onApply(job)}>
+              Apply for this role <ArrowRight aria-hidden />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </li>
   );
 }
 
-function JDSection({
-  title,
-  items,
-  icon,
-}: {
-  title: string;
-  items: string[];
-  icon: React.ReactNode;
-}) {
+function JDSection({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <div className="flex items-center gap-2 mb-3">
-        {icon}
-        <h4 className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>{title}</h4>
-      </div>
-      <ul className="space-y-1.5">
-        {items.map((item, i) => (
-          <li key={i} className="flex items-start gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "var(--accent-text)" }} />
-            <span className="text-xs leading-5" style={{ color: "var(--text-secondary)" }}>{item}</span>
-          </li>
+      <h4>{title}</h4>
+      <ul>
+        {items.map((item) => (
+          <li key={item}>{item}</li>
         ))}
       </ul>
     </div>
@@ -1311,17 +741,42 @@ const ALL_LOCS     = Array.from(new Set(
   jobs.flatMap((j) => j.location.split(" / "))
 )).sort();
 
+function FilterSelect({
+  label,
+  allLabel,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  allLabel: string;
+  value: string;
+  options: string[];
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className={s.filter}>
+      <select aria-label={label} value={value} data-on={value !== "All"} onChange={(e) => onChange(e.target.value)}>
+        <option value="All">{allLabel}</option>
+        {options.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+      <ChevronDown aria-hidden />
+    </div>
+  );
+}
+
 export default function CareersPage() {
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
-  const [mounted, setMounted] = useState(false);
 
   /* Search & filter state */
   const [searchQuery, setSearchQuery] = useState("");
   const [deptFilter, setDeptFilter]   = useState("All");
   const [locFilter,  setLocFilter]    = useState("All");
   const [typeFilter, setTypeFilter]   = useState("All");
-
-  useEffect(() => { setMounted(true); }, []);
 
   /* Filtered jobs */
   const q = searchQuery.trim().toLowerCase();
@@ -1332,116 +787,64 @@ export default function CareersPage() {
     const matchesQuery = !q || [
       job.title, job.department, job.location, job.overview,
       ...job.responsibilities, ...job.required, ...job.preferred,
-    ].some((s) => s.toLowerCase().includes(q));
+    ].some((str) => str.toLowerCase().includes(q));
     return matchesDept && matchesType && matchesLoc && matchesQuery;
   });
 
+  const filtering = deptFilter !== "All" || locFilter !== "All" || typeFilter !== "All" || Boolean(searchQuery);
+  const clearAll = () => {
+    setDeptFilter("All");
+    setLocFilter("All");
+    setTypeFilter("All");
+    setSearchQuery("");
+  };
+
   return (
-    <>
+    <div className={s.page}>
       {/* ── Hero ── */}
-      <section
-        className="relative overflow-hidden section-pad"
-        style={{ background: "var(--bg-deep)" }}
-      >
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(ellipse 70% 60% at 50% -10%, var(--accent-glow), transparent)" }}
-        />
-        <div className="pointer-events-none absolute inset-0 bg-grid opacity-20" />
-
-        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
-          >
-            <span
-              className="inline-block rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider"
-              style={{
-                border: "1px solid var(--border-accent)",
-                color: "var(--accent-text)",
-                background: "var(--accent-glow)",
-              }}
-            >
-              We&apos;re Hiring
-            </span>
-
-            <h1
-              className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
-              style={{ color: "var(--text-primary)" }}
-            >
-              Build the Future of{" "}
-              <span className="gradient-text">Fleet Intelligence</span>
-            </h1>
-
-            <p
-              className="mt-6 mx-auto max-w-2xl text-lg leading-8"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              We&apos;re tackling hard engineering and go-to-market problems in mobility — from processing
-              millions of GPS telemetry events in real time to winning enterprise deals across APAC and
-              MENA. Join a small, senior team where what you ship reaches production fast and affects
-              operators at scale.
-            </p>
-
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a
-                href="#roles"
-                className="btn-primary inline-flex items-center gap-2 rounded-xl px-7 py-4 text-base font-semibold"
-              >
-                <Briefcase className="h-5 w-5" />
-                See Open Roles
-              </a>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 rounded-xl px-7 py-4 text-base font-semibold transition hover:opacity-80"
-                style={{
-                  border: "1px solid var(--border)",
-                  color: "var(--text-primary)",
-                  background: "var(--bg-card)",
-                }}
-              >
-                Learn About Us <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </motion.div>
+      <section className={s.hero}>
+        <div className={s.wrap}>
+          <p className={s.kicker}>We&apos;re hiring</p>
+          <h1 className={s.h1}>
+            Build the future of <em>fleet intelligence</em>
+          </h1>
+          <p className={s.lead}>
+            We&apos;re tackling hard engineering and go-to-market problems in mobility — from processing
+            millions of GPS telemetry events in real time to winning enterprise deals across APAC and
+            MENA. Join a small, senior team where what you ship reaches production fast and affects
+            operators at scale.
+          </p>
+          <div className={s.ctas}>
+            <a href="#roles" className={s.primary}>
+              See open roles <ArrowDown aria-hidden />
+            </a>
+            <Link href="/about" className={s.ghost}>
+              Learn about us <ArrowRight aria-hidden />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* ── Why Join Us ── */}
-      <section className="section-pad" style={{ background: "var(--bg-base)" }}>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Why LAS Mobility"
-            title="Why engineers and sellers choose us"
-            description="We move fast, ship real software, and give you the context to make decisions. Here's what that looks like in practice."
-          />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {benefits.map(({ icon: Icon, title, desc }, i) => (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.07 }}
-                className="rounded-2xl p-6"
-                style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
-              >
-                <span
-                  className="flex h-11 w-11 items-center justify-center rounded-xl"
-                  style={{ background: "var(--accent-glow)" }}
-                >
-                  <Icon className="h-5 w-5" style={{ color: "var(--accent-text)" }} />
-                </span>
-                <h3 className="mt-4 text-base font-bold" style={{ color: "var(--text-primary)" }}>
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-6" style={{ color: "var(--text-secondary)" }}>
-                  {desc}
-                </p>
-              </motion.div>
-            ))}
+      <section className={s.section}>
+        <div className={s.wrap}>
+          <div className={s.head}>
+            <p className={s.kicker}>Why LAS Mobility</p>
+            <h2 className={s.h2}>Why engineers and sellers choose us</h2>
+            <p className={s.sub}>
+              We move fast, ship real software, and give you the context to make decisions. Here&apos;s what that
+              looks like in practice.
+            </p>
           </div>
+          <ul className={s.benefits}>
+            {benefits.map(({ title, desc }, i) => (
+              <li key={title}>
+                <b aria-hidden>{String(i + 1).padStart(2, "0")}</b>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -1449,212 +852,95 @@ export default function CareersPage() {
       <GlobalHiringMap />
 
       {/* ── Open Positions ── */}
-      <section id="roles" className="section-pad" style={{ background: "var(--bg-deep)" }}>
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Open Positions"
-            title="Join a team building the future of fleet"
-            description={`${jobs.length} open roles across engineering, sales, operations, HR, finance, and more.`}
-          />
+      <section id="roles" className={`${s.section} ${s.sectionDeep}`}>
+        <div className={s.wrap}>
+          <div className={s.head}>
+            <p className={s.kicker}>Open positions</p>
+            <h2 className={s.h2}>Join a team building the future of fleet</h2>
+            <p className={s.sub}>
+              {jobs.length} open roles across engineering, sales, operations, HR, finance, and more.
+            </p>
+          </div>
 
-          {/* ── Search & Filter Bar ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="mt-8 space-y-3"
-          >
-            {/* Search input */}
-            <div
-              className="flex items-center gap-3 rounded-2xl px-4 py-3 transition-shadow focus-within:shadow-lg"
-              style={{
-                background: "var(--bg-card)",
-                border: "1px solid var(--border)",
-                boxShadow: "0 2px 12px rgb(var(--black-rgb) / 0.15)",
-              }}
-            >
-              <Search className="h-4 w-4 shrink-0" style={{ color: "var(--text-muted)" }} />
+          {/* ── Search & filters ── */}
+          <div className={s.tools} role="search">
+            <div className={s.search}>
+              <Search aria-hidden />
               <input
-                type="text"
+                type="search"
+                inputMode="search"
+                enterKeyHint="search"
+                autoComplete="off"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder='Search by title, skill, department, or location — e.g. "GoLang", "Finance", "Remote"'
-                className="flex-1 bg-transparent text-sm outline-none"
-                style={{ color: "var(--text-primary)" }}
+                placeholder="Search title, skill or location"
+                aria-label="Search open roles by title, skill, department or location"
               />
               {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery("")}
-                  className="shrink-0 rounded-full p-0.5 opacity-50 transition hover:opacity-100"
-                  style={{ color: "var(--text-muted)" }}
-                  aria-label="Clear search"
-                >
-                  <X className="h-4 w-4" />
+                <button type="button" onClick={() => setSearchQuery("")} aria-label="Clear search">
+                  <X aria-hidden />
                 </button>
               )}
             </div>
 
-            {/* Filter dropdowns */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "var(--text-muted)" }}>
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                Filter:
-              </span>
+            <div className={s.filters}>
+              <FilterSelect label="Department" allLabel="All departments" value={deptFilter} options={ALL_DEPTS} onChange={setDeptFilter} />
+              <FilterSelect label="Location" allLabel="All locations" value={locFilter} options={ALL_LOCS} onChange={setLocFilter} />
+              <FilterSelect label="Job type" allLabel="All types" value={typeFilter} options={ALL_TYPES} onChange={setTypeFilter} />
+            </div>
 
-              {/* Department */}
-              <select
-                value={deptFilter}
-                onChange={(e) => setDeptFilter(e.target.value)}
-                className="rounded-xl px-3 py-1.5 text-xs font-semibold outline-none transition cursor-pointer"
-                style={{
-                  background: deptFilter !== "All" ? "var(--accent-glow)" : "var(--bg-card)",
-                  border: `1px solid ${deptFilter !== "All" ? "var(--border-accent)" : "var(--border)"}`,
-                  color: deptFilter !== "All" ? "var(--accent-text)" : "var(--text-secondary)",
-                }}
-              >
-                <option value="All">All Departments</option>
-                {ALL_DEPTS.map((d) => <option key={d} value={d}>{d}</option>)}
-              </select>
-
-              {/* Location */}
-              <select
-                value={locFilter}
-                onChange={(e) => setLocFilter(e.target.value)}
-                className="rounded-xl px-3 py-1.5 text-xs font-semibold outline-none transition cursor-pointer"
-                style={{
-                  background: locFilter !== "All" ? "var(--accent-glow)" : "var(--bg-card)",
-                  border: `1px solid ${locFilter !== "All" ? "var(--border-accent)" : "var(--border)"}`,
-                  color: locFilter !== "All" ? "var(--accent-text)" : "var(--text-secondary)",
-                }}
-              >
-                <option value="All">All Locations</option>
-                {ALL_LOCS.map((l) => <option key={l} value={l}>{l}</option>)}
-              </select>
-
-              {/* Type */}
-              <select
-                value={typeFilter}
-                onChange={(e) => setTypeFilter(e.target.value)}
-                className="rounded-xl px-3 py-1.5 text-xs font-semibold outline-none transition cursor-pointer"
-                style={{
-                  background: typeFilter !== "All" ? "var(--accent-glow)" : "var(--bg-card)",
-                  border: `1px solid ${typeFilter !== "All" ? "var(--border-accent)" : "var(--border)"}`,
-                  color: typeFilter !== "All" ? "var(--accent-text)" : "var(--text-secondary)",
-                }}
-              >
-                <option value="All">All Types</option>
-                {ALL_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
-              </select>
-
-              {/* Active filter count + clear */}
-              {(deptFilter !== "All" || locFilter !== "All" || typeFilter !== "All" || searchQuery) && (
-                <button
-                  onClick={() => { setDeptFilter("All"); setLocFilter("All"); setTypeFilter("All"); setSearchQuery(""); }}
-                  className="rounded-xl px-3 py-1.5 text-xs font-semibold transition hover:opacity-80"
-                  style={{ background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-muted)" }}
-                >
-                  Clear all
+            <div className={s.resultRow}>
+              <p aria-live="polite">
+                <b>{String(filteredJobs.length).padStart(2, "0")}</b> {filteredJobs.length === 1 ? "role" : "roles"}
+                {filtering ? " match" : " open"}
+              </p>
+              {filtering && (
+                <button type="button" className={s.textBtn} onClick={clearAll}>
+                  Clear filters
                 </button>
               )}
-
-              {/* Results count */}
-              <span className="ml-auto text-xs font-medium" style={{ color: "var(--text-muted)" }}>
-                {filteredJobs.length} {filteredJobs.length === 1 ? "role" : "roles"} found
-              </span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Job list */}
-          <div className="mt-6 space-y-4">
-            <AnimatePresence mode="popLayout">
-              {filteredJobs.length > 0 ? (
-                filteredJobs.map((job) => (
-                  <motion.div
-                    key={job.id}
-                    layout
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <JobCard job={job} onApply={setSelectedJob} />
-                  </motion.div>
-                ))
-              ) : (
-                <motion.div
-                  key="no-results"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="flex flex-col items-center justify-center gap-3 rounded-2xl py-16 text-center"
-                  style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
-                >
-                  <Search className="h-8 w-8" style={{ color: "var(--text-muted)" }} />
-                  <p className="text-base font-semibold" style={{ color: "var(--text-primary)" }}>
-                    No roles match your search
-                  </p>
-                  <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-                    Try different keywords or clear the filters
-                  </p>
-                  <button
-                    onClick={() => { setDeptFilter("All"); setLocFilter("All"); setTypeFilter("All"); setSearchQuery(""); }}
-                    className="btn-primary mt-2 rounded-xl px-5 py-2 text-xs font-semibold"
-                  >
-                    Clear filters
-                  </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          {filteredJobs.length > 0 ? (
+            <ul className={s.jobs}>
+              {filteredJobs.map((job) => (
+                <JobRow key={job.id} job={job} onApply={setSelectedJob} />
+              ))}
+            </ul>
+          ) : (
+            <div className={s.none}>
+              <h3>No roles match your search</h3>
+              <p>Try different keywords or clear the filters.</p>
+              <button type="button" className={s.ghost} onClick={clearAll}>
+                Clear filters
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
       {/* ── Don't see your role ── */}
-      <section className="section-pad" style={{ background: "var(--bg-base)" }}>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col items-center justify-between gap-6 rounded-2xl p-8 text-center sm:flex-row sm:text-left"
-            style={{ background: "var(--bg-card)", border: "1px solid var(--border-accent)" }}
-          >
-            <div className="flex items-center gap-4">
-              <span
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
-                style={{ background: "var(--accent-glow)" }}
-              >
-                <Mail className="h-6 w-6" style={{ color: "var(--accent-text)" }} />
-              </span>
-              <div>
-                <p className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>
-                  Don&apos;t see your role?
-                </p>
-                <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-                  We&apos;re always looking for exceptional talent. Send us your profile.
-                </p>
-              </div>
+      <section className={s.section}>
+        <div className={s.wrap}>
+          <div className={s.open}>
+            <div>
+              <p className={s.kicker}>Open application</p>
+              <h2>Don&apos;t see your role?</h2>
+              <p>We&apos;re always looking for exceptional talent. Send us your profile.</p>
             </div>
-            <a
-              href="mailto:support@lasmobility.com"
-              className="btn-primary shrink-0 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
-            >
-              <Mail className="h-4 w-4" />
-              support@lasmobility.com
+            <a href={COMPANY.emailHref} className={s.ghost}>
+              <Mail aria-hidden /> {COMPANY.email}
             </a>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <CTASection />
 
-      {/* ── Application Modal ── */}
-      <AnimatePresence>
-        {mounted && selectedJob && (
-          <ApplyModal job={selectedJob} onClose={() => setSelectedJob(null)} />
-        )}
-      </AnimatePresence>
-    </>
+      {/* ── Application dialog ── */}
+      {selectedJob && <ApplyDialog key={selectedJob.id} job={selectedJob} onClose={() => setSelectedJob(null)} />}
+    </div>
   );
 }

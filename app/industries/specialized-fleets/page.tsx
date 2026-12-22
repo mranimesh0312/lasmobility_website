@@ -112,8 +112,8 @@ export default function SpecializedFleetsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
             {[{ v:"Instant", l:"Alerts" }, { v:"99.9%", l:"Platform uptime" }, { v:"Multi-channel", l:"Escalation" }, { v:"Real-time", l:"Positions" }].map(({ v, l }, i) => (
-              <div key={l} className="px-8 py-10 text-center" style={{ borderRight: i < 3 ? "1px solid var(--border)" : undefined }}>
-                <p className="text-3xl font-bold" style={{ color: "var(--danger)" }}>{v}</p>
+              <div key={l} className={`px-2 py-7 text-center sm:px-8 sm:py-10 ${i % 2 === 0 ? "border-r" : i === 1 ? "lg:border-r" : ""} ${i < 2 ? "border-b lg:border-b-0" : ""}`} style={{ borderColor: "var(--border)" }}>
+                <p className="break-words text-2xl font-bold sm:text-3xl" style={{ color: "var(--danger)" }}>{v}</p>
                 <p className="mt-1 text-sm" style={{ color: "var(--text-muted)" }}>{l}</p>
               </div>
             ))}
@@ -124,12 +124,12 @@ export default function SpecializedFleetsPage() {
       <section className="section-pad" style={{ background: "var(--bg-base)" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader eyebrow="Alert Infrastructure" title="Every channel. Every alert. Under 5 seconds." description="Critical events trigger simultaneous multi-channel alerts. Push notifications, SMS, WhatsApp, and email all deliver within the 5-second SLA." />
-          <div className="mt-12 overflow-hidden rounded-2xl p-6" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
+          <div className="mt-12 overflow-hidden rounded-2xl p-4 sm:p-6" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
             <p className="mb-1 text-sm font-bold" style={{ color: "var(--text-primary)" }}>Alert Delivery Speed — By Channel</p>
             <p className="mb-5 text-xs" style={{ color: "var(--text-muted)" }}>Average end-to-end alert delivery time from trigger to recipient notification</p>
-            <div className="rounded-xl p-4" style={{ background: "var(--ink-deep)" }}><AlertSpeedChart /></div>
+            <div className="rounded-xl p-2 sm:p-4" style={{ background: "var(--ink-deep)" }}><AlertSpeedChart /></div>
             <div className="mt-4 rounded-lg p-3" style={{ background: "rgb(var(--danger-rgb) / 0.08)", border: "1px solid rgb(var(--danger-rgb) / 0.2)" }}>
-              <p className="text-xs font-semibold" style={{ color: "var(--danger)" }}>SLA — Push alerts fire in under 2 seconds. All channels confirmed within 5 seconds of the triggering event.</p>
+              <p className="text-sm font-semibold sm:text-xs" style={{ color: "var(--danger)" }}>SLA — Push alerts fire in under 2 seconds. All channels confirmed within 5 seconds of the triggering event.</p>
             </div>
           </div>
         </div>

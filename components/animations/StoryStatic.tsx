@@ -92,8 +92,8 @@ function SensorSheet({ id, onClose }: { id: ComponentId; onClose: () => void }) 
 
 /**
  * Story for phones, tablets and reduced-motion visitors: no pinning or
- * scroll-scrubbing. Headline and CTA over real footage, a swipeable
- * telemetry rail, a touch-activated 3D vehicle with sensor chips
+ * scroll-scrubbing. Headline and CTA under the live 3D vehicle (footage
+ * where WebGL is unavailable), a swipeable telemetry rail, sensor chips
  * (bottom-sheet details), chapters as cards on a route timeline, and a snapping carousel of
  * real product screens.
  */
@@ -129,8 +129,21 @@ export default function StoryStatic({ webgl }: { webgl: boolean }) {
 
   return (
     <section className={`${styles.static} theme-dark-scope`} aria-label="LAS Mobility platform story">
-      <div className={styles.hero}>
-        <HeroReel className={styles.reel} />
+      <div className={`${styles.hero} ${webgl ? styles.hero3d : ""}`}>
+        {webgl ? (
+          <VehicleStage
+            className={styles.heroScene}
+            paint={paint}
+            lighting={lighting}
+            headlights={headlights}
+            hazards={hazards}
+            highlight={sensor}
+            label="Interactive 3D vehicle"
+            coarsePointer
+          />
+        ) : (
+          <HeroReel className={styles.reel} />
+        )}
         <div className={styles.heroShade} aria-hidden="true" />
         <LiveChip />
         <div className={styles.heroCopy}>
@@ -162,19 +175,10 @@ export default function StoryStatic({ webgl }: { webgl: boolean }) {
         <div className={styles.twinHead}>
           <p className={styles.eyebrow}>Inside every vehicle</p>
           <h2 className={styles.title}>Tap a sensor. See what it reports.</h2>
+          {webgl && <p className={styles.twinNote}>Change the paint and lights on the 3D vehicle above.</p>}
         </div>
         {webgl && (
           <div className={styles.heroStageWrap}>
-            <VehicleStage
-              className={styles.heroStage}
-              paint={paint}
-              lighting={lighting}
-              headlights={headlights}
-              hazards={hazards}
-              highlight={sensor}
-              label="Interactive 3D vehicle"
-              coarsePointer
-            />
             <HeroControls showZoom={false} />
           </div>
         )}

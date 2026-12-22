@@ -86,6 +86,63 @@ $gutter: $spacing-4;
   }
 }
 
+// 3D variant: the live vehicle takes the place of the footage.
+.heroScene {
+  position: absolute !important;
+  z-index: -2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: min(56%, 100vw);
+  border: 0 !important;
+  border-radius: 0 !important;
+
+  // "Tap to rotate" sits under the live chip, clear of the headline.
+  button {
+    top: 58px;
+    right: auto;
+    bottom: auto;
+    left: max(#{$gutter}, env(safe-area-inset-left));
+  }
+
+  @include respond-up("md") {
+    left: auto;
+    right: 0;
+    width: 58%;
+    height: 100%;
+
+    button {
+      top: $spacing-6;
+      right: $spacing-8;
+      left: auto;
+    }
+  }
+}
+
+.hero3d {
+  .heroShade {
+    background: linear-gradient(180deg, rgb(var(--stage-rgb) / 0) 40%, var(--stage) 56%);
+
+    @include respond-up("md") {
+      background: linear-gradient(90deg, var(--stage) 38%, rgb(var(--stage-rgb) / 0) 58%);
+    }
+  }
+
+  .heroCopy {
+    padding-top: 68vw;
+
+    @include respond-up("md") {
+      padding-top: $spacing-10;
+    }
+  }
+}
+
+.twinNote {
+  margin: $spacing-2 0 0;
+  font-size: 14px;
+  color: rgb(var(--white-rgb) / 0.6);
+}
+
 .liveChip {
   @include mono-label;
   position: absolute;

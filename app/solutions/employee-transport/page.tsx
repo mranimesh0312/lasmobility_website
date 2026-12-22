@@ -118,8 +118,8 @@ export default function EmployeeTransportPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
             {[{ v:"Tracked", l:"On-time arrivals" }, { v:"Tracked", l:"Idle time" }, { v:"Live", l:"Dispatch visibility" }, { v:"One view", l:"Operating cost" }].map(({ v, l }, i) => (
-              <div key={l} className="px-8 py-10 text-center" style={{ borderRight: i < 3 ? "1px solid var(--border)" : undefined }}>
-                <p className="text-3xl font-bold" style={{ color: "var(--violet)" }}>{v}</p>
+              <div key={l} className={`px-2 py-7 text-center sm:px-8 sm:py-10 ${i % 2 === 0 ? "border-r" : i === 1 ? "lg:border-r" : ""} ${i < 2 ? "border-b lg:border-b-0" : ""}`} style={{ borderColor: "var(--border)" }}>
+                <p className="break-words text-2xl font-bold sm:text-3xl" style={{ color: "var(--violet)" }}>{v}</p>
                 <p className="mt-1 text-sm" style={{ color: "var(--text-muted)" }}>{l}</p>
               </div>
             ))}
@@ -130,12 +130,12 @@ export default function EmployeeTransportPage() {
       <section className="section-pad" style={{ background: "var(--bg-base)" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader eyebrow="Performance Analytics" title="On-time rate climbing week over week" description="Track on-time departure and arrival for every shift route. Identify chronic delays and the routes causing them." />
-          <div className="mt-12 overflow-hidden rounded-2xl p-6" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
+          <div className="mt-12 overflow-hidden rounded-2xl p-4 sm:p-6" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
             <p className="mb-1 text-sm font-bold" style={{ color: "var(--text-primary)" }}>On-Time Rate — 6 Week Trend</p>
             <p className="mb-5 text-xs" style={{ color: "var(--text-muted)" }}>Fleet-wide on-time departure rate after LAS Mobility deployment (72% → 94%)</p>
-            <div className="rounded-xl p-4" style={{ background: "var(--ink-deep)" }}><OnTimeChart /></div>
+            <div className="rounded-xl p-2 sm:p-4" style={{ background: "var(--ink-deep)" }}><OnTimeChart /></div>
             <div className="mt-4 rounded-lg p-3" style={{ background: "rgb(var(--violet-rgb) / 0.08)", border: "1px solid rgb(var(--violet-rgb) / 0.2)" }}>
-              <p className="text-xs font-semibold" style={{ color: "var(--violet)" }}>Result — On-time rate improved from 72% to 94% in 6 weeks by surfacing delay patterns and enabling targeted driver coaching.</p>
+              <p className="text-sm font-semibold sm:text-xs" style={{ color: "var(--violet)" }}>Result — On-time rate improved from 72% to 94% in 6 weeks by surfacing delay patterns and enabling targeted driver coaching.</p>
             </div>
           </div>
         </div>

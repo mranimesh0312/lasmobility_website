@@ -20,7 +20,7 @@ export default function ThemeSwitcher() {
       aria-checked={isDark}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="relative grid h-10 w-[76px] shrink-0 grid-cols-2 items-center rounded-[10px] p-1 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="relative grid h-10 w-[76px] shrink-0 grid-cols-2 items-center rounded-[10px] p-1 transition-colors duration-200 after:absolute after:inset-x-0 after:-inset-y-0.5 after:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
       style={{ background: "var(--bg-card)", border: "1px solid var(--border)", outlineColor: "var(--accent)" }}
     >
       <motion.span

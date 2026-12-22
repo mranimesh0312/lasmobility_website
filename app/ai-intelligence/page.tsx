@@ -65,8 +65,8 @@ export default function AIIntelligencePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
             {[{ v:"Predictive", l:"Maintenance & risk insights" }, { v:"6", l:"AI capability modules" }, { v:"Real-time", l:"Anomaly detection" }, { v:"Plain language", l:"Natural language insights" }].map(({v,l},i) => (
-              <div key={l} className="px-8 py-10 text-center" style={{ borderRight: i < 3 ? "1px solid var(--border)" : undefined }}>
-                <p className="text-3xl font-bold" style={{ color: "var(--violet)" }}>{v}</p>
+              <div key={l} className={`px-2 py-7 text-center sm:px-8 sm:py-10 ${i % 2 === 0 ? "border-r" : i === 1 ? "lg:border-r" : ""} ${i < 2 ? "border-b lg:border-b-0" : ""}`} style={{ borderColor: "var(--border)" }}>
+                <p className="break-words text-2xl font-bold sm:text-3xl" style={{ color: "var(--violet)" }}>{v}</p>
                 <p className="mt-1 text-sm" style={{ color: "var(--text-muted)" }}>{l}</p>
               </div>
             ))}
@@ -78,7 +78,7 @@ export default function AIIntelligencePage() {
       <section className="section-pad" style={{ background: "var(--bg-base)" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl p-6" style={{ background: "var(--bg-card)", border: "1px solid rgb(var(--violet-rgb) / 0.3)" }}>
-            <div className="flex items-start gap-4">
+            <div className="flex flex-col items-start gap-4 sm:flex-row">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgb(var(--violet-rgb) / 0.12)" }}>
                 <Sparkles className="h-6 w-6" style={{ color: "var(--violet)" }} />
               </div>
@@ -122,16 +122,16 @@ export default function AIIntelligencePage() {
                   </li>
                 ))}
               </ul>
-              <Link href="/features/route-optimization" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold transition hover:opacity-70" style={{ color: "var(--violet)" }}>
+              <Link href="/features/route-optimization" className="mt-3 inline-flex items-center gap-1.5 py-3 text-sm font-semibold transition hover:opacity-70" style={{ color: "var(--violet)" }}>
                 See Route Optimisation feature <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="rounded-2xl p-6" style={{ background: "var(--bg-card)", border: "1px solid rgb(var(--violet-rgb) / 0.2)" }}>
+            <div className="rounded-2xl p-4 sm:p-6" style={{ background: "var(--bg-card)", border: "1px solid rgb(var(--violet-rgb) / 0.2)" }}>
               <p className="mb-1 text-sm font-bold" style={{ color: "var(--text-primary)" }}>AI prediction accuracy — improving week on week</p>
               <p className="mb-4 text-xs" style={{ color: "var(--text-muted)" }}>Route efficiency prediction vs actual outcome</p>
-              <div className="rounded-xl p-4" style={{ background: "var(--ink-deep)" }}><AccuracyChart /></div>
+              <div className="rounded-xl p-2 sm:p-4" style={{ background: "var(--ink-deep)" }}><AccuracyChart /></div>
               <div className="mt-4 rounded-lg p-3" style={{ background: "rgb(var(--violet-rgb) / 0.08)", border: "1px solid rgb(var(--violet-rgb) / 0.2)" }}>
-                <p className="text-xs font-semibold" style={{ color: "var(--violet)" }}>94% accuracy by week 8 — improves as the model learns your routes.</p>
+                <p className="text-sm font-semibold sm:text-xs" style={{ color: "var(--violet)" }}>94% accuracy by week 8 — improves as the model learns your routes.</p>
               </div>
             </div>
           </div>
@@ -157,8 +157,8 @@ export default function AIIntelligencePage() {
               </div>
             ))}
           </div>
-          <div className="mt-6 text-center">
-            <Link href="/features/driver-safety" className="inline-flex items-center gap-1.5 text-sm font-semibold transition hover:opacity-70" style={{ color: "var(--violet)" }}>
+          <div className="mt-3 text-center">
+            <Link href="/features/driver-safety" className="inline-flex items-center gap-1.5 py-3 text-sm font-semibold transition hover:opacity-70" style={{ color: "var(--violet)" }}>
               Explore Driver Safety feature <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -181,7 +181,7 @@ export default function AIIntelligencePage() {
                   <Icon className="h-4.5 w-4.5" style={{ color }} />
                 </span>
                 <h3 className="mt-3 text-sm font-bold" style={{ color: "var(--text-primary)" }}>{title}</h3>
-                <p className="mt-1.5 text-xs leading-5" style={{ color: "var(--text-secondary)" }}>{desc}</p>
+                <p className="mt-1.5 text-sm leading-6 lg:text-xs lg:leading-5" style={{ color: "var(--text-secondary)" }}>{desc}</p>
               </div>
             ))}
           </div>

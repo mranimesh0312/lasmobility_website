@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, CalendarCheck, Mail, Phone } from "lucide-react";
 import MotionReveal from "@/components/animations/MotionReveal";
 import { COMPANY } from "@/data/company";
+import Rent360Screen from "./Rent360Screens";
 import { BEYOND, CAPABILITIES, RENT360, RENTAL_MODELS } from "@/data/rent360";
 import DemoButton from "./DemoButton";
 import Rent360Film from "./Rent360Film";
@@ -70,10 +70,9 @@ export default function Rent360Page() {
           <div className={styles.beyond}>
             {BEYOND.map((b) => (
               <MotionReveal key={b.title} as="article" className={styles.beyondRow} y={18}>
-                <figure className={styles.shot} style={{ "--fx": `${b.fx}%`, "--fy": `${b.fy}%` } as CSSProperties}>
-                  <Image src={b.screen} alt={b.alt} fill sizes="(min-width: 992px) 55vw, 180vw" />
-                  <figcaption>Rent360 · demo data</figcaption>
-                </figure>
+                <div className={styles.screen}>
+                  <Rent360Screen id={b.screen} focus={b.focus} />
+                </div>
                 <div className={styles.beyondCopy}>
                   <p className={styles.kicker}>{b.eyebrow}</p>
                   <h3>{b.title}</h3>

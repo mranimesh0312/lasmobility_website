@@ -177,7 +177,7 @@ export default function PartnersPage() {
                 <div className="relative mt-6">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition hover:opacity-80"
+                    className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-80"
                     style={{ background: "var(--bg-deep)", border: "1px solid var(--border)", color: "var(--text-primary)" }}
                   >
                     {cta} <ArrowRight className="h-4 w-4" />
@@ -202,7 +202,7 @@ export default function PartnersPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="relative mx-auto mt-12 max-w-3xl overflow-hidden rounded-2xl p-10"
+            className="relative mx-auto mt-12 max-w-3xl overflow-hidden rounded-2xl p-6 sm:p-10"
             style={{
               background: "var(--bg-card)",
               border: "1px solid var(--border-accent)",
@@ -213,7 +213,7 @@ export default function PartnersPage() {
               className="pointer-events-none absolute inset-0"
               style={{ background: "radial-gradient(ellipse 60% 50% at 50% 0%, var(--accent-glow), transparent)" }}
             />
-            <div className="relative flex items-center gap-4">
+            <div className="relative flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <span
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                 style={{ background: "var(--accent-glow)" }}

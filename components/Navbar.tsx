@@ -168,7 +168,6 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const progressRef = useRef<HTMLDivElement>(null);
   // A short grace period before a dropdown closes, so a pointer that cuts a
   // corner on its way to a menu item doesn't lose the menu.
   const closeTimer = useRef<number | undefined>(undefined);
@@ -182,14 +181,12 @@ export default function Navbar() {
   };
 
   // Scroll-aware header: always on screen (it is the site's navigation), with a
-  // shadow once scrolled and page progress drawn along its edge. Its height
+  // shadow once scrolled. Its height
   // never changes while scrolling, so scroll-driven sections stay in sync.
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 20);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -239,12 +236,6 @@ export default function Navbar() {
 
       }}
     >
-      <div
-        ref={progressRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left"
-        style={{ background: "var(--accent)", transform: "scaleX(0)" }}
-      />
       <AnnouncementBar />
       <nav
         className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 xl:px-8"
@@ -374,7 +365,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-[10px] border transition"
+            className="relative flex h-10 w-10 items-center justify-center rounded-[10px] border transition after:absolute after:-inset-0.5 after:content-['']"
             style={{
               background: "var(--bg-card)",
               border: "1px solid var(--border)",
@@ -404,9 +395,10 @@ export default function Navbar() {
             style={{
               maxHeight: "calc(100svh - var(--site-header-h, 100px))",
               borderColor: "var(--border)",
-              background: "var(--nav-bg)",
-              backdropFilter: "blur(24px)",
-              WebkitBackdropFilter: "blur(24px)",
+              // Opaque: a backdrop blur nested in the (already blurred) header
+              // cannot see the page, so a translucent panel lets the page
+              // text show through the links.
+              background: "linear-gradient(var(--nav-bg), var(--nav-bg)), var(--bg-card)",
             }}
           >
             <div className="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
@@ -430,7 +422,7 @@ export default function Navbar() {
                           <Link
                             key={href + label}
                             href={href}
-                            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition"
+                            className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-sm transition"
                             style={{ color: "var(--text-muted)" }}
                           >
                             <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--accent-text)" }} />

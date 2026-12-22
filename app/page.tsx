@@ -1,14 +1,5 @@
 import type { Metadata } from "next";
-import HomeExperience from "@/components/animations/HomeExperience";
-import StatsBar from "@/components/StatsBar";
-import Rent360Teaser from "@/components/rent360/Rent360Teaser";
-import AppReplica from "@/components/replica/AppReplica";
-import FeaturesSection from "@/components/FeaturesSection";
-import MobileAppPreview from "@/components/MobileAppPreview";
-import AIIntelligenceSection from "@/components/AIIntelligenceSection";
-import IndustryCarousel from "@/components/IndustryCarousel";
-import FAQSection from "@/components/FAQSection";
-import CTASection from "@/components/CTASection";
+import HomePage from "@/components/home/HomePage";
 
 export const metadata: Metadata = {
   title: "AI-Powered Fleet Intelligence for Modern Mobility",
@@ -17,18 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return (
-    <>
-      <HomeExperience />
-      <StatsBar />
-      <Rent360Teaser />
-      <AppReplica />
-      <FeaturesSection />
-      <AIIntelligenceSection />
-      <MobileAppPreview />
-      <IndustryCarousel />
-      <FAQSection />
-      <CTASection />
-    </>
-  );
+  return <HomePage />;
 }

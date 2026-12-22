@@ -172,8 +172,8 @@ export default function IndustriesPage() {
             Industries
           </span>
           <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl" style={{ color: "var(--text-primary)" }}>
-            Sector-specific fleet intelligence
-            <br />
+            Sector-specific fleet intelligence{" "}
+            <br className="hidden sm:block" />
             <span className="gradient-text">for every industry</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8" style={{ color: "var(--text-secondary)" }}>
@@ -200,8 +200,8 @@ export default function IndustriesPage() {
               { value: "99.9%",  label: "Platform uptime SLA" },
               { value: "Instant", label: "Alerts to the right team" },
             ].map(({ value, label }, i) => (
-              <div key={label} className="px-8 py-10 text-center" style={{ borderRight: i < 3 ? "1px solid var(--border)" : undefined }}>
-                <p className="text-3xl font-bold" style={{ color: "var(--accent-text)" }}>{value}</p>
+              <div key={label} className={`px-2 py-7 text-center sm:px-8 sm:py-10 ${i % 2 === 0 ? "border-r" : i === 1 ? "lg:border-r" : ""} ${i < 2 ? "border-b lg:border-b-0" : ""}`} style={{ borderColor: "var(--border)" }}>
+                <p className="break-words text-2xl font-bold sm:text-3xl" style={{ color: "var(--accent-text)" }}>{value}</p>
                 <p className="mt-1 text-sm" style={{ color: "var(--text-muted)" }}>{label}</p>
               </div>
             ))}
@@ -252,7 +252,7 @@ export default function IndustriesPage() {
                   <p className="mt-2 text-sm leading-6" style={{ color: "var(--text-secondary)" }}>{description}</p>
                   <ul className="mt-4 space-y-1.5">
                     {features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-xs" style={{ color: "var(--text-secondary)" }}>
+                      <li key={f} className="flex items-start gap-2 text-sm md:text-xs" style={{ color: "var(--text-secondary)" }}>
                         <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color }} />
                         {f}
                       </li>
@@ -260,7 +260,7 @@ export default function IndustriesPage() {
                   </ul>
                   <Link
                     href="/contact"
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold transition hover:opacity-70"
+                    className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold transition hover:opacity-70 md:mt-5 md:min-h-0 md:text-xs"
                     style={{ color }}
                   >
                     Talk to us about {title} <ArrowRight className="h-3 w-3" />
@@ -275,7 +275,7 @@ export default function IndustriesPage() {
       {/* Cross-industry platform note */}
       <section className="section-pad" style={{ background: "var(--bg-deep)" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-2xl p-8 sm:p-12" style={{ background: "var(--bg-card)", border: "1px solid var(--border-accent)" }}>
+          <div className="overflow-hidden rounded-2xl p-6 sm:p-12" style={{ background: "var(--bg-card)", border: "1px solid var(--border-accent)" }}>
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--accent-text)" }}>One platform</span>
@@ -305,7 +305,7 @@ export default function IndustriesPage() {
                 <Link href="/contact" className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm whitespace-nowrap">
                   <CalendarCheck className="h-4 w-4" /> Book a Demo
                 </Link>
-                <Link href="/solutions" className="inline-flex items-center gap-1.5 text-sm font-semibold transition hover:opacity-80" style={{ color: "var(--accent-text)" }}>
+                <Link href="/solutions" className="-my-3 inline-flex items-center gap-1.5 py-3 text-sm font-semibold transition hover:opacity-80" style={{ color: "var(--accent-text)" }}>
                   Browse solutions <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

@@ -48,6 +48,8 @@ export default function ThemeLogo({
         position: "relative",
         display: "inline-flex",
         width,
+        // Never wider than a narrow container (e.g. a phone-width card).
+        maxWidth: "100%",
         height,
         flexShrink: 0,
       }}

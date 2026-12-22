@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { ArrowDown, ArrowRight, CalendarCheck, ChevronDown, ChevronUp, X } from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarCheck, X } from "lucide-react";
 import { gsap, ScrollTrigger } from "./gsap";
 import { scrollToTarget } from "./SmoothScroll";
 import HeroControls from "./HeroControls";
@@ -332,36 +332,11 @@ export default function ScrollStory() {
           </aside>
         )}
 
-        <div ref={navBar} className={`${styles.storyNav} ${chapter === CHAPTERS - 1 ? styles.storyNavDone : ""}`} inert={chapter === CHAPTERS - 1 ? true : undefined}>
-          <span className={styles.storyCount} aria-live="polite">
-            <b>{String(chapter + 1).padStart(2, "0")}</b> / {String(CHAPTERS).padStart(2, "0")} · {CHAPTER_LABELS[chapter]}
-          </span>
-          <span className={styles.storyTrack} aria-hidden="true" />
-          <button type="button" className={styles.storyBtn} aria-label="Previous chapter" disabled={chapter === 0} onClick={() => goTo(chapter - 1, 0.9)}>
-            <ChevronUp size={16} />
-          </button>
-          <button type="button" className={styles.storyBtn} aria-label="Next chapter" disabled={chapter === CHAPTERS - 1} onClick={() => goTo(chapter + 1, 0.9)}>
-            <ChevronDown size={16} />
-          </button>
+        <div ref={navBar} className={`${styles.storyNav} ${styles.storyNavBare} ${chapter === CHAPTERS - 1 ? styles.storyNavDone : ""}`} inert={chapter === CHAPTERS - 1 ? true : undefined}>
           <button type="button" className={styles.storySkip} onClick={skip}>
             Skip intro <ArrowDown size={14} />
           </button>
         </div>
-
-        <nav ref={rail} className={styles.rail} aria-label="Story chapters">
-          {CHAPTER_LABELS.map((label, i) => (
-            <button
-              key={label}
-              type="button"
-              className={`${styles.railDot} ${chapter === i ? styles.railActive : ""}`}
-              aria-label={`Go to ${label}`}
-              aria-current={chapter === i ? "step" : undefined}
-              onClick={() => goTo(i)}
-            >
-              <span className={styles.railLabel}>{label}</span>
-            </button>
-          ))}
-        </nav>
       </div>
     </section>
   );

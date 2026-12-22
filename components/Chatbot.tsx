@@ -77,7 +77,7 @@ export default function Chatbot() {
       {/* Floating button */}
       <motion.button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full shadow-lg"
+        className="fixed bottom-6 right-6 z-[45] flex h-14 w-14 items-center justify-center rounded-full shadow-lg"
         style={{ background: "var(--accent)", color: "var(--bg-deep)" }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
@@ -110,12 +110,13 @@ export default function Chatbot() {
             exit={{ opacity: 0, y: 24, scale: 0.95 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             data-lenis-prevent
-            className="fixed bottom-24 right-6 z-50 flex w-[340px] flex-col overflow-hidden rounded-2xl"
+            className="fixed bottom-24 right-6 z-[45] flex w-[calc(100vw-3rem)] max-w-[340px] flex-col overflow-hidden rounded-2xl"
             style={{
               background: isDark ? "var(--ink)" : "var(--white)",
               border: `1px solid var(--border)`,
               boxShadow: "var(--shadow-card)",
-              height: "480px",
+              // Never taller than the space between the header and the button.
+              height: "min(480px, calc(100dvh - var(--site-header-h, 100px) - 6.5rem))",
             }}
           >
             {/* Header */}
@@ -130,7 +131,7 @@ export default function Chatbot() {
                   Online — replies instantly
                 </p>
               </div>
-              <button onClick={() => setOpen(false)} className="ml-auto rounded-md p-1 hover:opacity-70" style={{ color: "var(--text-secondary)" }}>
+              <button onClick={() => setOpen(false)} aria-label="Close chat" className="-my-1 -mr-2 ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-md hover:opacity-70" style={{ color: "var(--text-secondary)" }}>
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -185,7 +186,7 @@ export default function Chatbot() {
                     <button
                       key={label}
                       onClick={() => send(message)}
-                      className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium transition hover:opacity-90"
+                      className="flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition hover:opacity-90 sm:min-h-0"
                       style={{ background: "var(--bg-muted)", border: "1px solid var(--border)", color: "var(--text-secondary)" }}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--accent-text)" }} />
@@ -197,10 +198,10 @@ export default function Chatbot() {
             )}
 
             {/* Input */}
-            <div className="border-t px-4 py-3" style={{ borderColor: "var(--border)" }}>
+            <div className="border-t px-2.5 py-3 sm:px-4" style={{ borderColor: "var(--border)" }}>
               <form
                 onSubmit={(e) => { e.preventDefault(); send(input); }}
-                className="flex items-center gap-2 rounded-xl px-3 py-2"
+                className="flex items-center gap-2 rounded-xl py-2 pl-3 pr-2 sm:pr-3"
                 style={{ background: "var(--bg-card-hover)", border: "1px solid var(--border)" }}
               >
                 <input
@@ -208,13 +209,14 @@ export default function Chatbot() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask about fleet management…"
-                  className="flex-1 bg-transparent text-sm outline-none placeholder:opacity-50"
+                  className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:opacity-50 sm:text-sm"
                   style={{ color: "var(--text-primary)" }}
                 />
                 <button
                   type="submit"
                   disabled={!input.trim()}
-                  className="flex h-7 w-7 items-center justify-center rounded-lg transition disabled:opacity-30"
+                  aria-label="Send message"
+                  className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition after:absolute after:-inset-2 after:content-[''] disabled:opacity-30"
                   style={{ background: "var(--accent)", color: "var(--bg-deep)" }}
                 >
                   <Send className="h-3.5 w-3.5" />

@@ -147,7 +147,7 @@ export default function TechnologyPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="relative mx-auto mt-12 max-w-3xl overflow-hidden rounded-2xl p-10"
+            className="relative mx-auto mt-12 max-w-3xl overflow-hidden rounded-2xl p-6 sm:p-10"
             style={{
               background: "var(--bg-card)",
               border: "1px solid var(--border-accent)",

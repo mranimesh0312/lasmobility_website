@@ -143,16 +143,16 @@ export default function WhyLasMobilityPage() {
           >
             {/* Table header */}
             <div
-              className="grid grid-cols-3 px-6 py-4"
+              className="grid grid-cols-3 gap-2 px-3 py-4 sm:px-6"
               style={{ background: "var(--bg-card)", borderBottom: "1px solid var(--border)" }}
             >
-              <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+              <p className="text-[11px] font-bold uppercase tracking-wide sm:text-xs sm:tracking-wider" style={{ color: "var(--text-muted)" }}>
                 Feature
               </p>
-              <p className="text-center text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+              <p className="text-center text-[11px] font-bold uppercase tracking-wide sm:text-xs sm:tracking-wider" style={{ color: "var(--text-muted)" }}>
                 Traditional Tracking
               </p>
-              <p className="text-center text-xs font-bold uppercase tracking-wider" style={{ color: "var(--accent-text)" }}>
+              <p className="text-center text-[11px] font-bold uppercase tracking-wide sm:text-xs sm:tracking-wider" style={{ color: "var(--accent-text)" }}>
                 LAS Mobility
               </p>
             </div>
@@ -163,22 +163,22 @@ export default function WhyLasMobilityPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: i * 0.06 }}
-                className="grid grid-cols-3 items-center px-6 py-5"
+                className="grid grid-cols-3 items-center gap-2 px-3 py-5 sm:px-6"
                 style={{
                   background: i % 2 === 0 ? "var(--bg-base)" : "var(--bg-card)",
                   borderBottom: i < comparisonRows.length - 1 ? "1px solid var(--border)" : undefined,
                 }}
               >
-                <p className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
+                <p className="min-w-0 break-words text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
                   {row.feature}
                 </p>
-                <div className="flex items-center justify-center gap-2">
+                <div className="flex min-w-0 flex-col items-center justify-center gap-1 sm:flex-row sm:gap-2">
                   <X className="h-4 w-4 shrink-0" style={{ color: "var(--text-muted)" }} />
                   <p className="text-center text-sm" style={{ color: "var(--text-muted)" }}>
                     {row.traditional}
                   </p>
                 </div>
-                <div className="flex items-center justify-center gap-2">
+                <div className="flex min-w-0 flex-col items-center justify-center gap-1 sm:flex-row sm:gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: "var(--accent-text)" }} />
                   <p className="text-center text-sm font-medium" style={{ color: "var(--text-primary)" }}>
                     {row.las}
@@ -260,7 +260,7 @@ export default function WhyLasMobilityPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-2xl px-8 py-14 text-center sm:px-16"
+            className="relative overflow-hidden rounded-2xl px-5 py-12 text-center sm:px-16 sm:py-14"
             style={{
               background: "var(--bg-card)",
               border: "1px solid var(--border-accent)",

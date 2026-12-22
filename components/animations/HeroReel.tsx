@@ -36,7 +36,6 @@ export default function HeroReel({ className }: { className?: string }) {
     <video
       ref={ref}
       className={className}
-      src="/hero-fleet.mp4"
       poster="/hero-fleet-poster.jpg"
       muted
       loop
@@ -45,6 +44,10 @@ export default function HeroReel({ className }: { className?: string }) {
       preload="metadata"
       aria-hidden="true"
       tabIndex={-1}
-    />
+    >
+      {/* Wide screens show the reel as a large panel and get the sharper cut. */}
+      <source src="/hero-fleet-1080.mp4" type="video/mp4" media="(min-width: 900px)" />
+      <source src="/hero-fleet.mp4" type="video/mp4" />
+    </video>
   );
 }

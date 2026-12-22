@@ -17,18 +17,18 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <section className="px-4 py-20 sm:px-6 lg:px-8">
+    <section className="px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-4xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan">Legal</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-ink">Terms of Service</h1>
-        <p className="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-text)]">Legal</p>
+        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[var(--text-primary)]">Terms of Service</h1>
+        <p className="mt-5 rounded-lg border border-[rgb(var(--warning-rgb)/0.35)] bg-[rgb(var(--warning-rgb)/0.1)] p-4 text-sm leading-6 text-[var(--text-primary)]">
           These are placeholder terms for early-stage website use. LAS Mobility should complete legal review before relying on them for customers or commercial contracts.
         </p>
         <div className="mt-10 space-y-8">
           {sections.map(([title, body]) => (
             <article key={title}>
-              <h2 className="text-xl font-semibold text-ink">{title}</h2>
-              <p className="mt-3 leading-7 text-slate-600">{body}</p>
+              <h2 className="text-xl font-semibold text-[var(--text-primary)]">{title}</h2>
+              <p className="mt-3 leading-7 text-[var(--text-secondary)]">{body}</p>
             </article>
           ))}
         </div>

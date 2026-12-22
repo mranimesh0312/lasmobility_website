@@ -118,8 +118,8 @@ export default function LastMileDeliveryPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
             {[{ v:"Planned", l:"Multi-stop routes" }, { v:"Compared", l:"Planned vs actual" }, { v:"Early", l:"Delay warnings" }, { v:"Real-time", l:"ETAs per stop" }].map(({ v, l }, i) => (
-              <div key={l} className="px-8 py-10 text-center" style={{ borderRight: i < 3 ? "1px solid var(--border)" : undefined }}>
-                <p className="text-3xl font-bold" style={{ color: "var(--warning)" }}>{v}</p>
+              <div key={l} className={`px-2 py-7 text-center sm:px-8 sm:py-10 ${i % 2 === 0 ? "border-r" : i === 1 ? "lg:border-r" : ""} ${i < 2 ? "border-b lg:border-b-0" : ""}`} style={{ borderColor: "var(--border)" }}>
+                <p className="break-words text-2xl font-bold sm:text-3xl" style={{ color: "var(--warning)" }}>{v}</p>
                 <p className="mt-1 text-sm" style={{ color: "var(--text-muted)" }}>{l}</p>
               </div>
             ))}
@@ -130,12 +130,12 @@ export default function LastMileDeliveryPage() {
       <section className="section-pad" style={{ background: "var(--bg-base)" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader eyebrow="Delivery Analytics" title="Daily deliveries climbing week over week" description="AI route optimisation compounds over time — more drops per driver, lower cost per delivery, less wasted mileage every week." />
-          <div className="mt-12 overflow-hidden rounded-2xl p-6" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
+          <div className="mt-12 overflow-hidden rounded-2xl p-4 sm:p-6" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
             <p className="mb-1 text-sm font-bold" style={{ color: "var(--text-primary)" }}>Daily Deliveries Completed — 6 Week Trend</p>
             <p className="mb-5 text-xs" style={{ color: "var(--text-muted)" }}>Fleet-average daily deliveries per van after AI route optimisation deployment (120 → 192)</p>
-            <div className="rounded-xl p-4" style={{ background: "var(--ink-deep)" }}><DeliveryCountChart /></div>
+            <div className="rounded-xl p-2 sm:p-4" style={{ background: "var(--ink-deep)" }}><DeliveryCountChart /></div>
             <div className="mt-4 rounded-lg p-3" style={{ background: "rgb(var(--warning-rgb) / 0.08)", border: "1px solid rgb(var(--warning-rgb) / 0.2)" }}>
-              <p className="text-xs font-semibold" style={{ color: "var(--warning)" }}>Result — Daily delivery count increased 60% from 120 to 192 per van in 6 weeks with AI stop sequencing.</p>
+              <p className="text-sm font-semibold sm:text-xs" style={{ color: "var(--warning)" }}>Result — Daily delivery count increased 60% from 120 to 192 per van in 6 weeks with AI stop sequencing.</p>
             </div>
           </div>
         </div>

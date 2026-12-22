@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useId, useRef, useState } from "react";
+import s from "@/components/forms/Form.module.scss";
 
 const DOMAINS = [
   "gmail.com",
@@ -17,6 +17,7 @@ interface EmailInputProps {
   onChange: (val: string) => void;
   placeholder?: string;
   required?: boolean;
+  /** Overrides the shared field style when the input sits in a custom layout. */
   className?: string;
   style?: React.CSSProperties;
   onFocus?: (e: React.FocusEvent<HTMLInputElement>) => void;
@@ -24,8 +25,12 @@ interface EmailInputProps {
   id?: string;
   name?: string;
   autoComplete?: string;
+  enterKeyHint?: "next" | "done" | "send" | "go";
+  "aria-describedby"?: string;
+  "aria-invalid"?: boolean;
 }
 
+/** Email field that offers to finish common mailbox domains after the "@". */
 export default function EmailInput({
   value,
   onChange,
@@ -38,11 +43,16 @@ export default function EmailInput({
   id,
   name,
   autoComplete = "email",
+  enterKeyHint = "next",
+  "aria-describedby": describedBy,
+  "aria-invalid": invalid,
 }: EmailInputProps) {
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [activeIdx, setActiveIdx] = useState(-1);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listId = `${useId()}-domains`;
+  const open = suggestions.length > 0;
 
   function computeSuggestions(val: string): string[] {
     const at = val.indexOf("@");
@@ -50,7 +60,8 @@ export default function EmailInput({
     const local = val.slice(0, at);
     const typed = val.slice(at + 1).toLowerCase();
     if (!local) return [];
-    return DOMAINS.filter((d) => d.startsWith(typed)).map((d) => `${local}@${d}`);
+    // Nothing to offer once the address already ends in a listed domain.
+    return DOMAINS.filter((d) => d.startsWith(typed) && d !== typed).map((d) => `${local}@${d}`);
   }
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -60,15 +71,15 @@ export default function EmailInput({
     setActiveIdx(-1);
   }
 
-  function pick(s: string) {
-    onChange(s);
+  function pick(suggestion: string) {
+    onChange(suggestion);
     setSuggestions([]);
     setActiveIdx(-1);
     inputRef.current?.focus();
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (!suggestions.length) return;
+    if (!open) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setActiveIdx((p) => Math.min(p + 1, suggestions.length - 1));
@@ -79,79 +90,82 @@ export default function EmailInput({
       e.preventDefault();
       pick(suggestions[activeIdx]);
     } else if (e.key === "Escape") {
+      // Closes the list only; a surrounding dialog stays open.
+      e.preventDefault();
+      e.stopPropagation();
+      e.nativeEvent.stopImmediatePropagation();
       setSuggestions([]);
     }
   }
 
   useEffect(() => {
-    function handler(e: MouseEvent) {
+    function handler(e: PointerEvent) {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setSuggestions([]);
       }
     }
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    document.addEventListener("pointerdown", handler);
+    return () => document.removeEventListener("pointerdown", handler);
   }, []);
 
   return (
-    <div className="relative" ref={containerRef}>
+    <div className={s.combo} ref={containerRef}>
       <input
         ref={inputRef}
         type="email"
+        inputMode="email"
         id={id}
         name={name}
         required={required}
+        aria-required={required || undefined}
         value={value}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
-        className={className}
+        className={className ?? s.control}
         style={style}
         autoComplete={autoComplete}
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+        enterKeyHint={enterKeyHint}
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        aria-activedescendant={open && activeIdx >= 0 ? `${listId}-${activeIdx}` : undefined}
+        aria-describedby={describedBy}
+        aria-invalid={invalid || undefined}
         onFocus={onFocus}
         onBlur={(e) => {
           onBlur?.(e);
           setTimeout(() => setSuggestions([]), 120);
         }}
       />
-      <AnimatePresence>
-        {suggestions.length > 0 && (
-          <motion.ul
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.14 }}
-            className="absolute left-0 top-full z-50 mt-1 w-full overflow-hidden rounded-xl shadow-2xl"
-            style={{
-              background: "var(--bg-deep)",
-              border: "1px solid var(--border-accent)",
-              boxShadow: "0 16px 48px rgb(var(--black-rgb) / 0.5)",
-            }}
-            role="listbox"
-            aria-label="Email suggestions"
-          >
-            {suggestions.map((s, i) => (
-              <li key={s} role="option" aria-selected={i === activeIdx}>
-                <button
-                  type="button"
-                  onMouseDown={() => pick(s)}
-                  className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm transition hover:opacity-80"
-                  style={{
-                    background: i === activeIdx ? "var(--accent-glow)" : "transparent",
-                    color: "var(--text-primary)",
-                  }}
-                >
-                  <span style={{ color: "var(--text-muted)" }} className="text-xs">@</span>
-                  <span className="flex-1 font-medium">{s.split("@")[0]}</span>
-                  <span className="text-xs font-semibold" style={{ color: "var(--accent-text)" }}>
-                    @{s.split("@")[1]}
-                  </span>
-                </button>
+      {open && (
+        <ul id={listId} className={s.suggest} role="listbox" aria-label="Email suggestions">
+          {suggestions.map((suggestion, i) => {
+            const [local, domain] = suggestion.split("@");
+            return (
+              <li
+                key={suggestion}
+                id={`${listId}-${i}`}
+                role="option"
+                aria-selected={i === activeIdx}
+                data-active={i === activeIdx}
+                // pointerdown, so the choice lands before the input's blur closes the list
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  pick(suggestion);
+                }}
+              >
+                <span>{local}</span>
+                <b>@{domain}</b>
               </li>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }

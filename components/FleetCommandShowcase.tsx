@@ -284,7 +284,7 @@ export default function FleetCommandShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.25 }}
-          className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4"
+          className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
         >
           {metrics.map(({ icon: Icon, label, value, suffix, trend, up }, i) => (
             <motion.div

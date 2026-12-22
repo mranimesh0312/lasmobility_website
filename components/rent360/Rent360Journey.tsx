@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { JOURNEY } from "@/data/rent360";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import Rent360Screen from "./Rent360Screens";
 import styles from "./Rent360.module.scss";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -16,7 +16,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 export default function Rent360Journey() {
   const [active, setActive] = useState(0);
-  const [seen, setSeen] = useState<Set<number>>(() => new Set([0, 1]));
   const wide = useMediaQuery("(min-width: 992px)");
   const track = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLOListElement>(null);
@@ -40,10 +39,6 @@ export default function Rent360Journey() {
     if (!r || !item || wide !== false) return;
     r.scrollTo({ left: item.offsetLeft - (r.clientWidth - item.clientWidth) / 2, behavior: "smooth" });
   }, [active, wide]);
-
-  useEffect(() => {
-    setSeen((s) => (s.has(active) && s.has(active + 1) ? s : new Set(s).add(active).add(active + 1)));
-  }, [active]);
 
   const go = (i: number) => {
     const next = (i + JOURNEY.length) % JOURNEY.length;
@@ -79,12 +74,9 @@ export default function Rent360Journey() {
               aria-hidden={wide === true && i !== active ? true : undefined}
               aria-label={`Step ${i + 1} of ${JOURNEY.length}: ${s.label}`}
             >
-              <figure className={styles.shot} style={{ "--fx": `${s.fx}%`, "--fy": `${s.fy}%` } as CSSProperties}>
-                {(wide !== true || seen.has(i)) && (
-                  <Image src={s.screen} alt={s.alt} fill sizes="(min-width: 992px) 60vw, 180vw" loading={i === 0 ? "eager" : "lazy"} />
-                )}
-                <figcaption>Rent360 · demo data</figcaption>
-              </figure>
+              <div className={styles.screen}>
+                <Rent360Screen id={s.screen} focus={s.focus} />
+              </div>
               <div className={styles.panelCopy}>
                 <div>
                   <p className={styles.stepNo}>

@@ -95,8 +95,8 @@ export default function AnnouncementBar() {
                 NEW
               </span>
 
-              {/* Rotating message — desktop */}
-              <div className="relative hidden flex-1 overflow-hidden sm:flex" style={{ height: "1.25rem" }}>
+              {/* Rotating message — from lg up, where the longest line fits on one row */}
+              <div className="relative hidden flex-1 overflow-hidden lg:flex" style={{ height: "1.25rem" }}>
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={index}
@@ -112,9 +112,9 @@ export default function AnnouncementBar() {
                 </AnimatePresence>
               </div>
 
-              {/* Mobile: a slow, seamless ticker. Two copies of the line slide left by
+              {/* Phones and tablets: a slow, seamless ticker. Two copies of the line slide left by
                   one copy's width, at a steady reading pace however long the line is. */}
-              <div className="relative flex flex-1 overflow-hidden sm:hidden" style={{ height: "1.1rem" }}>
+              <div className="relative flex flex-1 overflow-hidden lg:hidden" style={{ height: "1.1rem" }}>
                 <motion.p
                   className="absolute left-0 top-0 flex whitespace-nowrap text-xs font-semibold tracking-wide"
                   style={{ color: "var(--accent-text)" }}
@@ -142,7 +142,7 @@ export default function AnnouncementBar() {
               {/* Dismiss button */}
               <button
                 onClick={dismiss}
-                className="shrink-0 rounded-full p-1 opacity-50 transition hover:opacity-100"
+                className="relative shrink-0 rounded-full p-1 opacity-50 transition after:absolute after:-inset-[11px] after:content-[''] hover:opacity-100"
                 style={{ color: "var(--accent-text)" }}
                 aria-label="Dismiss announcement"
               >

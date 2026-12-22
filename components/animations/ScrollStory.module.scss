@@ -1181,3 +1181,13 @@
     }
   }
 }
+
+// The chapter counter, progress track and dot rail were removed at the
+// owner's request; only the skip control stays, without the pill around it.
+.storyNavBare {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}

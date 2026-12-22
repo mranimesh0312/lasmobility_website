@@ -18,8 +18,6 @@ function StageShell() {
   return (
     <section className={`${styles.story} ${styles.shell} theme-dark-scope`} aria-label="LAS Mobility platform story">
       <div className={styles.stage}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.shellReel} src="/hero-fleet-poster.jpg" alt="" aria-hidden="true" />
         <div className={styles.scrim} aria-hidden="true" />
         <header className={`${styles.panel} ${styles.hero}`}>
           <HeroCopy />

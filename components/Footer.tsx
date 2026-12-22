@@ -52,17 +52,17 @@ export default function Footer() {
     >
       {/* Main footer */}
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-10 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           {/* Brand */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <ThemeLogo width={200} height={45} className="h-11 w-auto" />
             <p className="mt-5 max-w-xs text-sm leading-7" style={{ color: "var(--text-secondary)" }}>
               AI-powered fleet management and mobility intelligence — real-time visibility, safety insights, and operational excellence for modern businesses.
             </p>
-            <div className="mt-6 space-y-3">
+            <div className="mt-6 space-y-1 lg:space-y-3">
               <a
                 href={COMPANY.phoneHref}
-                className="flex items-center gap-2 text-sm transition hover:opacity-80"
+                className="flex items-center gap-2 py-1 text-sm transition hover:opacity-80 lg:py-0"
                 style={{ color: "var(--text-secondary)" }}
               >
                 <Phone className="h-4 w-4 shrink-0" style={{ color: "var(--accent-text)" }} />
@@ -70,7 +70,7 @@ export default function Footer() {
               </a>
               <a
                 href={COMPANY.emailHref}
-                className="flex items-center gap-2 text-sm transition hover:opacity-80"
+                className="flex items-center gap-2 py-1 text-sm transition hover:opacity-80 lg:py-0"
                 style={{ color: "var(--text-secondary)" }}
               >
                 <Mail className="h-4 w-4 shrink-0" style={{ color: "var(--accent-text)" }} />
@@ -93,7 +93,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`LAS Mobility on ${label}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border transition hover:opacity-80"
+                  className="flex h-11 w-11 items-center justify-center rounded-lg border transition hover:opacity-80 lg:h-9 lg:w-9"
                   style={{ border: "1px solid var(--border)", color: "var(--text-secondary)" }}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
@@ -105,12 +105,12 @@ export default function Footer() {
           {/* Platform */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>Platform</h3>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-0.5 lg:space-y-2.5">
               {platform.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm font-medium transition hover:opacity-80"
+                    className="inline-block py-2 text-sm font-medium transition hover:opacity-80 lg:py-0"
                     style={{ color: "var(--text-secondary)" }}
                   >
                     {link.label}
@@ -123,12 +123,12 @@ export default function Footer() {
           {/* Features */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>Features</h3>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-0.5 lg:space-y-2.5">
               {features.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm font-medium transition hover:opacity-80"
+                    className="inline-block py-2 text-sm font-medium transition hover:opacity-80 lg:py-0"
                     style={{ color: "var(--text-secondary)" }}
                   >
                     {link.label}
@@ -139,7 +139,7 @@ export default function Footer() {
           </div>
 
           {/* Newsletter */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h3 className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>Stay Updated</h3>
             <p className="mt-4 text-sm" style={{ color: "var(--text-secondary)" }}>
               Fleet management insights, product updates, and industry news.
@@ -152,23 +152,23 @@ export default function Footer() {
                 <input
                   type="email"
                   placeholder="Your email"
-                  className="flex-1 bg-transparent px-3 py-2.5 text-sm outline-none placeholder:opacity-40"
+                  className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-base outline-none placeholder:opacity-40 lg:text-sm"
                   style={{ color: "var(--text-primary)" }}
                 />
                 <button
                   type="submit"
-                  className="btn-primary flex items-center gap-1 px-3 py-2.5 text-xs font-semibold"
+                  className="btn-primary flex shrink-0 items-center gap-1 px-3 py-2.5 text-xs font-semibold"
                 >
                   Subscribe <ArrowRight className="h-3 w-3" />
                 </button>
               </div>
             </form>
-            <ul className="mt-6 space-y-2.5">
+            <ul className="mt-6 space-y-0.5 lg:space-y-2.5">
               {legal.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm font-medium transition hover:opacity-80"
+                    className="inline-block py-2 text-sm font-medium transition hover:opacity-80 lg:py-0"
                     style={{ color: "var(--text-secondary)" }}
                   >
                     {link.label}
@@ -181,8 +181,8 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t px-4 py-5 sm:px-6 lg:px-8" style={{ borderColor: "var(--border)" }}>
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-sm sm:flex-row" style={{ color: "var(--text-muted)" }}>
+      <div className="border-t px-4 pb-24 pt-5 sm:px-6 sm:pb-5 lg:px-8" style={{ borderColor: "var(--border)" }}>
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center text-sm sm:flex-row sm:pr-20 sm:text-left" style={{ color: "var(--text-muted)" }}>
           <p>&copy; {new Date().getFullYear()} {COMPANY.legalName} All rights reserved.</p>
           <p>{COMPANY.brandLine}</p>
         </div>

@@ -59,7 +59,7 @@ export default function AboutPage() {
             </div>
           </div>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="rounded-2xl p-8" style={{ background: "var(--bg-card)", border: "1px solid var(--border)", boxShadow: "var(--shadow-glow)" }}>
+            className="min-w-0 rounded-2xl p-6 sm:p-8" style={{ background: "var(--bg-card)", border: "1px solid var(--border)", boxShadow: "var(--shadow-glow)" }}>
             <ThemeLogo width={280} height={63} className="h-14 w-auto max-w-full" />
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {pillars.map((item) => (
@@ -78,8 +78,8 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
             {[{ v:"2026", l:"Founded" }, { v:"50+", l:"Countries with active fleets" }, { v:"1,000+", l:"Vehicles tracked daily" }, { v:"99.9%", l:"Platform uptime SLA" }].map(({v,l},i) => (
-              <div key={l} className="px-8 py-10 text-center" style={{ borderRight: i < 3 ? "1px solid var(--border)" : undefined }}>
-                <p className="text-3xl font-bold" style={{ color: "var(--accent-text)" }}>{v}</p>
+              <div key={l} className={`px-2 py-7 text-center sm:px-8 sm:py-10 ${i % 2 === 0 ? "border-r" : i === 1 ? "lg:border-r" : ""} ${i < 2 ? "border-b lg:border-b-0" : ""}`} style={{ borderColor: "var(--border)" }}>
+                <p className="break-words text-2xl font-bold sm:text-3xl" style={{ color: "var(--accent-text)" }}>{v}</p>
                 <p className="mt-1 text-sm" style={{ color: "var(--text-muted)" }}>{l}</p>
               </div>
             ))}
@@ -100,7 +100,7 @@ export default function AboutPage() {
                   <Icon className="h-5 w-5" style={{ color: "var(--accent-text)" }} />
                 </span>
                 <h3 className="mt-4 text-sm font-bold" style={{ color: "var(--text-primary)" }}>{title}</h3>
-                <p className="mt-1.5 text-xs leading-5" style={{ color: "var(--text-secondary)" }}>{desc}</p>
+                <p className="mt-1.5 text-sm leading-6 lg:text-xs lg:leading-5" style={{ color: "var(--text-secondary)" }}>{desc}</p>
               </motion.div>
             ))}
           </div>

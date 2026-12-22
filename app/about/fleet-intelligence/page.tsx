@@ -208,10 +208,10 @@ export default function FleetIntelligencePage() {
               {stats.map(({ value, label }, i) => (
                 <div
                   key={label}
-                  className="px-8 py-12 text-center"
-                  style={{ borderRight: i < 3 ? "1px solid var(--border)" : undefined }}
+                  className={`px-2 py-8 text-center sm:px-8 sm:py-12 ${i % 2 === 0 ? "border-r" : i === 1 ? "lg:border-r" : ""} ${i < 2 ? "border-b lg:border-b-0" : ""}`}
+                  style={{ borderColor: "var(--border)" }}
                 >
-                  <p className="text-3xl font-bold lg:text-4xl" style={{ color: "var(--accent-text)" }}>
+                  <p className="break-words text-2xl font-bold sm:text-3xl lg:text-4xl" style={{ color: "var(--accent-text)" }}>
                     {value}
                   </p>
                   <p className="mt-2 text-sm" style={{ color: "var(--text-muted)" }}>

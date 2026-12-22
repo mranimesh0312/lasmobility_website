@@ -1,0 +1,1307 @@
+@use "../../styles/las/variables" as *;
+@use "../../styles/las/mixins" as *;
+@use "../../styles/site/motion" as *;
+@use "../../styles/site/type" as *;
+
+// Shared form language for the contact page, the Book-a-demo dialog and the
+// careers application. Built phone first: one column, 52px controls, 16px
+// type (no iOS zoom), hairline borders, one strong primary button.
+
+// Field edges are mixed from the text colour so they hold on every surface
+// (page, card, dialog) in both themes.
+$line: color-mix(in srgb, var(--text-primary) 16%, transparent);
+$line-strong: color-mix(in srgb, var(--text-primary) 34%, transparent);
+$fill: var(--f-fill);
+$fill-active: var(--f-fill-active);
+$tint: color-mix(in srgb, var(--text-primary) 7%, transparent);
+$danger-ink: color-mix(in srgb, var(--danger) 72%, var(--text-primary));
+$control-h: 52px;
+$control-r: 14px;
+$phone-max: 767.98px;
+
+@mixin focus-ring($offset: 2px) {
+  outline: 2px solid var(--accent);
+  outline-offset: $offset;
+}
+
+// Field fill: a faint lift on dark surfaces, plain white on light ones.
+@mixin field-tokens {
+  --f-fill: color-mix(in srgb, var(--text-primary) 4%, transparent);
+  --f-fill-active: color-mix(in srgb, var(--text-primary) 7%, transparent);
+
+  :global([data-theme="light"]) & {
+    --f-fill: var(--white);
+    --f-fill-active: var(--white);
+  }
+}
+
+.form,
+.dialog,
+.panel,
+.done {
+  @include field-tokens;
+}
+
+// ---------- form scaffold ----------
+
+.form {
+  container-type: inline-size;
+  display: grid;
+  gap: $spacing-8;
+  min-width: 0;
+  margin: 0;
+}
+
+.group {
+  display: grid;
+  gap: $spacing-5;
+  min-width: 0;
+}
+
+// Section caption: step number, name, then a hairline to the edge.
+.legend {
+  @include mono-label;
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  margin: 0;
+  color: var(--text-secondary);
+
+  b {
+    font-weight: 500;
+    color: var(--accent-text);
+  }
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+}
+
+.legendNote {
+  order: 3;
+  color: var(--text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-5;
+
+  @container (min-width: 540px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $spacing-5 $spacing-4;
+  }
+}
+
+.span2 {
+  grid-column: 1 / -1;
+}
+
+// ---------- field ----------
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: $spacing-2;
+  min-width: 0;
+}
+
+.labelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-3;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.optional {
+  @include mono-label;
+  flex: none;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: $danger-ink;
+
+  svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+  }
+}
+
+.metaRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-3;
+}
+
+.counter {
+  @include mono-label;
+  flex: none;
+  margin-left: auto;
+  font-size: 10px;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+
+// ---------- controls ----------
+
+%control {
+  width: 100%;
+  min-width: 0;
+  min-height: $control-h;
+  margin: 0;
+  padding: 0 $spacing-4;
+  border: 1px solid $line;
+  border-radius: $control-r;
+  background: $fill;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  appearance: none;
+  // Lands clear of the sticky site header when focus scrolls it into view.
+  scroll-margin: calc(var(--site-header-h, 100px) + 56px) 0 96px;
+  transition: border-color $motion-micro, background-color $motion-micro;
+
+  &::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: $line-strong;
+  }
+
+  &:focus-visible {
+    @include focus-ring(1px);
+    border-color: var(--accent);
+    background: $fill-active;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.control {
+  @extend %control;
+
+  // Native date and time controls: same box as every other field.
+  &[type="date"],
+  &[type="time"] {
+    display: block;
+    line-height: #{$control-h - 2px};
+
+    &::-webkit-date-and-time-value {
+      text-align: left;
+    }
+
+    &::-webkit-calendar-picker-indicator {
+      opacity: 0.6;
+      cursor: pointer;
+    }
+  }
+}
+
+.textarea {
+  @extend %control;
+  display: block;
+  min-height: 132px;
+  padding: 14px $spacing-4;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+// Honeypot: off screen, out of the tab order and the accessibility tree.
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ---------- phone: dial code joined to the number ----------
+
+.phone {
+  display: flex;
+  min-width: 0;
+  min-height: $control-h;
+  border: 1px solid $line;
+  border-radius: $control-r;
+  background: $fill;
+  scroll-margin: calc(var(--site-header-h, 100px) + 56px) 0 96px;
+  transition: border-color $motion-micro, background-color $motion-micro;
+
+  &:hover {
+    border-color: $line-strong;
+  }
+
+  &:focus-within {
+    @include focus-ring(1px);
+    border-color: var(--accent);
+    background: $fill-active;
+  }
+
+  &[data-invalid="true"] {
+    border-color: var(--danger);
+  }
+}
+
+.phoneCode {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-width: 96px;
+  margin: 0;
+  padding: 0 10px 0 $spacing-4;
+  border: 0;
+  border-right: 1px solid $line;
+  border-radius: #{$control-r - 1px} 0 0 #{$control-r - 1px};
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
+  font-size: 14px;
+  cursor: pointer;
+
+  i {
+    font-style: normal;
+    color: var(--text-muted);
+  }
+
+  svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-left: auto;
+    color: var(--text-muted);
+    transition: transform $motion-ui $ease-out-expo;
+  }
+
+  &[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  &:hover {
+    background: $fill;
+  }
+
+  &:focus-visible {
+    @include focus-ring(-3px);
+  }
+}
+
+.phoneInput {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 $spacing-4 0 $spacing-3;
+  border: 0;
+  border-radius: 0 #{$control-r - 1px} #{$control-r - 1px} 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+  appearance: none;
+
+  &::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+}
+
+// ---------- picker trigger ----------
+
+.select {
+  @extend %control;
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  text-align: left;
+  cursor: pointer;
+
+  > svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-left: auto;
+    color: var(--text-muted);
+    transition: transform $motion-ui $ease-out-expo;
+  }
+
+  &[aria-expanded="true"] {
+    border-color: var(--accent);
+
+    > svg {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.selectValue {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selectPlaceholder {
+  color: var(--text-muted);
+}
+
+// ---------- picker layer: popover on desktop, bottom sheet on phones ----------
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 170;
+}
+
+.layerScrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+
+  [data-mode="sheet"] > & {
+    background: rgb(var(--black-rgb) / 0.56);
+    animation: fadeIn $motion-ui ease both;
+  }
+}
+
+.panel {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid $line;
+  background: var(--bg-card);
+  color: var(--text-primary);
+
+  [data-mode="popover"] > & {
+    border-radius: $control-r;
+    box-shadow: 0 18px 44px rgb(var(--black-rgb) / 0.3);
+    animation: popIn $motion-micro ease both;
+  }
+
+  [data-mode="sheet"] > & {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    max-height: min(78dvh, 640px);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-width: 1px 0 0;
+    border-radius: 22px 22px 0 0;
+    animation: sheetUp $motion-panel $ease-out-expo both;
+
+    &[data-search="true"] {
+      height: 86dvh;
+      max-height: none;
+    }
+  }
+}
+
+.panelHead {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-3;
+  padding: $spacing-5 $spacing-2 $spacing-1 $spacing-5;
+  position: relative;
+
+  // Grabber
+  &::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: $line-strong;
+  }
+
+  [data-mode="sheet"] & {
+    display: flex;
+  }
+}
+
+.panelTitle {
+  @include mono-label;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.iconBtn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: $tint;
+    color: var(--text-primary);
+  }
+
+  &:focus-visible {
+    @include focus-ring(-2px);
+  }
+}
+
+.search {
+  position: relative;
+  flex: none;
+  padding: $spacing-2;
+  border-bottom: 1px solid var(--border);
+
+  [data-mode="sheet"] & {
+    padding: $spacing-2 $spacing-4 $spacing-3;
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 22px;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    color: var(--text-muted);
+    pointer-events: none;
+
+    [data-mode="sheet"] & {
+      left: 30px;
+      margin-top: -10px;
+    }
+  }
+
+  input {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0 $spacing-3 0 40px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: $tint;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 16px;
+    appearance: none;
+
+    &::placeholder {
+      color: var(--text-muted);
+      opacity: 1;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    [data-mode="sheet"] & {
+      height: 48px;
+    }
+  }
+}
+
+.list {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+
+  [data-mode="sheet"] & {
+    padding: 6px $spacing-2 $spacing-3;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  min-height: 44px;
+  padding: 6px $spacing-3;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: none;
+
+  [data-mode="sheet"] & {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  &[data-active="true"] {
+    background: $tint;
+  }
+
+  &[aria-selected="true"] {
+    color: var(--accent-text);
+  }
+
+  > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--accent-text);
+  }
+}
+
+.optionCode {
+  @include mono-label;
+  flex: none;
+  width: 24px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.optionLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionMeta {
+  flex: none;
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--text-secondary) 82%, transparent);
+}
+
+.empty {
+  padding: $spacing-5 $spacing-3;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+// ---------- email suggestions ----------
+
+.combo {
+  position: relative;
+  min-width: 0;
+}
+
+.suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid $line;
+  border-radius: $control-r;
+  background: var(--bg-card);
+  box-shadow: 0 18px 44px rgb(var(--black-rgb) / 0.3);
+  animation: popIn $motion-micro ease both;
+
+  li {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 $spacing-3;
+    border-radius: 10px;
+    font-size: 15px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: none;
+
+    &[data-active="true"],
+    &:hover {
+      background: $tint;
+    }
+
+    span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    b {
+      flex: none;
+      font-weight: $font-weight-medium;
+      color: var(--accent-text);
+    }
+  }
+}
+
+// ---------- file upload ----------
+
+.upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  min-height: 72px;
+  padding: $spacing-3 $spacing-4;
+  border: 1px dashed $line-strong;
+  border-radius: $control-r;
+  background: $fill;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  scroll-margin: 96px 0;
+  transition: border-color $motion-micro, background-color $motion-micro;
+
+  &:hover,
+  &[data-dragging="true"] {
+    border-color: var(--accent);
+    background: $fill-active;
+  }
+
+  &:focus-within {
+    @include focus-ring(1px);
+    border-color: var(--accent);
+  }
+
+  &[data-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  &[data-filled="true"] {
+    border-style: solid;
+    border-color: $line;
+    cursor: default;
+  }
+
+  // The real input covers the zone, so a tap anywhere opens the file chooser.
+  input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  > svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--accent-text);
+  }
+}
+
+.uploadText {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+
+  b {
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: $font-weight-medium;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  span {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  u {
+    text-decoration: none;
+    color: var(--accent-text);
+  }
+}
+
+.uploadClear {
+  position: relative;
+  z-index: 1;
+}
+
+// ---------- actions ----------
+
+.actions {
+  display: grid;
+  gap: $spacing-3;
+
+  @container (min-width: 540px) {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: $spacing-5;
+  }
+}
+
+%btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  min-height: $control-h;
+  margin: 0;
+  padding: 0 $spacing-6;
+  border-radius: $control-r;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform $motion-micro $ease-out-expo, background-color $motion-micro, border-color $motion-micro;
+
+  svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    @include focus-ring(3px);
+  }
+
+  &:disabled {
+    cursor: progress;
+  }
+}
+
+.submit {
+  @extend %btn;
+  width: 100%;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+
+  &:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  &:disabled {
+    background: color-mix(in srgb, var(--accent) 62%, var(--bg-base));
+  }
+}
+
+.ghost {
+  @extend %btn;
+  border: 1px solid $line;
+  background: transparent;
+  color: var(--text-primary);
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+
+  a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: $line-strong;
+    text-underline-offset: 3px;
+  }
+}
+
+// Request failed: one hairline box, a rule in the danger hue, plain words.
+.alert {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: $spacing-3 $spacing-4;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  border-left-width: 3px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+
+  b {
+    font-weight: $font-weight-semibold;
+    color: $danger-ink;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+// ---------- confirmation ----------
+
+.done {
+  display: grid;
+  justify-items: start;
+  gap: $spacing-4;
+  outline: none;
+
+  h2,
+  h3 {
+    @include display(88);
+    margin: 0;
+    font-size: clamp(2rem, 8vw, 2.75rem);
+    text-wrap: balance;
+    color: var(--text-primary);
+  }
+
+  > p:not(.kicker) {
+    margin: 0;
+    max-width: 34rem;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+
+    strong {
+      font-weight: $font-weight-semibold;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+.doneMark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent-text);
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.kicker {
+  @include mono-label;
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  margin: 0;
+  color: var(--text-secondary);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 28px;
+    height: 2px;
+    background: var(--accent);
+  }
+}
+
+.steps {
+  width: 100%;
+  margin: $spacing-2 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    padding: $spacing-3 0;
+    border-top: 1px solid var(--border);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    counter-increment: step;
+
+    &::before {
+      @include mono-label;
+      content: "0" counter(step);
+      padding-top: 4px;
+      color: var(--accent-text);
+    }
+
+    &:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+}
+
+// ---------- dialog: full-height sheet on phones, centred on desktop ----------
+
+.dialogRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+
+  @include respond-up("md") {
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-6;
+  }
+}
+
+.dialogScrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--black-rgb) / 0.62);
+  animation: fadeIn $motion-ui ease both;
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  outline: none;
+  animation: dialogUp $motion-panel $ease-out-expo both;
+
+  :global([data-theme="light"]) & {
+    background: var(--bg-card);
+  }
+
+  @include respond-up("md") {
+    width: min(640px, 100%);
+    height: auto;
+    max-height: min(860px, 100%);
+    border: 1px solid $line;
+    border-radius: 22px;
+    box-shadow: 0 30px 80px rgb(var(--black-rgb) / 0.4);
+  }
+}
+
+.dialogWide {
+  @include respond-up("lg") {
+    width: min(1040px, 100%);
+  }
+}
+
+// Desktop only: what the call covers, on the always-dark stage colour.
+.aside {
+  display: none;
+
+  @include respond-up("lg") {
+    display: flex;
+    flex: 0 0 38%;
+    flex-direction: column;
+    gap: $spacing-8;
+    min-width: 0;
+    padding: $spacing-10 $spacing-8 $spacing-8;
+    overflow-y: auto;
+    background: var(--stage);
+    color: var(--white);
+  }
+
+  h3 {
+    @include display(86);
+    margin: $spacing-4 0 0;
+    font-size: clamp(2rem, 2.6vw, 2.6rem);
+    text-wrap: balance;
+    color: var(--white);
+  }
+}
+
+.asideKicker {
+  @extend .kicker;
+  margin-top: $spacing-8;
+  color: rgb(var(--mist-rgb) / 0.7);
+}
+
+.asideLead {
+  margin: $spacing-4 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgb(var(--mist-rgb) / 0.72);
+}
+
+.asideList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding: 11px 0 11px 26px;
+    border-top: 1px solid rgb(var(--mist-rgb) / 0.12);
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: rgb(var(--mist-rgb) / 0.92);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 14px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    &:last-child {
+      border-bottom: 1px solid rgb(var(--mist-rgb) / 0.12);
+    }
+  }
+}
+
+.asideFoot {
+  display: grid;
+  gap: 2px;
+  margin-top: auto;
+
+  p {
+    @include mono-label;
+    margin: 0 0 $spacing-1;
+    color: rgb(var(--mist-rgb) / 0.5);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-size: 15px;
+    color: rgb(var(--mist-rgb) / 0.92);
+
+    &:hover {
+      color: var(--white);
+    }
+  }
+}
+
+.dialogMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dialogHead {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-3;
+  padding: calc(#{$spacing-4} + env(safe-area-inset-top)) max(#{$spacing-2}, env(safe-area-inset-right)) $spacing-4
+    max(#{$spacing-4}, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--border);
+
+  @include respond-up("md") {
+    padding: $spacing-6 $spacing-4 $spacing-5 $spacing-8;
+  }
+}
+
+.dialogTitles {
+  min-width: 0;
+  outline: none;
+}
+
+.dialogTitle {
+  @include display(88);
+  margin: $spacing-2 0 0;
+  font-size: 1.625rem;
+  line-height: 1.05;
+  text-wrap: balance;
+  color: var(--text-primary);
+
+  @include respond-up("md") {
+    font-size: 1.875rem;
+  }
+}
+
+.dialogSub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.dialogForm {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+}
+
+.dialogBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: $spacing-6 max(#{$spacing-4}, env(safe-area-inset-right)) $spacing-8 max(#{$spacing-4}, env(safe-area-inset-left));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  @include respond-up("md") {
+    padding: $spacing-6 $spacing-8 $spacing-8;
+  }
+}
+
+// Always in reach: the primary action never scrolls away.
+.dialogFoot {
+  display: grid;
+  flex: none;
+  gap: $spacing-2;
+  padding: $spacing-3 max(#{$spacing-4}, env(safe-area-inset-right)) calc(#{$spacing-3} + env(safe-area-inset-bottom))
+    max(#{$spacing-4}, env(safe-area-inset-left));
+  border-top: 1px solid var(--border);
+  background: inherit;
+
+  .note {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .alert {
+    grid-column: 1 / -1;
+    order: -2;
+    margin-bottom: $spacing-1;
+  }
+
+  @include respond-up("md") {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: $spacing-5;
+    padding: $spacing-4 $spacing-8;
+
+    .note {
+      order: -1;
+      text-align: left;
+    }
+
+    .submit {
+      width: auto;
+      min-width: 200px;
+
+      &:only-child {
+        grid-column: 1 / -1;
+        justify-self: end;
+      }
+    }
+  }
+}
+
+// ---------- motion ----------
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes dialogUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .dialogScrim,
+  .panel,
+  .layerScrim,
+  .suggest {
+    animation: none !important;
+  }
+}
