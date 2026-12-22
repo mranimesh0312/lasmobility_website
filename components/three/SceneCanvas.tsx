@@ -75,6 +75,11 @@ export default function SceneCanvas({ children, className, camera, continuous = 
   const [visible, setVisible] = useState(true);
   const [tier, setTier] = useState<QualityTier>("medium");
   const setQuality = useExperienceStore((s) => s.setQuality);
+  // A tier forced with ?quality= (QA, support) is not stepped down automatically.
+  const [locked, setLocked] = useState(false);
+  useEffect(() => {
+    setLocked(/^(low|medium|high)$/.test(new URLSearchParams(window.location.search).get("quality") ?? ""));
+  }, []);
 
   useEffect(() => {
     if (caps.webgl === null) return;
@@ -127,11 +132,15 @@ export default function SceneCanvas({ children, className, camera, continuous = 
               gl.toneMapping = THREE.ACESFilmicToneMapping;
               gl.toneMappingExposure = 1;
               gl.outputColorSpace = THREE.SRGBColorSpace;
+              // Offscreen passes (the baked contact shadow) must clear to
+              // transparent; an opaque canvas otherwise clears them to solid
+              // black and the shadow plane shows up as a dark square.
+              gl.setClearAlpha(0);
             }}
           >
             {/* R3F disposes the renderer and forces context loss on unmount. */}
             <InvalidateBridge visible={visible} />
-            <PerformanceMonitor onDecline={() => setTier((t) => LOWER[t])} flipflops={2} />
+            {!locked && <PerformanceMonitor onDecline={() => setTier((t) => LOWER[t])} flipflops={2} />}
             <AdaptiveDpr pixelated={false} />
             <Suspense fallback={null}>
               {children}

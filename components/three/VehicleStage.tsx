@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ContactShadows, OrbitControls } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import { Hand } from "lucide-react";
 import SceneCanvas from "./SceneCanvas";
 import StudioLighting from "./StudioLighting";
+import StudioFloor from "./StudioFloor";
+import VehicleShadow from "./VehicleShadow";
 import VehicleModel, { defaultAnimState } from "./VehicleModel";
-import type { ComponentId, VehicleVariant } from "./vehicleSpecs";
+import { HERO_VARIANT, VEHICLE_SPECS, type ComponentId, type VehicleVariant } from "./vehicleSpecs";
 import type { LightingMode, PaintOption, QualityTier } from "@/stores/experienceStore";
 import { PALETTE } from "@/lib/palette";
 import styles from "./VehicleStage.module.scss";
@@ -34,6 +36,7 @@ function StageContent({ variant, paint, lighting, twin, highlight, onComponentSe
   Pick<VehicleStageProps, "highlight" | "onComponentSelect"> & { interactive: boolean; tier: QualityTier }) {
   const anim = useRef(defaultAnimState());
   const invalidate = useThree((s) => s.invalidate);
+  const aimY = VEHICLE_SPECS[variant].roof * 0.46;
 
   useEffect(() => {
     anim.current.twin = twin;
@@ -45,14 +48,11 @@ function StageContent({ variant, paint, lighting, twin, highlight, onComponentSe
   return (
     <>
       <color attach="background" args={[lighting === "night" ? PALETTE.studioNight : PALETTE.studio]} />
-      <StudioLighting mode={lighting} resolution={128} />
+      <StudioLighting mode={lighting} resolution={tier === "low" ? 128 : 256} />
       <VehicleModel variant={variant} paint={paint} anim={anim} highlight={highlight} onComponentSelect={onComponentSelect} lowDetail={tier === "low"} />
-      <mesh rotation-x={-Math.PI / 2} receiveShadow>
-        <circleGeometry args={[14, 48]} />
-        <meshStandardMaterial color={PALETTE.studioFloor} roughness={0.85} metalness={0.2} />
-      </mesh>
-      <ContactShadows position={[0, 0.004, 0]} scale={9} blur={2.4} far={2} opacity={0.75} resolution={256} frames={1} />
-      <CameraAim />
+      <StudioFloor tier={tier} radius={22} />
+      <VehicleShadow variant={variant} />
+      <CameraAim y={aimY} />
       {/* Mounted only when active: OrbitControls sets touch-action:none on the
           canvas even when disabled, which would stop the page scrolling on touch. */}
       {interactive && <OrbitControls
@@ -63,7 +63,7 @@ function StageContent({ variant, paint, lighting, twin, highlight, onComponentSe
         maxDistance={11}
         minPolarAngle={0.35}
         maxPolarAngle={1.48}
-        target={[0, 0.75, 0]}
+        target={[0, aimY, 0]}
         enableDamping
         dampingFactor={0.08}
       />}
@@ -71,18 +71,18 @@ function StageContent({ variant, paint, lighting, twin, highlight, onComponentSe
   );
 }
 
-function CameraAim() {
+function CameraAim({ y }: { y: number }) {
   const camera = useThree((s) => s.camera);
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => {
-    camera.lookAt(0, 0.75, 0);
+    camera.lookAt(0, y, 0);
     invalidate();
-  }, [camera, invalidate]);
+  }, [camera, invalidate, y]);
   return null;
 }
 
 export default function VehicleStage({
-  variant = "suv",
+  variant = HERO_VARIANT,
   paint,
   lighting = "day",
   twin = 0,

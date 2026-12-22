@@ -3,7 +3,7 @@
 import { useEffect, useRef, type MutableRefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { cameraAt, type CameraKey } from "./storyMath";
+import { cameraAt, CAMERA_KEYS, type CameraKey } from "./storyMath";
 import { damp, introEase, type StoryRuntime } from "./storyRuntime";
 
 interface Props {
@@ -15,6 +15,10 @@ interface Props {
   parallax: boolean;
   /** Slow drift around the car after a few seconds without input. */
   idle?: boolean;
+  /** Camera key set (defaults to the desktop story's). */
+  keys?: CameraKey[];
+  /** Cut to each pose instead of easing (reduced motion). */
+  snap?: boolean;
 }
 
 /** Seconds without input before the idle drift starts. */
@@ -28,13 +32,13 @@ const tmpPos = new THREE.Vector3();
  * target, a hotspot override near the top of the page, zoom, and a little
  * mouse parallax. Everything is damped so scroll jumps never cut.
  */
-export default function CameraRig({ rt, focus, zoom, parallax, idle = false }: Props) {
+export default function CameraRig({ rt, focus, zoom, parallax, idle = false, keys = CAMERA_KEYS, snap = false }: Props) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const pointer = useThree((s) => s.pointer);
   const size = useThree((s) => s.size);
   // Keys are framed for ~16:10. Narrower stages pull back so the car keeps
   // clear of the copy column and the screen edges.
-  const aspectPullback = Math.min(1.35, Math.max(1, 1.6 / (size.width / Math.max(1, size.height))));
+  const aspectPullback = Math.min(keys === CAMERA_KEYS ? 1.35 : 1.6, Math.max(1, 1.6 / (size.width / Math.max(1, size.height))));
   const look = useRef(new THREE.Vector3(0, 0.8, 0));
   const sph = useRef({ az: 0.72, el: 0.16, r: 8.4, fov: 30, focusMix: 0 });
   const initialised = useRef(false);
@@ -55,7 +59,7 @@ export default function CameraRig({ rt, focus, zoom, parallax, idle = false }: P
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     const r = rt.current;
-    const key = cameraAt(r.ch);
+    const key = cameraAt(r.ch, keys);
     const hero = r.mix.hero;
     const s = sph.current;
 
@@ -85,7 +89,7 @@ export default function CameraRig({ rt, focus, zoom, parallax, idle = false }: P
       key.target[2] + (f.target[2] - key.target[2]) * m
     );
 
-    if (!initialised.current) {
+    if (!initialised.current || snap) {
       Object.assign(s, { az, el, r: rad, fov });
       look.current.copy(tmpTarget);
       initialised.current = true;

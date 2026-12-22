@@ -1,8 +1,16 @@
 /**
- * Dimensions (metres) for the procedural vehicle placeholders. The car faces
- * +X, width runs along Z, wheels sit on y = 0.
+ * Vehicle dimensions (metres). The car faces +X, width runs along Z, wheels
+ * sit on y = 0 and the wheelbase is centred on the origin.
+ *
+ * "concept" is the hero vehicle: a glTF model (public/models/concept-car.glb,
+ * see CREDITS.txt). Its spec describes that model, and also drives the
+ * procedural stand-in shown while the file loads or if it fails. The other
+ * variants are procedural bodies.
  */
-export type VehicleVariant = "suv" | "sedan" | "van";
+export type VehicleVariant = "concept" | "suv" | "sedan" | "van";
+
+/** The variant used wherever a caller does not ask for a specific body. */
+export const HERO_VARIANT: VehicleVariant = "concept";
 
 export interface VehicleSpec {
   length: number;
@@ -23,6 +31,11 @@ export interface VehicleSpec {
 }
 
 export const VEHICLE_SPECS: Record<VehicleVariant, VehicleSpec> = {
+  concept: {
+    length: 4.36, width: 2.2, wheelRadius: 0.384, wheelbase: 2.8, sill: 0.2, belt: 0.84,
+    hoodFront: 0.7, nose: 0.5, roof: 1.15, windshieldBaseX: 1.2, windshieldTopX: 0.12,
+    roofEndX: -0.6, rearGlassBottomX: -1.55, tailTop: 0.93, roofRails: false,
+  },
   suv: {
     length: 4.7, width: 1.92, wheelRadius: 0.37, wheelbase: 2.85, sill: 0.36, belt: 1.05,
     hoodFront: 0.9, nose: 0.72, roof: 1.68, windshieldBaseX: 0.95, windshieldTopX: 0.02,
@@ -44,6 +57,7 @@ export type ComponentId = "gps" | "telematics" | "battery" | "fuel" | "immobiliz
 
 /** Where each telematics component sits inside the vehicle (local coordinates). */
 export function componentPositions(v: VehicleVariant): Record<ComponentId, [number, number, number]> {
+  if (v === "concept") return CONCEPT_COMPONENTS;
   const s = VEHICLE_SPECS[v];
   const hx = s.length / 2;
   return {
@@ -58,3 +72,16 @@ export function componentPositions(v: VehicleVariant): Record<ComponentId, [numb
     doors: [0.1, s.belt - 0.2, s.width / 2],
   };
 }
+
+/** Hand-placed on the concept model (cowl, front trunk, cabin, wheels, rear deck). */
+const CONCEPT_COMPONENTS: Record<ComponentId, [number, number, number]> = {
+  gps: [1.12, 0.9, 0],
+  telematics: [0.82, 0.58, 0.34],
+  battery: [1.78, 0.58, 0.4],
+  fuel: [-0.85, 0.42, -0.35],
+  immobilizer: [0.86, 0.56, -0.34],
+  driverId: [0.58, 0.84, 0.38],
+  tpms: [1.4, 0.384, 1.04],
+  temperature: [-1.45, 0.92, 0],
+  doors: [0.12, 0.72, 1.13],
+};

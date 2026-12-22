@@ -1,0 +1,19 @@
+concept-car.glb
+---------------
+Title:    Car Concept
+Artist:   Eric Chadwick
+Owner:    (c) 2024 Darmstadt Graphics Group GmbH
+Source:   https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+Licence:  Creative Commons Attribution 4.0 International (CC BY 4.0)
+          https://creativecommons.org/licenses/by/4.0/legalcode
+Based on: "Free Concept Car 004" by Unity Fan (public domain, CC0)
+
+Changes made for this site (CC BY 4.0 requires noting modifications):
+- Removed the licence plate and every Khronos / 3D Commerce logo texture
+  (the logos are trademarks and are excluded from the CC BY licence).
+- Dropped the alternative material variants; paint, glass, lamp and interior
+  accent materials are replaced at runtime by the site's own materials.
+- Straightened the steered front wheels and re-indexed the brake calipers.
+- Simplified to about 135k triangles, textures resized to 1024 px WebP,
+  geometry compressed with EXT_meshopt_compression (decoder is bundled with
+  the site's JavaScript; nothing is fetched from a CDN).

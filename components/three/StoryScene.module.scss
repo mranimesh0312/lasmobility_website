@@ -78,6 +78,22 @@
   pointer-events: none;
 }
 
+// Compact stage (phones): three small readings instead of five cards.
+.teleCardCompact {
+  min-width: 0;
+  padding: 3px $spacing-2 4px;
+  border-radius: 6px;
+
+  .teleLabel {
+    font-size: 9px;
+  }
+
+  .teleValue {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+}
+
 .teleLabel {
   font-size: $font-size-xs;
   letter-spacing: 0.08em;

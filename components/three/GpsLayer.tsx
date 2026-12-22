@@ -16,7 +16,7 @@ const SATELLITES: [number, number, number][] = [
  * GPS chapter: a planned route ribbon drawn ahead of the car, satellite
  * links and a position-fix pulse above the roof. Driven by mix.gps.
  */
-export default function GpsLayer({ rt, roofY }: { rt: MutableRefObject<StoryRuntime>; roofY: number }) {
+export default function GpsLayer({ rt, roofY, accent = PALETTE.accent, accentLight = PALETTE.accentText }: { rt: MutableRefObject<StoryRuntime>; roofY: number; accent?: string; accentLight?: string }) {
   const group = useRef<THREE.Group>(null);
   const route = useRef<THREE.Mesh>(null);
   const rings = useRef<(THREE.Mesh | null)[]>([]);
@@ -42,15 +42,15 @@ export default function GpsLayer({ rt, roofY }: { rt: MutableRefObject<StoryRunt
       satGeo: new THREE.BoxGeometry(0.9, 0.35, 0.35),
       ringGeo: new THREE.RingGeometry(0.55, 0.62, 48),
       mats: {
-        route: new THREE.MeshStandardMaterial({ color: PALETTE.accent, emissive: PALETTE.accent, emissiveIntensity: 1.6, transparent: true }),
-        link: new THREE.LineDashedMaterial({ color: PALETTE.accentText, dashSize: 0.5, gapSize: 0.35, transparent: true }),
-        sat: new THREE.MeshStandardMaterial({ color: "#C7CDD4", metalness: 0.8, roughness: 0.3, emissive: PALETTE.accent, emissiveIntensity: 0.4, transparent: true }),
+        route: new THREE.MeshStandardMaterial({ color: accent, emissive: accent, emissiveIntensity: 1.6, transparent: true }),
+        link: new THREE.LineDashedMaterial({ color: accentLight, dashSize: 0.5, gapSize: 0.35, transparent: true }),
+        sat: new THREE.MeshStandardMaterial({ color: "#C7CDD4", metalness: 0.8, roughness: 0.3, emissive: accent, emissiveIntensity: 0.4, transparent: true }),
         rings: [0, 1, 2].map(
-          () => new THREE.MeshBasicMaterial({ color: PALETTE.accentText, transparent: true, side: THREE.DoubleSide, depthWrite: false })
+          () => new THREE.MeshBasicMaterial({ color: accentLight, transparent: true, side: THREE.DoubleSide, depthWrite: false })
         ),
       },
     };
-  }, [roofY]);
+  }, [roofY, accent, accentLight]);
 
   useEffect(() => {
     return () => {

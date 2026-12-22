@@ -1,24 +1,32 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import dynamic from "next/dynamic";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { JOURNEY } from "@/data/rent360";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useInView } from "@/hooks/useInView";
 import Rent360Screen from "./Rent360Screens";
 import styles from "./Rent360.module.scss";
+
+// three.js stays out of the page bundle: the stage loads when the journey nears the viewport.
+const RentalStage = dynamic(() => import("@/components/three/RentalStage"), { ssr: false });
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * The twelve steps of a rental, enquiry to analytics. Desktop: a rail of
- * steps beside one large screen. Phones: the same panels become a swipeable
- * snap carousel and the rail turns into a scrolling strip of step numbers.
+ * The twelve steps of a rental, enquiry to analytics, led by a 3D stage in
+ * which one vehicle goes through the same steps. Desktop: a rail of steps
+ * beside the stage, the step's product screen floating over its right side.
+ * Phones: the stage pins under the header while the panels swipe as a snap
+ * carousel and the rail turns into a scrolling strip of step numbers.
  */
 export default function Rent360Journey() {
   const [active, setActive] = useState(0);
   const wide = useMediaQuery("(min-width: 992px)");
   const track = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLOListElement>(null);
+  const { ref: stage, inView: stageNear } = useInView<HTMLDivElement>({ rootMargin: "500px", once: true });
 
   // Phones: follow whichever panel is swiped into view.
   useEffect(() => {
@@ -64,6 +72,9 @@ export default function Rent360Journey() {
       </ol>
 
       <div className={styles.stageCol}>
+        <div ref={stage} className={styles.stage3d}>
+          {stageNear && <RentalStage step={active} className={styles.stage3dScene} />}
+        </div>
         <div ref={track} className={styles.track}>
           {JOURNEY.map((s, i) => (
             <article

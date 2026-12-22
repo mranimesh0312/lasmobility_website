@@ -182,7 +182,15 @@ const bez = new THREE.QuadraticBezierCurve3(new THREE.Vector3(), new THREE.Vecto
  * packets up to the LAS cloud hub. Driven by mix.fleet, so it draws in and
  * out in both scroll directions.
  */
-export default function FleetNetwork({ rt }: { rt: MutableRefObject<StoryRuntime>; mainRoof?: number }) {
+export default function FleetNetwork({
+  rt,
+  labels = true,
+}: {
+  rt: MutableRefObject<StoryRuntime>;
+  mainRoof?: number;
+  /** DOM name tags over the vehicles and hub; off on small stages. */
+  labels?: boolean;
+}) {
   const root = useRef<THREE.Group>(null);
   const units = useRef<(THREE.Group | null)[]>([]);
   const pings = useRef<(THREE.Mesh | null)[]>([]);
@@ -334,7 +342,7 @@ export default function FleetNetwork({ rt }: { rt: MutableRefObject<StoryRuntime
         pk.scale.setScalar(1 - q * 0.6);
       }
       const tag = tagEls.current[i];
-      if (tag) tag.style.opacity = tagsOn ? String(smoothstep(0.6, 0.85, f)) : "0";
+      if (tag) tag.style.opacity = tagsOn && labels ? String(smoothstep(0.6, 0.85, f)) : "0";
     });
 
     const h = hub.current;
@@ -346,8 +354,8 @@ export default function FleetNetwork({ rt }: { rt: MutableRefObject<StoryRuntime
     m.hubCore.opacity = 0.9 * hv;
     m.hubRing.opacity = 0.7 * hv;
     m.hubGlow.opacity = 0.12 * hv * (0.8 + 0.2 * Math.sin(t * 2.2));
-    if (hubTag.current) hubTag.current.style.opacity = String(hv);
-    if (zoneTag.current) zoneTag.current.style.opacity = tagsOn ? String(draw) : "0";
+    if (hubTag.current) hubTag.current.style.opacity = labels ? String(hv) : "0";
+    if (zoneTag.current) zoneTag.current.style.opacity = tagsOn && labels ? String(draw) : "0";
   });
 
   return (

@@ -206,6 +206,11 @@
   gap: 8px;
   max-width: 62%;
   padding: 8px 10px;
+
+  // Narrow frames: more room, so the detail line does not wrap three times.
+  @media (max-width: 480px) {
+    max-width: 78%;
+  }
   border: 1px solid rgb(var(--warning-rgb) / 0.4);
   border-left: 3px solid var(--warning);
   border-radius: 10px;

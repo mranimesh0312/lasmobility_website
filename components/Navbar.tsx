@@ -365,7 +365,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="relative flex h-10 w-10 items-center justify-center rounded-[10px] border transition after:absolute after:-inset-0.5 after:content-['']"
+            className="relative flex h-10 w-10 items-center justify-center rounded-[10px] border transition after:absolute after:-inset-[3px] after:content-['']"
             style={{
               background: "var(--bg-card)",
               border: "1px solid var(--border)",

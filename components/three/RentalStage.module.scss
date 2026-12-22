@@ -1,0 +1,34 @@
+// The Rent360 journey stage: a dark studio frame in both site themes.
+.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #0a0d11;
+  isolation: isolate;
+}
+
+.canvas {
+  position: absolute !important;
+  inset: 0;
+  // Purely a visual: never swallow a swipe or a tap meant for the page.
+  pointer-events: none;
+}
+
+// Depth at the edges, so the frame reads as a lit room and not a flat panel.
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 55%, transparent 55%, rgb(4 6 9 / 0.55) 100%);
+}
+
+// Camera shutter during the check-out photos.
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #fff;
+  opacity: 0;
+}

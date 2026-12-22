@@ -13,9 +13,9 @@ export default function Effects({ tier }: { tier: QualityTier }) {
   if (tier !== "high") return null;
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
-      <Bloom mipmapBlur luminanceThreshold={1.05} luminanceSmoothing={0.2} intensity={0.55} />
+      <Bloom mipmapBlur luminanceThreshold={1.35} luminanceSmoothing={0.25} intensity={0.42} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-      <Vignette offset={0.28} darkness={0.55} />
+      <Vignette offset={0.3} darkness={0.5} />
       <SMAA />
     </EffectComposer>
   );

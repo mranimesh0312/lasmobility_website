@@ -541,15 +541,43 @@ $hair: color-mix(in srgb, var(--text-primary) 14%, transparent);
 }
 
 // ---------- platform cards ----------
-// Phones: the cards stack on top of each other as the page scrolls.
-// Desktop: an uneven two-column grid.
+// Phones and tablets: one swipeable row (the 3D story above already walks
+// through these topics, so the cards stay compact). Desktop: an uneven grid.
 .cards {
-  display: grid;
-  gap: $spacing-4;
+  display: flex;
+  gap: $spacing-3;
+  margin: 0 calc(-1 * #{$gutter});
+  padding: 0 $gutter;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 $gutter;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > * {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+
+    @include respond-up("md") {
+      flex-basis: 72%;
+    }
+  }
 
   @include respond-up("lg") {
+    display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: $spacing-5;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+
+    > * {
+      flex: none;
+    }
   }
 }
 
@@ -562,12 +590,6 @@ $hair: color-mix(in srgb, var(--text-primary) 14%, transparent);
   border: 1px solid var(--border);
   border-radius: 24px;
   background: var(--bg-card);
-
-  @media (max-width: 991px) and (min-height: 700px) {
-    position: sticky;
-    top: calc(var(--site-header-h, 68px) + 10px + var(--i) * 8px);
-    box-shadow: 0 -14px 34px rgb(0 0 0 / 0.16);
-  }
 
   @include respond-up("md") {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);

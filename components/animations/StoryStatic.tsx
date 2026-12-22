@@ -1,39 +1,37 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { ArrowRight, CalendarCheck, ChevronsRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import HeroCopy from "./HeroCopy";
 import HeroReel from "./HeroReel";
 import ChapterDetail, { hasChapterDetail } from "./ChapterDetail";
 import HeroControls from "./HeroControls";
-import MotionReveal from "./MotionReveal";
 import ScreenshotViewer from "@/components/showcase/ScreenshotViewer";
 import DeviceMockup from "@/components/showcase/DeviceMockup";
-import { CTA_COPY, STORY_CHAPTERS, STORY_SCREEN_IDS } from "@/data/storyChapters";
+import { STORY_CHAPTERS, STORY_SCREEN_IDS } from "@/data/storyChapters";
 import { featureById, type FeatureEntry } from "@/data/featureManifest";
 import { COMPONENTS, HERO_HOTSPOTS } from "@/data/vehicleHotspots";
 import type { ComponentId } from "@/components/three/vehicleSpecs";
-import { paintById, useExperienceStore } from "@/stores/experienceStore";
-import { useBookDemo } from "@/context/BookDemoContext";
+import { useExperienceStore, type QualityTier } from "@/stores/experienceStore";
+import { useTheme } from "@/context/ThemeContext";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import styles from "./StoryStatic.module.scss";
 
-const VehicleStage = dynamic(() => import("@/components/three/VehicleStage"), { ssr: false });
+const SceneCanvas = dynamic(() => import("@/components/three/SceneCanvas"), { ssr: false });
+const StoryScene = dynamic(() => import("@/components/three/StoryScene"), { ssr: false });
 
-/** Illustrative demo readings for the swipeable telemetry rail. */
-const TELEMETRY: { label: string; value: string; status?: "ok" | "warn" }[] = [
-  { label: "Vehicle status", value: "Moving", status: "ok" },
-  { label: "Speed", value: "62 km/h" },
-  { label: "GPS accuracy", value: "2.4 m" },
-  { label: "Ignition", value: "On", status: "ok" },
-  { label: "Fuel level", value: "78 %" },
-  { label: "Cargo temperature", value: "4.2 °C" },
-  { label: "Driver score", value: "92 / 100" },
-  { label: "ETA", value: "18 min" },
-  { label: "Device health", value: "Online", status: "ok" },
-];
+/**
+ * Scene timeline position (chapter float, see storyMath) reached when each
+ * block is being read: the hero, then one per chapter card. The last card
+ * stops on the laptop, short of the desktop story's closing shot.
+ */
+const SCENE_AT = [0, 1, 2, 3, 4, 5, 6, 7.15];
 
-/** One demo vehicle's status over the hero footage; the speed ticks gently. */
+/** Seconds the painted body stays up in the twin chapter after a paint change. */
+const PAINT_PREVIEW_MS = 3600;
+
+/** One demo vehicle's status over the hero stage; the speed ticks gently. */
 function LiveChip() {
   const [t, setT] = useState(0);
   useEffect(() => {
@@ -71,7 +69,7 @@ function SensorSheet({ id, onClose }: { id: ComponentId; onClose: () => void }) 
         <button ref={close} type="button" className={styles.sheetClose} aria-label="Close" onClick={onClose}>
           <X size={18} />
         </button>
-        <p className={styles.eyebrow}>Telematics component</p>
+        <p className={styles.kicker}>Telematics component</p>
         <h3 id="sensor-sheet-title" className={styles.sheetTitle}>
           {info.label}
         </h3>
@@ -91,122 +89,132 @@ function SensorSheet({ id, onClose }: { id: ComponentId; onClose: () => void }) 
 }
 
 /**
- * Story for phones, tablets and reduced-motion visitors: no pinning or
- * scroll-scrubbing. Headline and CTA under the live 3D vehicle (footage
- * where WebGL is unavailable), a swipeable telemetry rail, sensor chips
- * (bottom-sheet details), chapters as cards on a route timeline, and a snapping carousel of
- * real product screens.
+ * Story for phones, tablets, low-tier and reduced-motion visitors. One WebGL
+ * stage is pinned under the site header (beside the copy on wide screens)
+ * for the hero and every chapter; the page scrolls normally underneath it
+ * and the scene follows whichever chapter is being read. Nothing hijacks or
+ * snaps the scroll. Without WebGL the stage is the hero footage and the
+ * chapters are plain reading.
  */
 export default function StoryStatic({ webgl }: { webgl: boolean }) {
-  const paint = paintById(useExperienceStore((s) => s.paintId));
-  const lighting = useExperienceStore((s) => s.lighting);
-  const headlights = useExperienceStore((s) => s.headlights);
-  const hazards = useExperienceStore((s) => s.hazards);
-  const { open } = useBookDemo();
-  const screens = STORY_SCREEN_IDS.map((id) => featureById(id)).filter(Boolean) as FeatureEntry[];
+  const { theme } = useTheme();
+  const reduced = useReducedMotion();
+  const setProgress = useExperienceStore((s) => s.setProgress);
+  const paintId = useExperienceStore((s) => s.paintId);
+  const screens = useMemo(() => STORY_SCREEN_IDS.map((id) => featureById(id)).filter(Boolean) as FeatureEntry[], []);
+  const [tier, setTier] = useState<QualityTier>("medium");
   const [sensor, setSensor] = useState<ComponentId | null>(null);
   const closeSensor = useCallback(() => setSensor(null), []);
-  const [screen, setScreen] = useState(0);
-  const carousel = useRef<HTMLDivElement>(null);
+  const [inHero, setInHero] = useState(true);
+  const [solid, setSolid] = useState(false);
 
-  // Track which product screen is centred in the carousel.
+  const stage = useRef<HTMLDivElement>(null);
+  const hero = useRef<HTMLElement>(null);
+  const cards = useRef<(HTMLLIElement | null)[]>([]);
+
+  // The scene follows the reading position. Offsets are measured once (and
+  // again when the layout changes); the scroll handler itself only reads
+  // scrollY, at most once per frame.
   useEffect(() => {
-    const el = carousel.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setScreen(Number((e.target as HTMLElement).dataset.index))),
-      { root: el, threshold: 0.6 }
-    );
-    Array.from(el.children).forEach((c) => io.observe(c));
-    return () => io.disconnect();
-  }, []);
+    if (!webgl) return;
+    const count = useExperienceStore.getState().chapterCount;
+    let tops: number[] = [];
+    let line = 0;
+    let enter = 0;
+    let raf = 0;
+    let wasHero = true;
 
-  const showScreen = (i: number) => {
-    const el = carousel.current;
-    const target = el?.children[i] as HTMLElement | undefined;
-    if (el && target) el.scrollTo({ left: target.offsetLeft - el.offsetLeft, behavior: "smooth" });
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      let ch = 0;
+      for (let k = 0; k < tops.length; k++) {
+        const top = tops[k] - y;
+        if (top >= enter) break;
+        // Card k arrives: the scene moves on as it rises to the reading line.
+        const t = Math.min(1, (enter - top) / Math.max(1, enter - line));
+        ch = SCENE_AT[k] + (SCENE_AT[k + 1] - SCENE_AT[k]) * t;
+      }
+      setProgress(ch / (count - 1));
+      const isHero = ch < 0.5;
+      if (isHero !== wasHero) {
+        wasHero = isHero;
+        setInHero(isHero);
+      }
+    };
+
+    const measure = () => {
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      tops = cards.current.map((el) => (el ? el.getBoundingClientRect().top + y : Infinity));
+      const el = stage.current;
+      const beside = window.matchMedia("(min-width: 992px)").matches;
+      // Stacked: just under the pinned stage. Side by side: mid-screen.
+      line = beside || !el ? vh * 0.42 : (parseFloat(getComputedStyle(el).top) || 0) + el.offsetHeight + 28;
+      // The change starts once a card is well into view, so the foot of the
+      // previous one (the twin's sensor chips and paint) keeps its scene.
+      enter = line + (vh - line) * (beside ? 0.66 : 0.62);
+      update();
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure);
+    const ro = new ResizeObserver(measure);
+    if (hero.current?.parentElement) ro.observe(hero.current.parentElement);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+      setProgress(0);
+    };
+  }, [webgl, setProgress]);
+
+  // The twin chapter shows the car as an x-ray. Changing the paint brings the
+  // painted body back for a moment so the new colour can be seen.
+  const firstPaint = useRef(true);
+  useEffect(() => {
+    if (firstPaint.current) {
+      firstPaint.current = false;
+      return;
+    }
+    setSolid(true);
+    const id = window.setTimeout(() => setSolid(false), PAINT_PREVIEW_MS);
+    return () => window.clearTimeout(id);
+  }, [paintId]);
+
+  const pickSensor = (id: ComponentId) => {
+    setSolid(false);
+    setSensor(id);
   };
 
   return (
-    <section className={`${styles.static} theme-dark-scope`} aria-label="LAS Mobility platform story">
-      <div className={`${styles.hero} ${webgl ? styles.hero3d : ""}`}>
+    <section className={`${styles.static} ${webgl ? "" : styles.flat} theme-dark-scope`} aria-label="LAS Mobility platform story" data-hero={inHero}>
+      <div ref={stage} className={styles.stage}>
         {webgl ? (
-          <VehicleStage
-            className={styles.heroScene}
-            paint={paint}
-            lighting={lighting}
-            headlights={headlights}
-            hazards={hazards}
-            highlight={sensor}
-            label="Interactive 3D vehicle"
-            coarsePointer
-          />
+          <SceneCanvas className={styles.canvas} label="3D vehicle following the story" camera={{ position: [5, 1.3, 4.4], fov: 30 }} maxTier="medium" onTier={setTier}>
+            <StoryScene tier={tier} screens={screens} theme={theme} interactive={false} compact still={reduced} highlight={sensor} solid={solid} />
+          </SceneCanvas>
         ) : (
           <HeroReel className={styles.reel} />
         )}
-        <div className={styles.heroShade} aria-hidden="true" />
+        <div className={styles.stageFade} aria-hidden="true" />
         <LiveChip />
-        <div className={styles.heroCopy}>
+      </div>
+
+      <div className={styles.flow}>
+        <header ref={hero} className={styles.heroCopy}>
           <HeroCopy />
-        </div>
-      </div>
+        </header>
 
-      <div className={styles.telemetry}>
-        <p className={styles.railHead}>
-          <span>Live telemetry · demo vehicle</span>
-          <span className={styles.swipe} aria-hidden="true">
-            Swipe to explore <ChevronsRight size={14} />
-          </span>
-        </p>
-        <ul className={styles.teleRail} aria-label="Illustrative telemetry readings">
-          {TELEMETRY.map((t) => (
-            <li key={t.label} className={styles.teleCard}>
-              <span className={styles.teleLabel}>{t.label}</span>
-              <span className={styles.teleValue}>
-                {t.status && <span className={styles.statusDot} data-status={t.status} aria-hidden="true" />}
-                {t.value}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className={styles.twin}>
-        <div className={styles.twinHead}>
-          <p className={styles.eyebrow}>Inside every vehicle</p>
-          <h2 className={styles.title}>Tap a sensor. See what it reports.</h2>
-          {webgl && <p className={styles.twinNote}>Change the paint and lights on the 3D vehicle above.</p>}
-        </div>
-        {webgl && (
-          <div className={styles.heroStageWrap}>
-            <HeroControls showZoom={false} />
-          </div>
-        )}
-        <div className={styles.sensors}>
-          <ul className={styles.chips}>
-            {HERO_HOTSPOTS.map((h) => (
-              <li key={h.id}>
-                <button type="button" className={styles.chip} aria-haspopup="dialog" onClick={() => setSensor(h.id)}>
-                  {COMPONENTS[h.id].label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-
-      <ol className={styles.chapters}>
-        {STORY_CHAPTERS.filter((c) => c.id !== "screens").map((c, i) => {
-          const Icon = c.icon;
-          return (
-            <MotionReveal key={c.id} as="li" className={styles.chapter} y={16}>
-              <span className={styles.node} aria-hidden="true">
-                <Icon size={14} />
-              </span>
-              <p className={styles.eyebrow}>
-                {String(i + 1).padStart(2, "0")} · {c.eyebrow}
-              </p>
+        <ol className={styles.chapters}>
+          {STORY_CHAPTERS.map((c, i) => (
+            <li key={c.id} ref={(el) => void (cards.current[i] = el)} className={styles.chapter}>
+              <p className={styles.kicker}>{c.eyebrow}</p>
               <h2 className={styles.title}>{c.title}</h2>
               <p className={styles.body}>{c.body}</p>
               <ChapterDetail id={c.id} />
@@ -217,53 +225,46 @@ export default function StoryStatic({ webgl }: { webgl: boolean }) {
                   ))}
                 </ul>
               )}
-            </MotionReveal>
-          );
-        })}
-      </ol>
 
-      <div className={styles.screensBlock}>
-        <div className={styles.screensHead}>
-          <p className={styles.eyebrow}>Inside LAS Mobility</p>
-          <h2 className={styles.title}>Dashboards, live maps, trips and vehicle control.</h2>
-        </div>
-        <div ref={carousel} className={styles.screens} aria-label="Product screens">
-          {screens.map((f, n) => (
-            <figure key={f.id} className={styles.screen} data-index={n} aria-label={`${n + 1} of ${screens.length}: ${f.title}`}>
-              <DeviceMockup>
-                <ScreenshotViewer feature={f} sizes="(min-width: 768px) 70vw, 88vw" />
-              </DeviceMockup>
-              <figcaption>{f.title}</figcaption>
-            </figure>
+              {c.id === "twin" && (
+                <div className={styles.twinTools}>
+                  <p className={styles.toolLabel}>Tap a sensor to see what it reports</p>
+                  <ul className={styles.chips}>
+                    {HERO_HOTSPOTS.map((h) => (
+                      <li key={h.id}>
+                        <button type="button" className={styles.chip} aria-haspopup="dialog" onClick={() => pickSensor(h.id)}>
+                          {COMPONENTS[h.id].label}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  {webgl && (
+                    <>
+                      <p className={styles.toolLabel}>Paint and lights</p>
+                      <div className={styles.configurator}>
+                        <HeroControls showZoom={false} />
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {c.id === "screens" && (
+                <div className={styles.screens} aria-label="Product screens">
+                  {screens.map((f, n) => (
+                    <figure key={f.id} className={styles.screen} aria-label={`${n + 1} of ${screens.length}: ${f.title}`}>
+                      <DeviceMockup>
+                        <ScreenshotViewer feature={f} sizes="(min-width: 992px) 40vw, 88vw" />
+                      </DeviceMockup>
+                      <figcaption>{f.title}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </li>
           ))}
-        </div>
-        <div className={styles.dots} role="group" aria-label="Choose a screen">
-          {screens.map((f, n) => (
-            <button
-              key={f.id}
-              type="button"
-              className={styles.dot}
-              aria-label={`Show ${f.title}`}
-              aria-current={screen === n ? "true" : undefined}
-              onClick={() => showScreen(n)}
-            />
-          ))}
-        </div>
+        </ol>
       </div>
-
-      <MotionReveal className={styles.cta}>
-        <p className={styles.eyebrow}>{CTA_COPY.eyebrow}</p>
-        <h2 className={styles.ctaTitle}>{CTA_COPY.title}</h2>
-        <p className={styles.body}>{CTA_COPY.body}</p>
-        <div className={styles.ctaRow}>
-          <button type="button" className={styles.ctaBtn} onClick={() => open("home-story-cta")}>
-            <CalendarCheck size={16} /> Book a free demo
-          </button>
-          <a href="#platform" className={styles.ctaGhost}>
-            Explore platform <ArrowRight size={16} />
-          </a>
-        </div>
-      </MotionReveal>
 
       {sensor && <SensorSheet id={sensor} onClose={closeSensor} />}
     </section>

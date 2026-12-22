@@ -142,7 +142,7 @@ export default function AIIntelligencePage() {
       <section id="drivers" className="section-pad" style={{ background: "var(--bg-base)" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader eyebrow="Driver Intelligence" title="AI-powered driver risk scoring" description="LAS Mobility builds a composite risk profile for every driver — combining event frequency, severity, and improvement trend — updated after every trip." />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {[
               { icon: ShieldCheck, title: "Risk Score", desc: "Each driver gets a 0–100 score combining harsh events, overspeed frequency, and improvement trend.", color: "var(--success)" },
               { icon: TrendingDown, title: "Trend Analysis", desc: "Compare a driver's current week score against their rolling 30-day average to spot improvement or decline.", color: "var(--warning)" },

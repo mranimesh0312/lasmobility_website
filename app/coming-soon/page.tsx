@@ -85,6 +85,7 @@ export default function ComingSoonPage() {
 
               {/* Copy side */}
               <div>
+                <div className="flex flex-wrap items-center gap-2">
                 <div
                   className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold"
                   style={{ background: `color-mix(in srgb, ${accent} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${accent} 21%, transparent)`, color: accent }}
@@ -92,28 +93,29 @@ export default function ComingSoonPage() {
                   <Icon className="h-3.5 w-3.5" /> {label}
                 </div>
                 <span
-                  className="ml-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider"
+                  className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider"
                   style={{ background: "rgb(var(--warning-rgb) / 0.1)", border: "1px solid rgb(var(--warning-rgb) / 0.3)", color: "var(--warning)" }}
                 >
                   <Clock className="h-3 w-3" /> In development
                 </span>
+                </div>
                 <h2 className="mt-4 text-3xl font-bold tracking-tight" style={{ color: "var(--text-primary)" }}>
                   {tagline}
                 </h2>
                 <p className="mt-4 text-base leading-7" style={{ color: "var(--text-secondary)" }}>
                   {desc}
                 </p>
-                <div className="mt-6 flex gap-3">
+                <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href={href}
-                    className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-sm font-semibold transition hover:-translate-y-0.5"
                     style={{ background: `color-mix(in srgb, ${accent} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${accent} 25%, transparent)`, color: accent }}
                   >
                     Learn more <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-80"
+                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-80"
                     style={{ border: "1px solid var(--border)", color: "var(--text-primary)", background: "var(--bg-card)" }}
                   >
                     <Bell className="h-4 w-4" /> Get notified

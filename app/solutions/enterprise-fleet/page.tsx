@@ -149,7 +149,7 @@ export default function EnterpriseFleetPage() {
       <section className="section-pad" style={{ background: "var(--bg-base)" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader eyebrow="Use cases" title="Scale across regions without losing control" />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {useCases.map(({ title, description, stat }) => (
               <div key={title} className="rounded-xl p-6" style={{ background: "var(--bg-card)", border: "1px solid var(--border)", boxShadow: "var(--shadow-card)" }}>
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: "rgb(var(--success-rgb) / 0.1)" }}><Building2 className="h-6 w-6" style={{ color: "var(--success)" }} /></div>

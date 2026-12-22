@@ -227,6 +227,7 @@ $tint: color-mix(in srgb, var(--text-primary) 7%, transparent);
   li {
     display: grid;
     grid-template-columns: 34px minmax(0, 1fr);
+    align-content: start;
     gap: $spacing-2 $spacing-3;
     padding: $spacing-6 0;
     border-top: 1px solid var(--border);

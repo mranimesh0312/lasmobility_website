@@ -216,9 +216,15 @@
     background: rgb(var(--black-rgb) / 0.18);
   }
 
+  // The base is wider than the lid, but never by more than the page gutter
+  // beside it (24px on tablets, 40px from lg), or it scrolls the page sideways.
   @include respond-up("md") {
     height: 16px;
-    margin: 0 -5%;
+    margin: 0 max(-5%, -20px);
+  }
+
+  @include respond-up("lg") {
+    margin: 0 max(-5%, -40px);
   }
 }
 
