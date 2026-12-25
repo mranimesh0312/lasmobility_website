@@ -3,6 +3,10 @@
    the system is derived from these and named by role, so a component styled
    with --fg / --bg / --line works on any surface tone. */
 
+/* All of it sits in the "site" cascade layer (as does base.css). A component's
+   own styles are outside any layer, so they win over these whatever order the
+   build puts the files in. */
+@layer site {
 :root {
   /* Palette */
   --night: #0f2329;
@@ -27,7 +31,7 @@
   --ink-soft: #5b5e62; /* ink at 70% on white: secondary text, 6.5:1 */
 
   /* Type */
-  --font: var(--font-archivo), var(--font-archivo-rupee), "Archivo Fallback", "Segoe UI", Roboto, Arial, sans-serif;
+  --font: "Archivo", "Archivo Rupee", "Archivo Fallback", "Segoe UI", Roboto, Arial, sans-serif;
   --wide: 116; /* heading width, percent of normal */
   --step-display: clamp(2.5rem, 1.45rem + 4.9vw, 5.75rem);
   --step-h1: clamp(2.25rem, 1.55rem + 3.2vw, 4.25rem);
@@ -175,4 +179,5 @@
   --crit: var(--red-ink);
   --field-bg: var(--white);
   color-scheme: light;
+}
 }

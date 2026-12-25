@@ -1,25 +1,13 @@
 import type { MetadataRoute } from "next";
+import { ALL_ROUTES, SITE } from "@/data/site";
 
-const routes = [
-  "",
-  "/features",
-  "/experience",
-  "/rent360",
-  "/rent360/experience",
-  "/solutions",
-  "/industries",
-  "/ai-intelligence",
-  "/about",
-  "/contact",
-  "/privacy",
-  "/terms"
-];
-
+/** Every public page, from the same list the navigation and footer use. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({
-    url: `https://lasmobility.com${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.8
+  const lastModified = new Date();
+  return ALL_ROUTES.map((route) => ({
+    url: `${SITE.url}${route.path}`,
+    lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 }

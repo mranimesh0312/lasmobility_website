@@ -87,5 +87,35 @@
 @media (min-width: 48em) {
   .corner {
     display: inline-flex;
+    justify-content: center;
+    width: 3.25rem;
+    min-height: 3.25rem;
+    padding: 0;
+  }
+
+  /* Until there is room beside the page, the button is the icon alone; its
+     name is still read out. */
+  .cornerLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 90em) {
+  .corner {
+    width: auto;
+    padding: 0 1.1rem;
+  }
+
+  .cornerLabel {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
 }

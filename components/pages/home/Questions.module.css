@@ -1,0 +1,25 @@
+.grid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  align-content: start;
+}
+
+@media (min-width: 64em) {
+  .grid {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+
+  .copy {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+    gap: var(--s-5);
+  }
+}

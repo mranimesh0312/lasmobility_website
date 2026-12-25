@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { preload } from "react-dom";
 import "@/styles/v2/tokens.css";
 import "@/styles/v2/base.css";
 import DemoProvider from "@/components/shell/DemoContext";
@@ -9,30 +9,6 @@ import Header from "@/components/shell/Header";
 import MobileBar from "@/components/shell/MobileBar";
 import { COMPANY } from "@/data/company";
 import { SITE } from "@/data/site";
-
-/* Archivo, self-hosted: one variable file, weights 400 to 800, widths 100 to
-   116. Headings use the wide end; body text stays at normal width. */
-const archivo = localFont({
-  src: "../fonts/Archivo-v2.woff2",
-  weight: "400 800",
-  style: "normal",
-  display: "swap",
-  variable: "--font-archivo",
-  adjustFontFallback: false,
-  declarations: [{ prop: "font-stretch", value: "100% 116%" }],
-});
-
-/* The rupee sign only; fetched when a page prints one. */
-const rupee = localFont({
-  src: "../fonts/Archivo-v2-rupee.woff2",
-  weight: "400 800",
-  style: "normal",
-  display: "swap",
-  variable: "--font-archivo-rupee",
-  preload: false,
-  adjustFontFallback: false,
-  declarations: [{ prop: "unicode-range", value: "U+20B9" }],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -88,8 +64,10 @@ const ORGANISATION = {
 };
 
 export default function V2Layout({ children }: { children: ReactNode }) {
+  // The one text font, asked for before the styles that name it have arrived.
+  preload("/fonts/Archivo-v2.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
-    <html lang="en" className={`${archivo.variable} ${rupee.variable}`}>
+    <html lang="en">
       <body data-tone="night">
         <a className="skip-link" href="#main">
           Skip to content
@@ -99,7 +77,10 @@ export default function V2Layout({ children }: { children: ReactNode }) {
           <main id="main" tabIndex={-1}>
             {children}
           </main>
-          <Footer />
+          {/* Made interactive in a turn of its own, after what is on screen. */}
+          <Suspense>
+            <Footer />
+          </Suspense>
           <MobileBar />
         </DemoProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISATION) }} />

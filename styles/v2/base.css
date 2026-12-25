@@ -1,6 +1,33 @@
 /* LAS Mobility v2 base: reset, type, layout primitives, focus and motion.
    Kept small on purpose; components carry their own module styles. */
 
+/* Everything down to the motion rules sits in the "site" cascade layer. A
+   component's own styles are outside any layer, so they win over these
+   utilities whatever order the build puts the files in. */
+@layer site {
+/* Archivo, self-hosted: one variable file, weights 400 to 800, widths 100 to
+   116. Headings use the wide end; body text stays at normal width. The root
+   layout preloads it. The file name carries the version: it is cached for a
+   year, so a changed font needs a new name. */
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/Archivo-v2.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 116%;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The rupee sign only; fetched when a page prints one. */
+@font-face {
+  font-family: "Archivo Rupee";
+  src: url("/fonts/Archivo-v2-rupee.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+
 @font-face {
   /* Metrics-matched stand-in while Archivo loads, so headings keep their line
      breaks and nothing below them moves. */
@@ -16,6 +43,15 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Sections well below the first screen are laid out and painted when they come
+   near it. Only where the browser holds the scroll position steady as it does. */
+@supports (overflow-anchor: auto) {
+  .later {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 48rem;
+  }
 }
 
 html {
@@ -355,9 +391,12 @@ dialog {
   border-color: var(--accent);
   color: var(--accent);
 }
+}
 
 /* ---------- Motion ---------- */
 
+/* Outside the layer on purpose: an important rule inside a layer would beat a
+   component that keeps one essential animation (the button's loading spinner). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

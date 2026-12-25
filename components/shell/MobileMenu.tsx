@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/brand/Logo";
 import Icon from "@/components/ui/Icon";
 import { COMPANY } from "@/data/company";
@@ -49,6 +49,12 @@ const GROUPS: Group[] = [
 export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const { openDemo } = useDemo();
+  // The same links are in the header menus and the footer, so the page is
+  // sent without this copy; it is built the first time the menu opens.
+  const [used, setUsed] = useState(false);
+  useEffect(() => {
+    if (open) setUsed(true);
+  }, [open]);
 
   useEffect(() => {
     const d = ref.current;
@@ -70,6 +76,8 @@ export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps)
 
   return (
     <dialog ref={ref} className={s.menu} data-tone="night" aria-label="Menu" onClose={onClose}>
+      {open || used ? (
+        <>
       <div className={s.top}>
         <Link href="/" className={s.logo} onClick={onClose}>
           <Logo className={s.logoArt} reuse />
@@ -146,6 +154,8 @@ export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps)
           Log in to the app
         </a>
       </div>
+        </>
+      ) : null}
     </dialog>
   );
 }

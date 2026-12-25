@@ -42,7 +42,7 @@ const COLUMNS: { title: string; links: { href: string; name: string }[] }[] = [
 
 export default function Footer() {
   return (
-    <footer className={s.footer} data-tone="ink">
+    <footer className={`${s.footer} later`} data-tone="ink">
       <RoadLine className={s.road} bare>
         <Vehicle kind="car" scaled />
         <Vehicle kind="van" scaled />

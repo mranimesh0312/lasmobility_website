@@ -1,0 +1,37 @@
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--tap);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  color: var(--fg-low);
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+}
+
+.crumbs a:hover {
+  text-decoration-color: currentColor;
+}
+
+.crumbs [aria-current] {
+  color: var(--fg-soft);
+}

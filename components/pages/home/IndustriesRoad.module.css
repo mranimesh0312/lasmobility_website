@@ -1,0 +1,99 @@
+/* Vehicles parked along one road. Each is drawn to the same scale: the
+   longest fills its space and the rest are sized against it. */
+
+.intro {
+  margin-bottom: var(--s-7);
+}
+
+.road {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+  column-gap: var(--s-4);
+  row-gap: var(--s-6);
+}
+
+.item {
+  display: grid;
+  gap: 0.2rem;
+  height: 100%;
+  align-content: start;
+  text-decoration: none;
+  color: var(--fg);
+}
+
+/* The strip of road each vehicle stands on. Rows join up into one road. */
+.parked {
+  display: flex;
+  align-items: flex-end;
+  height: clamp(4.25rem, 18vw, 6rem);
+  margin-inline: calc(var(--s-4) / -2);
+  padding-inline: calc(var(--s-4) / 2);
+  margin-bottom: var(--s-3);
+  border-bottom: 0.7rem solid var(--ink);
+  background: linear-gradient(90deg, rgb(21 25 31 / 0.5) 0 55%, transparent 55% 100%) 0 100% / 2.2rem 2px repeat-x;
+}
+
+/* Two classes: this has to win over the drawing's own full-width rule. */
+.parked .vehicle {
+  width: calc(var(--len) * 100%);
+  flex: none;
+  margin-bottom: -0.16rem;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.15;
+  color: var(--fg-strong);
+}
+
+.name svg {
+  flex: none;
+  color: var(--accent);
+  transition: transform var(--fast) var(--ease);
+}
+
+.line {
+  color: var(--fg-soft);
+  line-height: 1.4;
+}
+
+.item:hover .name svg {
+  transform: translateX(4px);
+}
+
+.item:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+}
+
+@media (min-width: 48em) {
+  .road {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--s-6);
+    row-gap: var(--s-8);
+  }
+
+  .parked {
+    height: clamp(5rem, 11vw, 8.5rem);
+    margin-inline: calc(var(--s-6) / -2);
+    padding-inline: calc(var(--s-6) / 2);
+    border-bottom-width: 0.85rem;
+  }
+
+  .name {
+    font-size: 1.125rem;
+  }
+}

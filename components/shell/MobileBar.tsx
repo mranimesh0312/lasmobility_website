@@ -36,7 +36,7 @@ export default function MobileBar() {
       </div>
       <button type="button" className={`${s.corner} no-print`} onClick={openChat}>
         <Icon name="chat" size={20} />
-        Ask a question
+        <span className={s.cornerLabel}>Ask a question</span>
       </button>
     </>
   );

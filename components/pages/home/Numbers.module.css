@@ -1,0 +1,51 @@
+/* Four counts from the product. Phones: two by two. Desktop: heading at the
+   left, the four figures in a ruled row beside it. */
+
+.grid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.intro {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  max-width: 24rem;
+}
+
+.intro h2 {
+  font-size: var(--step-h3);
+  line-height: 1.12;
+}
+
+.intro p {
+  color: var(--fg-soft);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6) var(--s-5);
+}
+
+.stats li {
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line-strong);
+}
+
+/* Four across once there is room; the heading moves beside them only on a
+   wide screen, where each figure still gets a readable line length. */
+@media (min-width: 64em) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+}
+
+@media (min-width: 76em) {
+  .grid {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+}

@@ -56,7 +56,9 @@ function Intro({ title, text, href, cta }: { title: string; text: string; href: 
   );
 }
 
-const PANELS: Record<MenuKey, ReactNode> = {
+/** The panels as they are sent to the browser. The industry drawings are left
+    out until that menu is first opened: they are most of the header's markup. */
+const panels = (art: boolean): Record<MenuKey, ReactNode> => ({
   features: (
     <>
       <Intro
@@ -115,11 +117,7 @@ const PANELS: Record<MenuKey, ReactNode> = {
             href={i.href}
             name={i.name}
             line={i.line}
-            art={
-              <span className={s.linkArt}>
-                <Vehicle kind={i.vehicle} />
-              </span>
-            }
+            art={<span className={s.linkArt}>{art ? <Vehicle kind={i.vehicle} /> : null}</span>}
           />
         ))}
       </ul>
@@ -140,13 +138,16 @@ const PANELS: Record<MenuKey, ReactNode> = {
       </ul>
     </>
   ),
-};
+});
+
+const MENU_KEYS: MenuKey[] = ["features", "solutions", "industries", "company"];
 
 export default function Header() {
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState<MenuKey | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [art, setArt] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const triggers = useRef<Partial<Record<MenuKey, HTMLButtonElement | null>>>({});
@@ -175,6 +176,11 @@ export default function Header() {
   }, [open]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  useEffect(() => {
+    if (open === "industries") setArt(true);
+  }, [open]);
+  const content = panels(art || open === "industries");
 
   const close = useCallback((refocus: boolean) => {
     setOpen((cur) => {
@@ -297,9 +303,9 @@ export default function Header() {
         </div>
       </div>
 
-      {(Object.keys(PANELS) as MenuKey[]).map((key) => (
+      {MENU_KEYS.map((key) => (
         <div key={key} id={`menu-${key}`} className={s.panel} hidden={open !== key}>
-          <div className={`wrap ${s.panelInner}`}>{PANELS[key]}</div>
+          <div className={`wrap ${s.panelInner}`}>{content[key]}</div>
         </div>
       ))}
 

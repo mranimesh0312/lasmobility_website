@@ -122,7 +122,9 @@
   text-underline-offset: 0.3em;
 }
 
-.demo {
+/* Phones have "Book a demo" in the bar at the bottom, so the header leaves it
+   out. Two classes: this has to win over the button's own display rule. */
+.actions .demo {
   display: none;
 }
 
@@ -292,8 +294,8 @@
   height: 100%;
 }
 
-@media (min-width: 36em) {
-  .demo {
+@media (min-width: 48em) {
+  .actions .demo {
     display: inline-flex;
   }
 }

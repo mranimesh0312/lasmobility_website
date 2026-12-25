@@ -33,3 +33,4 @@ capture-login-failure.png
 .env.capture.local
 screenshots-inbox/*/*
 !screenshots-inbox/README.md
+.hero-preview/

@@ -1,0 +1,98 @@
+/* AI on the home page: reading in, suggestion out, who decides. A plain
+   list; no picture of a machine thinking. */
+
+.grid {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+  align-content: start;
+}
+
+.flowTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--fg-strong);
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.heads {
+  display: none;
+}
+
+.rows li {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.rows p {
+  color: var(--fg);
+}
+
+/* Phones: every cell names itself on the line above its text. */
+.key {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+.out {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+@media (min-width: 48em) {
+  .heads,
+  .rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+
+  .heads {
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--fg-soft);
+    font-weight: 600;
+  }
+
+  /* The column headings do the naming here; the labels stay for screen readers. */
+  .key {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rows li {
+    padding-block: var(--s-4);
+  }
+
+  .rows p:last-child {
+    color: var(--fg-soft);
+  }
+}
+
+/* Side by side only when the three columns keep a readable line length. */
+@media (min-width: 76em) {
+  .grid {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+}
