@@ -1,7 +1,7 @@
 // Global entry for the LAS Mobility app design tokens.
 // SCSS variables live in styles/las/_variables.scss (verbatim app copy);
 // this file only emits the matching CSS custom properties once, globally.
-@use "../styles/las/theme-properties";
+@use "../../styles/las/theme-properties";
 
 // The app's --font-family names plain 'Inter'; on the website Inter is served
 // by next/font under a hashed family exposed as --font-inter on <body>.

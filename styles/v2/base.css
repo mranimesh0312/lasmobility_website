@@ -1,0 +1,376 @@
+/* LAS Mobility v2 base: reset, type, layout primitives, focus and motion.
+   Kept small on purpose; components carry their own module styles. */
+
+@font-face {
+  /* Metrics-matched stand-in while Archivo loads, so headings keep their line
+     breaks and nothing below them moves. */
+  font-family: "Archivo Fallback";
+  src: local("Arial");
+  size-adjust: 103%;
+  ascent-override: 85%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  background: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--step-body);
+  line-height: 1.55;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  text-rendering: optimizeLegibility;
+  /* Room for the fixed phone bar; 0 from tablets up. */
+  padding-bottom: var(--bar-h);
+  overflow-x: clip;
+}
+
+[data-tone] {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  color: var(--fg-strong);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-h1);
+}
+
+h2 {
+  font-size: var(--step-h2);
+}
+
+h3 {
+  font-size: var(--step-h3);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+h4 {
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: -0.006em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  font-variation-settings: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+address {
+  font-style: normal;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+::selection {
+  background: var(--teal);
+  color: var(--ink);
+}
+
+/* One focus style everywhere: a solid ring that clears the element. */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+/* ---------- Layout primitives ---------- */
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.section-tight {
+  padding-block: calc(var(--section) * 0.6);
+}
+
+.lead {
+  font-size: var(--step-lead);
+  line-height: 1.45;
+  color: var(--fg-soft);
+  max-width: var(--measure);
+}
+
+.display {
+  font-size: var(--step-display);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--fg-strong);
+  text-wrap: balance;
+}
+
+.soft {
+  color: var(--fg-soft);
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.wide {
+  font-variation-settings: "wdth" var(--wide);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+/* A label above a heading: sentence case, readable size, never tiny caps. */
+.label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: var(--s-4);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: var(--s-4);
+  top: var(--s-4);
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  border-radius: var(--radius);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--teal);
+}
+
+/* Marks content that still needs a real fact from the business. Shown in
+   development and on the private preview, never in a production build. */
+.need {
+  display: inline;
+  padding: 0.1em 0.4em;
+  border: 1px dashed var(--warn);
+  border-radius: var(--radius);
+  color: var(--warn);
+  font-size: 0.9375em;
+  font-weight: 600;
+}
+
+/* Phones get a fixed "Book a demo / Call" bar; the page keeps clear of it. */
+@media (max-width: 47.99em) {
+  :root {
+    --bar-h: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* A modal dialog owns the screen: the page behind it does not scroll. */
+html:has(dialog[open]:modal) {
+  overflow: hidden;
+}
+
+dialog {
+  color: inherit;
+}
+
+/* Text set on a section's first lines: label, heading, lead. */
+.intro {
+  display: grid;
+  gap: var(--s-5);
+  max-width: 52rem;
+}
+
+.intro > .label {
+  margin-bottom: 0;
+}
+
+/* Running copy inside long pages. */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: var(--s-4);
+}
+
+.prose h2,
+.prose h3 {
+  margin-top: var(--s-7);
+}
+
+.prose ul {
+  list-style: disc;
+  padding-left: 1.2em;
+}
+
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: var(--s-2);
+}
+
+.prose a {
+  color: var(--accent);
+}
+
+/* A plain tag for a state, e.g. "Planned" or "Example data". */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.2em 0.6em;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.tag[data-kind="warn"] {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.tag[data-kind="crit"] {
+  border-color: var(--crit);
+  color: var(--crit);
+}
+
+.tag[data-kind="ok"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

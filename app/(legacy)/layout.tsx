@@ -25,7 +25,7 @@ const display = Bricolage_Grotesque({
 const mono = localFont({
   // JetBrains Mono (SIL Open Font License), latin subset, variable weight.
   // Self-hosted: fetching it from Google at build time failed intermittently.
-  src: "./fonts/JetBrainsMono-latin.woff2",
+  src: "../fonts/JetBrainsMono-latin.woff2",
   weight: "400 500",
   variable: "--font-mono",
   display: "swap",

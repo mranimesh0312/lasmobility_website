@@ -1,0 +1,91 @@
+.dialog {
+  width: min(100% - 2rem, 32rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  color: var(--fg);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
+}
+
+.dialog::backdrop {
+  background: rgb(8 20 24 / 0.78);
+}
+
+.dialog[open] {
+  animation: rise var(--med) var(--ease);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.sheet {
+  display: grid;
+  gap: var(--s-5);
+  padding: clamp(1.25rem, 0.8rem + 2.4vw, 2.25rem);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.head h2 {
+  font-size: 1.75rem;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-right: -0.5rem;
+  border-radius: var(--radius);
+  color: var(--fg-strong);
+}
+
+.close:hover {
+  background: var(--bg-up);
+}
+
+.sub {
+  color: var(--fg-soft);
+}
+
+.sub a {
+  color: var(--fg-strong);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* On phones the form takes the whole screen: easier with a keyboard open. */
+@media (max-width: 35.99em) {
+  .dialog {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: calc(clamp(1.25rem, 0.8rem + 2.4vw, 2.25rem) * -1);
+    margin-bottom: 0;
+    padding: 0.75rem clamp(1.25rem, 0.8rem + 2.4vw, 2.25rem);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+}

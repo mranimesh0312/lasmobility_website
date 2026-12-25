@@ -1,0 +1,91 @@
+.bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 90;
+  display: none;
+  gap: 0.5rem;
+  height: var(--bar-h);
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background: var(--night);
+  border-top: 1px solid var(--line-strong);
+}
+
+.demo,
+.call,
+.ask {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+
+.demo {
+  flex: 1.5;
+  background: var(--teal);
+  color: var(--ink);
+}
+
+.demo:active {
+  background: var(--mist);
+}
+
+.call {
+  flex: 1;
+  border: 1px solid var(--line-strong);
+  color: var(--white);
+}
+
+.ask {
+  flex: none;
+  width: 3.25rem;
+  border: 1px solid var(--line-strong);
+  color: var(--white);
+}
+
+.corner {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0 1.1rem;
+  background: var(--ink);
+  color: var(--white);
+  border: 1px solid rgb(213 230 231 / 0.45);
+  border-radius: var(--radius);
+  font-weight: 600;
+  box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.7);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+
+.corner:hover {
+  background: var(--deep-teal);
+  border-color: var(--white);
+}
+
+.corner:focus-visible {
+  outline-color: var(--white);
+  box-shadow: 0 0 0 5px var(--ink);
+}
+
+@media (max-width: 47.99em) {
+  .bar {
+    display: flex;
+  }
+}
+
+@media (min-width: 48em) {
+  .corner {
+    display: inline-flex;
+  }
+}

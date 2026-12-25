@@ -1,0 +1,178 @@
+/* LAS Mobility v2 design tokens.
+   Six brand colours. Amber and red exist for alerts only. Everything else in
+   the system is derived from these and named by role, so a component styled
+   with --fg / --bg / --line works on any surface tone. */
+
+:root {
+  /* Palette */
+  --night: #0f2329;
+  --ink: #15191f;
+  --deep-teal: #0b5a5d;
+  --teal: #6aabaf;
+  --mist: #d5e6e7;
+  --white: #ffffff;
+
+  /* Alerts only. Two strengths each: for dark and for light surfaces. */
+  --amber: #f0b040;
+  --amber-ink: #7a4e00;
+  --red: #f0786a;
+  --red-ink: #b3261e;
+
+  /* Steps mixed from the palette (fixed values, no color-mix dependency). */
+  --night-up: #183136; /* night + 10% teal: raised panel */
+  --night-up-2: #1f3b41; /* night + 18% teal: hover on raised */
+  --mist-soft: #ecf4f4; /* mist + 55% white: quiet light surface */
+  --mist-dim: #9eafb2; /* mist at 72% on night: secondary text, 7.1:1 */
+  --mist-low: #86989b; /* mist at 60% on night: tertiary text, 5.4:1 */
+  --ink-soft: #5b5e62; /* ink at 70% on white: secondary text, 6.5:1 */
+
+  /* Type */
+  --font: var(--font-archivo), var(--font-archivo-rupee), "Archivo Fallback", "Segoe UI", Roboto, Arial, sans-serif;
+  --wide: 116; /* heading width, percent of normal */
+  --step-display: clamp(2.5rem, 1.45rem + 4.9vw, 5.75rem);
+  --step-h1: clamp(2.25rem, 1.55rem + 3.2vw, 4.25rem);
+  --step-h2: clamp(1.75rem, 1.35rem + 1.9vw, 3rem);
+  --step-h3: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);
+  --step-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --step-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-small: 0.875rem;
+
+  /* Space: a 4px base, used in these steps only. */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section: clamp(4rem, 2.6rem + 6.2vw, 8.5rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3.4vw, 3.5rem);
+  --wrap: 82rem;
+  --measure: 38rem;
+
+  /* Shape and motion */
+  --radius: 3px;
+  --radius-lg: 6px;
+  --hairline: 1px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 140ms;
+  --med: 240ms;
+  --slow: 480ms;
+
+  /* Chrome sizes, read by sticky offsets and the mobile bar spacer. */
+  --header-h: 4rem;
+  --bar-h: 0px;
+  --tap: 2.75rem; /* 44px */
+  --control-h: 3.25rem; /* 52px */
+}
+
+@media (min-width: 64em) {
+  :root {
+    --header-h: 4.5rem;
+  }
+}
+
+/* Surface tones. Set data-tone on a section; everything inside follows. */
+:root,
+[data-tone="night"] {
+  --bg: var(--night);
+  --bg-up: var(--night-up);
+  --bg-up-2: var(--night-up-2);
+  --fg: var(--mist);
+  --fg-strong: var(--white);
+  --fg-soft: var(--mist-dim);
+  --fg-low: var(--mist-low);
+  --line: rgb(213 230 231 / 0.16);
+  --line-strong: rgb(213 230 231 / 0.45);
+  --accent: var(--teal);
+  --accent-fg: var(--ink);
+  --accent-hover: var(--mist);
+  --focus: var(--white);
+  --warn: var(--amber);
+  --crit: var(--red);
+  --field-bg: rgb(213 230 231 / 0.05);
+  color-scheme: dark;
+}
+
+[data-tone="ink"] {
+  --bg: var(--ink);
+  --bg-up: #1d232b;
+  --bg-up-2: #262d37;
+  --fg: var(--mist);
+  --fg-strong: var(--white);
+  --fg-soft: var(--mist-dim);
+  --fg-low: var(--mist-low);
+  --line: rgb(213 230 231 / 0.14);
+  --line-strong: rgb(213 230 231 / 0.45);
+  --accent: var(--teal);
+  --accent-fg: var(--ink);
+  --accent-hover: var(--mist);
+  --focus: var(--white);
+  --warn: var(--amber);
+  --crit: var(--red);
+  --field-bg: rgb(213 230 231 / 0.05);
+  color-scheme: dark;
+}
+
+[data-tone="teal"] {
+  --bg: var(--deep-teal);
+  --bg-up: #0f6669;
+  --bg-up-2: #137275;
+  --fg: var(--white);
+  --fg-strong: var(--white);
+  --fg-soft: var(--mist);
+  --fg-low: var(--mist);
+  --line: rgb(255 255 255 / 0.22);
+  --line-strong: rgb(255 255 255 / 0.6);
+  --accent: var(--white);
+  --accent-fg: var(--deep-teal);
+  --accent-hover: var(--mist);
+  --focus: var(--white);
+  --warn: var(--amber);
+  --crit: #ffd2cc;
+  --field-bg: rgb(255 255 255 / 0.08);
+  color-scheme: dark;
+}
+
+[data-tone="mist"] {
+  --bg: var(--mist);
+  --bg-up: var(--white);
+  --bg-up-2: var(--mist-soft);
+  --fg: var(--ink);
+  --fg-strong: var(--ink);
+  --fg-soft: #4f575b;
+  --fg-low: #4f575b;
+  --line: rgb(21 25 31 / 0.16);
+  --line-strong: rgb(21 25 31 / 0.55);
+  --accent: var(--deep-teal);
+  --accent-fg: var(--white);
+  --accent-hover: var(--night);
+  --focus: var(--deep-teal);
+  --warn: var(--amber-ink);
+  --crit: var(--red-ink);
+  --field-bg: var(--white);
+  color-scheme: light;
+}
+
+[data-tone="white"] {
+  --bg: var(--white);
+  --bg-up: var(--mist-soft);
+  --bg-up-2: var(--mist);
+  --fg: var(--ink);
+  --fg-strong: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --fg-low: var(--ink-soft);
+  --line: rgb(21 25 31 / 0.14);
+  --line-strong: rgb(21 25 31 / 0.55);
+  --accent: var(--deep-teal);
+  --accent-fg: var(--white);
+  --accent-hover: var(--night);
+  --focus: var(--deep-teal);
+  --warn: var(--amber-ink);
+  --crit: var(--red-ink);
+  --field-bg: var(--white);
+  color-scheme: light;
+}

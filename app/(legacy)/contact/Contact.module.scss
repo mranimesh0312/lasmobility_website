@@ -1,7 +1,7 @@
-@use "../../styles/las/variables" as *;
-@use "../../styles/las/mixins" as *;
-@use "../../styles/site/motion" as *;
-@use "../../styles/site/type" as *;
+@use "../../../styles/las/variables" as *;
+@use "../../../styles/las/mixins" as *;
+@use "../../../styles/site/motion" as *;
+@use "../../../styles/site/type" as *;
 
 // Contact page. Phones: heading, two quick actions, the form, then the
 // details. Desktop: heading and details hold the left column while the form

@@ -1,7 +1,7 @@
-@use "../../styles/las/variables" as *;
-@use "../../styles/las/mixins" as *;
-@use "../../styles/site/motion" as *;
-@use "../../styles/site/type" as *;
+@use "../../../styles/las/variables" as *;
+@use "../../../styles/las/mixins" as *;
+@use "../../../styles/site/motion" as *;
+@use "../../../styles/site/type" as *;
 
 // Careers page. Phone first: left-aligned type, one column, 48px+ targets,
 // roles as a hairline list rather than cards.

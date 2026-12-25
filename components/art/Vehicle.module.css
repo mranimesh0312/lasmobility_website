@@ -1,0 +1,122 @@
+.v {
+  --v-body: var(--mist);
+  --v-box: var(--white);
+  --v-mid: #9eafb2;
+  --v-glass: var(--night);
+  --v-accent: var(--teal);
+  --v-frame: #2a4046;
+  --v-tyre: #1f3b41;
+  --v-rim: #9eafb2;
+  --v-well: #0a181c;
+  --v-edge: transparent;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.v[data-scaled] {
+  width: calc(var(--vw) * var(--unit, 1px));
+  flex: none;
+}
+
+/* On light surfaces the pale body needs an edge, and the running gear goes dark. */
+:global([data-tone="mist"]) .v,
+:global([data-tone="white"]) .v {
+  --v-body: var(--white);
+  --v-box: var(--white);
+  --v-mid: #b9cbcd;
+  --v-accent: var(--deep-teal);
+  --v-frame: var(--ink);
+  --v-tyre: var(--ink);
+  --v-rim: #b9cbcd;
+  --v-well: var(--ink);
+  --v-edge: var(--ink);
+}
+
+.body,
+.box,
+.mid,
+.tank {
+  stroke: var(--v-edge);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.body {
+  fill: var(--v-body);
+}
+
+.box {
+  fill: var(--v-box);
+}
+
+.mid {
+  fill: var(--v-mid);
+}
+
+.tank {
+  fill: var(--v-mid);
+}
+
+.glass {
+  fill: var(--v-glass);
+}
+
+.accent {
+  fill: var(--v-accent);
+}
+
+.frame {
+  fill: var(--v-frame);
+}
+
+.frameLine {
+  fill: none;
+  stroke: var(--v-frame);
+  stroke-width: 2.5;
+  stroke-linecap: square;
+}
+
+.lamp {
+  fill: var(--white);
+  stroke: var(--v-edge);
+  stroke-width: 1;
+}
+
+.tyre {
+  fill: var(--v-tyre);
+}
+
+.rim {
+  fill: var(--v-rim);
+}
+
+.well {
+  fill: var(--v-well);
+}
+
+.seam {
+  fill: none;
+  stroke: var(--night);
+  stroke-opacity: 0.4;
+  stroke-width: 1.1;
+}
+
+.rib {
+  fill: none;
+  stroke: var(--night);
+  stroke-opacity: 0.2;
+  stroke-width: 2;
+}
+
+.pillar {
+  fill: none;
+  stroke: var(--v-body);
+  stroke-width: 3;
+}
+
+.rail {
+  fill: none;
+  stroke: var(--v-body);
+  stroke-width: 1.4;
+}

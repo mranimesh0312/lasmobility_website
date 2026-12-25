@@ -1,0 +1,131 @@
+.stack {
+  display: grid;
+  gap: var(--s-5);
+  min-width: 0;
+}
+
+.stack > * {
+  min-width: 0;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--s-5);
+}
+
+.swatches li {
+  display: grid;
+  gap: 0.15rem;
+  line-height: 1.35;
+}
+
+.chip {
+  height: 5rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.tones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  border: 1px solid var(--line-strong);
+}
+
+.tone {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  padding: var(--s-5);
+}
+
+.tone strong {
+  text-transform: capitalize;
+  color: var(--fg-strong);
+}
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--s-4);
+}
+
+.logoBox {
+  display: grid;
+  place-items: center;
+  padding: var(--s-7) var(--s-6);
+  border-radius: var(--radius);
+}
+
+.logoBox svg {
+  width: min(100%, 17rem);
+  height: auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-5);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--s-7) var(--s-8);
+  align-items: start;
+}
+
+.two > * {
+  min-width: 0;
+}
+
+.three {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--s-6);
+  padding-block: var(--s-6);
+}
+
+.fleet {
+  --unit: calc((100vw - 2 * var(--gutter)) / 2420);
+  margin-top: var(--s-6);
+}
+
+.fleet > div:first-child {
+  justify-content: space-around;
+  padding-inline: var(--gutter);
+}
+
+.garage {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--s-6);
+  align-items: end;
+}
+
+.garage figcaption {
+  margin-top: var(--s-2);
+  text-transform: capitalize;
+  color: var(--fg-soft);
+}
+
+.icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: var(--s-4);
+}
+
+.icons li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
