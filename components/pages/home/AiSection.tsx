@@ -5,7 +5,7 @@ import s from "./AiSection.module.css";
 const ROWS = [
   {
     reading: "A truck uses more fuel than its own past trips predict.",
-    suggestion: "It is flagged on the Fuel Efficiency screen, with the gap.",
+    suggestion: "Smart Insights lists it, with the gap in litres.",
     decision: "You decide whether to check the vehicle or talk to the driver.",
   },
   {
@@ -14,9 +14,9 @@ const ROWS = [
     decision: "You decide whether it needs a question.",
   },
   {
-    reading: "A vehicle's past services.",
-    suggestion: "A likely date for the next one.",
-    decision: "You book the workshop.",
+    reading: "A truck covers more distance each day than its service booking allowed for.",
+    suggestion: "Smart Insights says the service will fall due before the booked date.",
+    decision: "You decide whether to move the booking.",
   },
   {
     reading: "A question typed to the assistant.",

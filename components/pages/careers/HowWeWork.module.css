@@ -1,0 +1,150 @@
+/* How we work: a short statement on the left, a ruled record on the right. */
+
+/* Every column is given a width of its own (never "as wide as the content"):
+   a photograph frame keeps its shape by its width, so it must be told one. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  align-content: start;
+}
+
+/* Frames for photographs still to come. They print nothing for visitors, and
+   the empty holder then takes no room. */
+.photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+}
+
+.photos:empty {
+  display: none;
+}
+
+.facts {
+  margin: 0;
+  border-top: 2px solid var(--fg-strong);
+}
+
+.fact {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.fact dt {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.25;
+  letter-spacing: -0.006em;
+  color: var(--fg-strong);
+}
+
+.fact dd {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  max-width: 40rem;
+}
+
+.fact dd a {
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+
+.address {
+  display: grid;
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+/* ---------- What we make: four links, ruled ---------- */
+
+.makes {
+  display: grid;
+}
+
+.makes li + li {
+  border-top: 1px solid var(--line);
+}
+
+.makes .make {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.15rem var(--s-4);
+  min-height: var(--tap);
+  padding-block: var(--s-3);
+  font-weight: 400;
+  text-decoration: none;
+  color: var(--fg);
+}
+
+.makes li:first-child .make {
+  padding-top: 0;
+}
+
+.makeName {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.makeLine {
+  grid-column: 1;
+  color: var(--fg-soft);
+}
+
+.arrow {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  color: var(--accent);
+  transition: transform var(--med) var(--ease);
+}
+
+.make:hover .makeName {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.make:hover .arrow {
+  transform: translateX(3px);
+}
+
+@media (min-width: 48em) {
+  .fact {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: var(--s-6);
+  }
+
+  .photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+
+  .photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Until there are photographs the heading is all this column holds, so it
+     stays in view beside the longer record instead of leaving the column bare. */
+  .intro:not(:has(.photos > *)) {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+}

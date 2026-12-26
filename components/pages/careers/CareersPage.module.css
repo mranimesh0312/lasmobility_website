@@ -1,0 +1,64 @@
+/* The top is short, so the roles list starts on the first screen. */
+
+.top {
+  padding-block: var(--s-6) var(--section);
+}
+
+.head {
+  display: grid;
+  gap: var(--s-3);
+  margin-bottom: var(--s-5);
+}
+
+/* The way to the form, in the opening line. The text stays one line high;
+   the area that takes a tap is 44px. */
+.head a {
+  position: relative;
+  color: var(--fg-strong);
+}
+
+.head a::after {
+  content: "";
+  position: absolute;
+  inset: -0.8rem 0;
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-top: var(--s-8);
+  }
+
+  .head {
+    gap: var(--s-4);
+    margin-bottom: var(--s-7);
+  }
+}
+
+/* ---------- The last line of the page ---------- */
+
+.end {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.endText {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.endText h2 {
+  font-size: var(--step-h3);
+}
+
+.endText p {
+  max-width: 34rem;
+}
+
+@media (min-width: 56em) {
+  .end {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-8);
+  }
+}

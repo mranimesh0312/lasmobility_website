@@ -1,0 +1,71 @@
+/* The top of the page is kept short, so the bench starts on the first screen. */
+
+.top {
+  padding-block: var(--s-7) var(--s-6);
+}
+
+.topInner {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.topInner h1 {
+  max-width: 16ch;
+}
+
+/* The bench follows the first lines directly, on the same surface. */
+.bench {
+  padding-block: var(--s-6) var(--section);
+  border-top: 1px solid var(--line);
+}
+
+.benchHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--s-2) var(--s-4);
+  margin-bottom: var(--s-5);
+}
+
+.benchHead h2 {
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+}
+
+.benchHead p {
+  grid-column: 1 / -1;
+  max-width: 46rem;
+  color: var(--fg-soft);
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-block: var(--s-8) var(--s-7);
+  }
+
+  .topInner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--s-8);
+  }
+
+  .topInner :global(.lead) {
+    padding-bottom: 0.4rem;
+  }
+
+  .bench {
+    padding-top: var(--s-7);
+  }
+
+  /* One line: the heading, what to do, and the label for the data. */
+  .benchHead {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--s-6);
+    margin-bottom: var(--s-6);
+  }
+
+  .benchHead p {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

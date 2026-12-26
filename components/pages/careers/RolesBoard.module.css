@@ -1,0 +1,386 @@
+/* The roles board: team chips, then one ruled list. A row opens in place.
+   On phones a row is a stacked block; from 60em it is a line of four columns
+   under a header, like a table. */
+
+.board {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* ---------- Teams ---------- */
+
+/* On a phone the teams stand in two columns, name on the left and count on
+   the right, so ten of them stay five tidy lines. With more room they run on
+   as chips. */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--fg-strong);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+/* Hover styles only where there is a pointer that hovers: after a tap on a
+   phone they would stay on. */
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--fg-strong);
+    background: var(--field-bg);
+  }
+}
+
+.chipCount {
+  font-weight: 400;
+  color: var(--fg-soft);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.chip[aria-pressed="true"] .chipCount {
+  color: inherit;
+}
+
+/* ---------- How many, and the header of the list ---------- */
+
+.summary {
+  margin-top: var(--s-3);
+}
+
+.count {
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* The marker prints nothing for visitors; its line then takes no room. */
+.needLine:empty {
+  display: none;
+}
+
+.cols {
+  display: none;
+}
+
+/* ---------- The list ---------- */
+
+/* On phones the rules and an open role run to the edges of the screen. */
+.rows {
+  margin-inline: calc(-1 * var(--gutter));
+  border-top: 1px solid var(--line-strong);
+}
+
+.item {
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.item[data-open] {
+  background: var(--bg-up);
+}
+
+/* The heading only names the row; the type is set on the parts inside it. */
+.rowHead {
+  font-size: 1rem;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--tap);
+  grid-template-areas:
+    "title mark"
+    "team mark"
+    "where mark";
+  align-items: center;
+  gap: 0.2rem var(--s-3);
+  width: 100%;
+  padding-block: var(--s-4);
+  text-align: left;
+  color: var(--fg);
+}
+
+.row:focus-visible {
+  outline-offset: 2px;
+}
+
+.title {
+  grid-area: title;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  color: var(--fg-strong);
+}
+
+.team {
+  grid-area: team;
+  font-weight: 600;
+}
+
+.where {
+  grid-area: where;
+  color: var(--fg-soft);
+}
+
+.dot {
+  padding-inline: 0.35em;
+}
+
+.mark {
+  grid-area: mark;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--fg-strong);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .row:hover .mark {
+    border-color: var(--fg-strong);
+  }
+
+  .row:hover .title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.item[data-open] .mark {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* ---------- An open role ---------- */
+
+.panel {
+  display: grid;
+  gap: var(--s-6);
+  padding-block: var(--s-2) var(--s-7);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel h4 {
+  margin-bottom: var(--s-3);
+  font-size: 1.0625rem;
+}
+
+.overview {
+  max-width: 42rem;
+  color: var(--fg-strong);
+}
+
+.list {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+  max-width: 42rem;
+}
+
+.list li {
+  position: relative;
+  padding-left: 1.25rem;
+  line-height: 1.5;
+}
+
+/* A short rule in place of a bullet. */
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.6rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.experience {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--s-4);
+  padding-block: var(--s-3);
+  border-block: 1px solid var(--line);
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+
+.experienceName {
+  font-weight: 400;
+  color: var(--fg-soft);
+}
+
+.panel .nice {
+  margin-top: var(--s-6);
+}
+
+.nice + .list {
+  margin-top: 0;
+}
+
+.apply {
+  margin-top: var(--s-6);
+}
+
+/* Two classes, so this wins over the shared button whatever order the files load in. */
+.apply .applyButton {
+  width: 100%;
+  scroll-margin-block: 6rem;
+}
+
+@media (min-width: 36em) {
+  .apply .applyButton {
+    width: auto;
+  }
+}
+
+@media (min-width: 40em) {
+  /* Three lines of about the same length, not two long lines and a stray chip. */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 32rem;
+  }
+
+  .chip {
+    padding-inline: 0.85rem;
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Wide screens: a table ---------- */
+
+@media (min-width: 60em) {
+  .board {
+    gap: var(--s-5);
+  }
+
+  /* Two lines of chips of about the same length, not one long line and a stray. */
+  .chips {
+    max-width: 52rem;
+  }
+
+  .summary {
+    margin-top: var(--s-2);
+  }
+
+  .cols,
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1.45fr) minmax(0, 0.75fr) var(--tap);
+    grid-template-areas: none;
+    column-gap: var(--s-5);
+  }
+
+  .cols {
+    margin-bottom: calc(-1 * var(--s-2));
+    padding-inline: var(--s-4);
+    font-size: 0.9375rem;
+    color: var(--fg-soft);
+  }
+
+  .rows {
+    margin-inline: 0;
+  }
+
+  .item {
+    padding-inline: var(--s-4);
+  }
+
+  @media (hover: hover) {
+    .item:not([data-open]):hover {
+      background: var(--field-bg);
+    }
+  }
+
+  .row {
+    padding-block: var(--s-3);
+  }
+
+  .title,
+  .team,
+  .mark {
+    grid-area: auto;
+  }
+
+  .title {
+    font-size: 1.1875rem;
+  }
+
+  .team {
+    font-weight: 400;
+  }
+
+  /* Location and type become two columns of their own. */
+  .where {
+    display: contents;
+  }
+
+  .place {
+    color: var(--fg);
+  }
+
+  .type {
+    color: var(--fg-soft);
+  }
+
+  .dot {
+    display: none;
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    padding-block: var(--s-4) var(--s-8);
+  }
+
+  .fit {
+    padding-right: calc(var(--tap) + var(--s-5));
+  }
+}
+
+@media (min-width: 80em) {
+  .panel {
+    gap: var(--s-9);
+  }
+}

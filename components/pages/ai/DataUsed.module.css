@@ -1,0 +1,107 @@
+/* What the analysis reads, and what it does not do: two ruled lists. */
+
+.grid {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.reads,
+.never {
+  display: grid;
+  align-content: start;
+  gap: var(--s-5);
+  min-width: 0;
+}
+
+.lead {
+  color: var(--fg);
+}
+
+.list {
+  margin: 0;
+  border-top: 2px solid var(--fg-strong);
+}
+
+.list div {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.list dt {
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.006em;
+  color: var(--fg-strong);
+}
+
+.list dd {
+  margin: 0;
+  max-width: 44rem;
+}
+
+.own {
+  max-width: 44rem;
+}
+
+.own strong {
+  color: var(--fg-strong);
+}
+
+/* The "does not" list sits on a white sheet, so it reads as a separate statement. */
+.never {
+  padding: clamp(1.25rem, 0.8rem + 2vw, 2.25rem);
+  background: var(--bg-up);
+  border-radius: var(--radius-lg);
+}
+
+.never h2 {
+  font-size: var(--step-h3);
+}
+
+.nots {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.nots li {
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.nots li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.nots strong {
+  display: block;
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+@media (min-width: 48em) {
+  .list div {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+}
+
+@media (min-width: 68em) {
+  .grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+
+  .list div {
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  }
+
+  /* Stays in view while the longer list scrolls past. */
+  .never {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-5));
+  }
+}
