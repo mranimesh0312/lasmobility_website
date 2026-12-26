@@ -1,0 +1,200 @@
+/* Mission.
+   The first screen is the statement: three sentences, each on lines of its
+   own, at display size. A portrait photograph stands beside it on wide
+   screens once it exists; until then the statement runs the full width.
+   Below, the same lines are set again as a ruled list, each with notes hung
+   from a vertical rule (what the product does) and a link to check it. */
+
+/* ---------- 1. The statement ---------- */
+
+.top {
+  padding-block: var(--s-5) var(--s-8);
+}
+
+.hero {
+  display: grid;
+  /* One column that may shrink: a photograph frame with a long brief must not widen the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  margin-top: var(--s-5);
+}
+
+.heroCopy {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-5);
+}
+
+.statement {
+  display: grid;
+  gap: 0.16em;
+  font-size: var(--step-display);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+/* One sentence to a block, so each breaks and balances on its own. */
+.statement span {
+  display: block;
+}
+
+.lead {
+  max-width: 36rem;
+}
+
+.devNote:empty {
+  display: none;
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-block: var(--s-6) var(--s-9);
+  }
+
+  .hero {
+    margin-top: var(--s-6);
+  }
+
+  .heroCopy {
+    gap: var(--s-6);
+  }
+
+  /* With the photograph: the statement on the left, a size down so that the
+     lead stays on the first screen, and the portrait on the right. */
+  .hero:has(.photo) {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: end;
+  }
+
+  .hero:has(.photo) .statement {
+    font-size: var(--step-h1);
+    line-height: 1.02;
+  }
+}
+
+/* ---------- 2. The lines, annotated ---------- */
+
+/* The list's name: a plain line over the heavy rule that opens it. */
+.todayTitle {
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--fg-strong);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.line {
+  display: grid;
+  gap: var(--s-4);
+  padding-block: var(--s-6);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.lineTitle {
+  max-width: 16ch;
+  font-size: var(--step-h2);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+}
+
+/* The notes hang from a vertical rule, like notes in a margin. */
+.notes {
+  display: grid;
+  gap: var(--s-3);
+  padding-left: var(--s-4);
+  border-left: 2px solid var(--accent);
+  line-height: 1.6;
+}
+
+.notes li {
+  max-width: var(--measure);
+}
+
+/* Where to check it: a word and one link. */
+.check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-2);
+}
+
+.checkKey {
+  color: var(--fg-soft);
+}
+
+.check a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.check a:hover {
+  text-decoration-color: currentColor;
+}
+
+.check svg {
+  flex: none;
+  transition: transform var(--med) var(--ease);
+}
+
+.check a:hover svg {
+  transform: translateX(3px);
+}
+
+@media (min-width: 64em) {
+  .line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.55fr);
+    column-gap: var(--s-7);
+    align-items: start;
+    padding-block: var(--s-7);
+  }
+
+  .notes {
+    padding-left: var(--s-5);
+  }
+
+  /* The word on the first line of the notes, the link under it. */
+  .check {
+    display: grid;
+    gap: 0;
+    justify-items: start;
+    line-height: 1.6;
+  }
+}
+
+/* ---------- 3. Keep reading ---------- */
+
+.next {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.nextTitle {
+  font-size: var(--step-h3);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+@media (min-width: 64em) {
+  .next {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+
+  .nextTitle {
+    padding-top: var(--s-5);
+  }
+}

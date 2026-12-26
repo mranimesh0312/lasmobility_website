@@ -1,0 +1,265 @@
+/* The data path: two lanes of four boxes joined by arrows.
+   Phone: each lane reads top to bottom.
+   Tablet: the lanes stand side by side; data runs down, commands run up, so
+   the same place sits on the same line in both.
+   Wide: data runs left to right, commands right to left underneath, so the
+   same place sits in the same column in both.
+   An arrow lives in the gap before its box and takes no room of its own. */
+
+.diagram {
+  --hop: 3rem;
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* A lane's name and the way it runs. */
+.laneTitle {
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: -0.006em;
+}
+
+.titleCommand {
+  margin-top: var(--s-5);
+}
+
+/* The arrow follows the last word of the name. */
+.dir {
+  display: inline-block;
+  margin-left: var(--s-2);
+  vertical-align: -0.18em;
+  color: var(--accent);
+  transform: rotate(90deg);
+}
+
+.lane {
+  display: grid;
+  row-gap: var(--hop);
+}
+
+.stop {
+  position: relative;
+  display: grid;
+}
+
+.box {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-5) var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+}
+
+/* The command lane is drawn in outline: nothing is stored there, it passes through. */
+.back .box {
+  border-color: var(--line-strong);
+  background: none;
+}
+
+.box h3 {
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: -0.006em;
+}
+
+.box p {
+  line-height: 1.5;
+}
+
+/* ---------- The arrow into a box, and what it travels by ---------- */
+
+.via {
+  position: absolute;
+  left: var(--s-5);
+  bottom: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  height: var(--hop);
+  color: var(--accent);
+}
+
+.arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding-block: 0.3rem;
+}
+
+.shaft {
+  flex: 1;
+  width: 2px;
+  background: currentColor;
+}
+
+/* Points down. */
+.head {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 9px solid currentColor;
+}
+
+.viaText {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fg);
+}
+
+/* ---------- Tablet: two lanes side by side ---------- */
+
+@media (min-width: 48em) and (max-width: 75.99em) {
+  .diagram {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
+
+  .titleData {
+    grid-area: 1 / 1;
+  }
+
+  .titleCommand {
+    grid-area: 1 / 2;
+    margin-top: 0;
+  }
+
+  /* Four lines of one height in both lanes. */
+  .lane {
+    grid-row: 2;
+    grid-auto-rows: 1fr;
+  }
+
+  .forth {
+    grid-column: 1;
+  }
+
+  .back {
+    grid-column: 2;
+  }
+
+  /* Commands start at the screen, on the bottom line, and climb. */
+  .back .stop:nth-child(1) {
+    grid-row: 4;
+  }
+
+  .back .stop:nth-child(2) {
+    grid-row: 3;
+  }
+
+  .back .stop:nth-child(3) {
+    grid-row: 2;
+  }
+
+  .back .stop:nth-child(4) {
+    grid-row: 1;
+  }
+
+  .back .via {
+    top: 100%;
+    bottom: auto;
+  }
+
+  .back .arrow {
+    transform: rotate(180deg);
+  }
+
+  .titleCommand .dir {
+    transform: rotate(-90deg);
+  }
+}
+
+/* ---------- Wide: two lanes, one above the other ---------- */
+
+@media (min-width: 76em) {
+  .diagram {
+    --hop: 6.5rem;
+  }
+
+  .dir {
+    transform: none;
+  }
+
+  .dirBack {
+    transform: rotate(180deg);
+  }
+
+  .lane {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--hop);
+    row-gap: 0;
+  }
+
+  /* Commands start at the screen, in the last column, and run back. */
+  .back .stop {
+    grid-row: 1;
+  }
+
+  .back .stop:nth-child(1) {
+    grid-column: 4;
+  }
+
+  .back .stop:nth-child(2) {
+    grid-column: 3;
+  }
+
+  .back .stop:nth-child(3) {
+    grid-column: 2;
+  }
+
+  .back .stop:nth-child(4) {
+    grid-column: 1;
+  }
+
+  /* The arrow fills the gap beside the box, half way up. */
+  .via {
+    top: 0;
+    right: 100%;
+    bottom: auto;
+    left: auto;
+    width: var(--hop);
+    height: 100%;
+    padding-inline: 0.6rem;
+  }
+
+  .back .via {
+    right: auto;
+    left: 100%;
+  }
+
+  .arrow {
+    flex-direction: row;
+    width: 100%;
+    height: auto;
+    padding-block: 0;
+  }
+
+  .back .arrow {
+    transform: rotate(180deg);
+  }
+
+  .shaft {
+    width: auto;
+    height: 2px;
+  }
+
+  /* Points right. */
+  .head {
+    border-top: 6px solid transparent;
+    border-right: 0;
+    border-bottom: 6px solid transparent;
+    border-left: 9px solid currentColor;
+  }
+
+  .viaText {
+    position: absolute;
+    right: 0.4rem;
+    bottom: calc(50% + 0.7rem);
+    left: 0.4rem;
+    text-align: center;
+  }
+}

@@ -1,0 +1,648 @@
+/* About.
+   The first screen is the heading and the company record: a registry entry
+   set large, ruled row by row. A lead photograph sits between the two once
+   it exists; until then nothing is drawn there and the record follows the
+   heading directly.
+   Then: what we make (two blocks of text and a list of fleets), how we work
+   (a ruled run of steps), the office (one row, under a photograph once there
+   is one), and the pages under this one. */
+
+/* ---------- 1. First screen ---------- */
+
+.top {
+  padding-block: var(--s-7) var(--section);
+}
+
+.masthead {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.title {
+  max-width: 14ch;
+}
+
+.lead {
+  max-width: 34rem;
+}
+
+/* The lead photograph: full width under the heading. Absent until it exists. */
+.leadPhoto {
+  margin-top: var(--s-6);
+}
+
+/* ---------- The company record ---------- */
+
+.record {
+  margin-top: var(--s-7);
+}
+
+/* The record's name: a plain line over the heavy rule that opens it. */
+.recordTitle {
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--fg-strong);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.row {
+  display: grid;
+  gap: var(--s-2) var(--s-6);
+  padding-block: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.row dt {
+  color: var(--fg-soft);
+  line-height: 1.4;
+}
+
+.row dd {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+/* A value of the record: wide and heavy, the size of a small heading. */
+.big {
+  font-size: clamp(1.375rem, 1.02rem + 1.75vw, 2.5rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--fg-strong);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  color: var(--fg-soft);
+  line-height: 1.45;
+}
+
+.address {
+  display: grid;
+  gap: 0.1em;
+}
+
+/* Phone and email: the value is the link. */
+.reach {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  text-decoration: none;
+}
+
+.reach:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+/* What we make: two links, each a name, a line and an arrow. */
+.row .makes {
+  gap: 0;
+}
+
+.make {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name arrow"
+    "note arrow";
+  align-items: center;
+  gap: 0.2rem var(--s-5);
+  min-height: var(--tap);
+  padding-block: var(--s-3);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.make + .make {
+  border-top: 1px solid var(--line);
+}
+
+.make:first-child {
+  padding-top: 0;
+}
+
+.make:last-child {
+  padding-bottom: 0;
+}
+
+.make .big {
+  grid-area: name;
+}
+
+.make .note {
+  grid-area: note;
+}
+
+.makeArrow {
+  grid-area: arrow;
+  color: var(--accent);
+  transition: transform var(--med) var(--ease);
+}
+
+.make:hover .big {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+.make:hover .makeArrow {
+  transform: translateX(4px);
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-6);
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: var(--tap);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--fg-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.social a:hover {
+  text-decoration-color: currentColor;
+}
+
+.social svg {
+  flex: none;
+  color: var(--accent);
+}
+
+@media (min-width: 48em) {
+  .row {
+    grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: var(--s-5);
+  }
+
+  /* The label sits on the first line of a large value. */
+  .row dt {
+    padding-top: 0.35em;
+  }
+
+  .make {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto;
+    grid-template-areas: "name note arrow";
+    gap: var(--s-6);
+    align-items: baseline;
+  }
+
+  .makeArrow {
+    align-self: center;
+  }
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-top: var(--s-8);
+  }
+
+  .masthead {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: end;
+  }
+
+  .lead {
+    padding-bottom: 0.4rem;
+  }
+
+  .row {
+    grid-template-columns: minmax(10rem, 19rem) minmax(0, 1fr);
+  }
+}
+
+/* ---------- Shared small parts ---------- */
+
+/* Holds a note for the business while developing; nothing for visitors. */
+.devNote:empty {
+  display: none;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.more:hover {
+  text-decoration-color: currentColor;
+}
+
+.more svg {
+  flex: none;
+  transition: transform var(--med) var(--ease);
+}
+
+.more:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- 2. What we make, and for whom ---------- */
+
+.build {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.buildTitle {
+  max-width: 14ch;
+}
+
+.products {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.product {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding-top: var(--s-5);
+  border-top: 2px solid var(--fg-strong);
+}
+
+.product h3 {
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  letter-spacing: -0.02em;
+}
+
+.product p {
+  max-width: 30rem;
+  font-size: var(--step-lead);
+  line-height: 1.45;
+  color: var(--fg-soft);
+}
+
+.whom {
+  display: grid;
+  gap: var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line-strong);
+}
+
+.whomCopy {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+}
+
+.whomCopy p {
+  max-width: 30rem;
+  color: var(--fg-soft);
+  line-height: 1.6;
+}
+
+.fleets {
+  display: grid;
+  align-content: start;
+}
+
+.fleets a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--fg-strong);
+  text-decoration: none;
+}
+
+.fleets svg {
+  flex: none;
+  color: var(--accent);
+  transition: transform var(--med) var(--ease);
+}
+
+.fleets a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.fleets a:hover svg {
+  transform: translateX(3px);
+}
+
+.fleets a:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (min-width: 40em) {
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-7);
+  }
+
+  .fleets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-7);
+  }
+}
+
+@media (min-width: 64em) {
+  .build {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    column-gap: var(--s-8);
+    row-gap: var(--s-8);
+  }
+
+  .buildTitle {
+    grid-row: 1 / span 2;
+  }
+
+  .products,
+  .whom {
+    grid-column: 2;
+  }
+
+  .whom {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    column-gap: var(--s-7);
+    padding-top: var(--s-6);
+  }
+
+  .fleets {
+    column-gap: var(--s-6);
+  }
+}
+
+/* ---------- 3. How we work with a fleet ---------- */
+
+.workHead {
+  display: grid;
+  /* One column that may shrink: a photograph frame with a long brief must not widen the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  margin-bottom: var(--s-7);
+}
+
+.workCopy {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+}
+
+/* Column names: only where the steps are set in columns. */
+.columns {
+  display: none;
+}
+
+.steps {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.step {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.step h3 {
+  font-size: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);
+}
+
+.stepText {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+  line-height: 1.6;
+}
+
+.stepText p {
+  max-width: var(--measure);
+}
+
+.ready {
+  line-height: 1.6;
+  color: var(--fg-soft);
+}
+
+.readyKey {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+/* The last step has nothing to prepare: it gives the two ways to reach us. */
+.reachKey {
+  display: block;
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.ready a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--fg-strong);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 64em) {
+  /* The photograph, once it exists, stands beside the heading. */
+  .workHead {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: end;
+  }
+
+  .workHead:has(.workPhoto) .workCopy {
+    align-self: center;
+  }
+
+  .columns,
+  .step {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr) minmax(0, 0.95fr);
+    column-gap: var(--s-7);
+  }
+
+  .columns {
+    padding-bottom: var(--s-3);
+    color: var(--fg-soft);
+    font-weight: 600;
+  }
+
+  .step {
+    align-items: start;
+    padding-block: var(--s-6);
+  }
+
+  /* The column is named above, so the words are kept for screen readers only. */
+  .step .readyKey {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 4. The people (drawn only while developing) ---------- */
+
+.peopleHead {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 52rem;
+  margin-bottom: var(--s-6);
+}
+
+.portraits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+
+@media (min-width: 64em) {
+  .portraits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 5. The office ---------- */
+
+.officePhoto {
+  margin-bottom: var(--s-6);
+}
+
+.office {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+  padding-top: var(--s-5);
+  border-top: 2px solid var(--fg-strong);
+}
+
+.officeWhere {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.officeAddress {
+  display: grid;
+  gap: 0.1em;
+  font-size: var(--step-h3);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  color: var(--fg-strong);
+}
+
+.officeNote {
+  color: var(--fg-soft);
+}
+
+@media (min-width: 64em) {
+  .office {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr) auto;
+    column-gap: var(--s-8);
+    align-items: start;
+    padding-top: var(--s-6);
+  }
+
+  /* With the photograph: picture on the left, the row stacked beside it and
+     resting on the picture's lower edge. Without it the rule above applies
+     and the row runs the full width. */
+  .officeBlock:has(.officePhoto) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    column-gap: var(--s-8);
+    align-items: end;
+  }
+
+  .officeBlock:has(.officePhoto) .officePhoto {
+    margin-bottom: 0;
+  }
+
+  .officeBlock:has(.officePhoto) .office {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-5);
+  }
+}
+
+/* ---------- 6. Customers (drawn only while developing) ---------- */
+
+.customers {
+  display: grid;
+  /* One column that may shrink: a photograph frame with a long brief must not widen the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+}
+
+.customersCopy {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+}
+
+@media (min-width: 64em) {
+  .customers {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: var(--s-8);
+  }
+}
+
+/* ---------- 7. More pages ---------- */
+
+.moreGrid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.moreCopy {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  max-width: 28rem;
+}
+
+.moreCopy p {
+  line-height: 1.6;
+}
+
+.moreCopy a {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+@media (min-width: 64em) {
+  .moreGrid {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+}

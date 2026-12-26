@@ -110,6 +110,7 @@ export const COMPANY_LINKS = [
   { href: "/about", name: "About", line: "Who builds LAS Mobility" },
   { href: "/about/mission", name: "Mission", line: "What we are here to do" },
   { href: "/about/technology", name: "Technology", line: "From the vehicle to your screen" },
+  { href: "/about/fleet-intelligence", name: "Reports and analytics", line: "46 standard reports in nine categories" },
   { href: "/about/why-las-mobility", name: "Why LAS Mobility", line: "What is different, and how to check it" },
   { href: "/about/partners", name: "Partners", line: "Trackers we support and how to work with us" },
   { href: "/careers", name: "Careers", line: "Open roles" },

@@ -19,6 +19,7 @@
 
 .tell {
   display: inline-block;
+  min-height: var(--tap);
   padding-block: 0.6rem;
   font-weight: 600;
   color: var(--accent);

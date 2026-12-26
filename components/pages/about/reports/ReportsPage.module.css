@@ -1,0 +1,264 @@
+/* Reports and analytics.
+   Set on white from the first line, as paper. The main visual is the report
+   index, drawn like the contents page of a book: a category, a dotted leader,
+   the number of reports in it; under each, what it covers and some names.
+   One column on a phone, two from 64em.
+   Then three things every report can do, with the choices set large, and the
+   hand-over to the analysis screens. */
+
+/* ---------- 1. Heading and index ---------- */
+
+.top {
+  padding-block: var(--s-5) var(--section);
+}
+
+.head {
+  display: grid;
+  gap: var(--s-4);
+  margin-block: var(--s-5) var(--s-7);
+}
+
+.title {
+  max-width: 17ch;
+}
+
+.lead {
+  max-width: 38rem;
+}
+
+/* The index's name and its total: a plain line over the heavy rule that opens it. */
+.indexTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--fg-strong);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.entry {
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line-strong);
+  break-inside: avoid;
+}
+
+/* Name, leader, number: one line, read as in a contents page. */
+.entryHead {
+  display: flex;
+  align-items: baseline;
+  /* A name that runs to two lines keeps its number on the last one. */
+  align-items: last baseline;
+  gap: var(--s-3);
+  /* A step under the usual h3 on a phone, so the longest name stays on one line. */
+  font-size: clamp(1.125rem, 0.85rem + 1.35vw, 1.625rem);
+  text-wrap: wrap;
+}
+
+.entryName {
+  min-width: 0;
+}
+
+.leader {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted var(--line-strong);
+  transform: translateY(-0.22em);
+}
+
+.count {
+  flex: none;
+}
+
+.entryLine {
+  margin-top: var(--s-2);
+  max-width: var(--measure);
+  line-height: 1.5;
+}
+
+.entryNames {
+  margin-top: var(--s-1);
+  max-width: var(--measure);
+  line-height: 1.5;
+  color: var(--fg-soft);
+}
+
+.devNote {
+  margin-top: var(--s-5);
+}
+
+.devNote:empty {
+  display: none;
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-top: var(--s-6);
+  }
+
+  .head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: end;
+    margin-block: var(--s-5) var(--s-8);
+  }
+
+  .lead {
+    padding-bottom: 0.4rem;
+  }
+
+  .entries {
+    columns: 2;
+    column-gap: var(--s-9);
+  }
+}
+
+/* ---------- 2. What a report can do ---------- */
+
+.usesTitle {
+  max-width: 16ch;
+  margin-bottom: var(--s-7);
+}
+
+.usesGrid {
+  display: grid;
+  /* One column that may shrink: a photograph frame with a long brief must not widen the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+}
+
+.uses {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.use {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* The verb: a plain line above the choices. */
+.use dt {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.use dd {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* The choices, set large: they are the picture. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 0.7em;
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--fg-strong);
+}
+
+.use dd p {
+  max-width: 30rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 64em) {
+  /* Three columns, parted by hairlines. */
+  .uses {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .use {
+    padding: var(--s-6) var(--s-7) 0 0;
+    border-bottom: 0;
+  }
+
+  .use + .use {
+    padding-left: var(--s-7);
+    border-left: 1px solid var(--line);
+  }
+
+  .use:last-child {
+    padding-right: 0;
+  }
+
+  /* Sized so that each set of choices stays on one line in its column. */
+  .choices {
+    font-size: clamp(1.125rem, 1.85vw, 1.65rem);
+  }
+
+  .usesGrid:has(.photo) .choices {
+    font-size: clamp(1.5rem, 0.6rem + 1.6vw, 2.125rem);
+  }
+
+  /* With the photograph: the picture on the left, the three as rows beside it. */
+  .usesGrid:has(.photo) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+
+  .usesGrid:has(.photo) .uses {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .usesGrid:has(.photo) .use,
+  .usesGrid:has(.photo) .use + .use {
+    padding: var(--s-6) 0;
+    border-bottom: 1px solid var(--line-strong);
+    border-left: 0;
+  }
+}
+
+/* ---------- 3. Hand-over to the analysis screens ---------- */
+
+.handover {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.handoverCopy {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-5);
+}
+
+.handoverCopy h2 {
+  max-width: 19ch;
+}
+
+.screens {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.screens li {
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line-strong);
+  font-size: var(--step-h3);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: var(--fg-strong);
+}
+
+@media (min-width: 64em) {
+  .handover {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+}

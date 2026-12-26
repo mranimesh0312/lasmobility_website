@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import { useFocusInView } from "@/lib/useFocusInView";
 import { useJumpLinks } from "@/lib/useJumpLinks";
 
 /** The dialog and its form load the first time someone asks for a demo. */
@@ -26,8 +27,9 @@ export default function DemoProvider({ children }: { children: ReactNode }) {
   });
   const [chat, setChat] = useState({ open: false, mounted: false });
 
-  // The shell is on every page, so this is where in-page jump links are looked after.
+  // The shell is on every page, so this is where in-page jump links and keyboard focus are looked after.
   useJumpLinks();
+  useFocusInView();
 
   const openDemo = useCallback((source = "") => {
     setChat((c) => ({ ...c, open: false }));

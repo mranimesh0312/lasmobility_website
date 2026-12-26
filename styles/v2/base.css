@@ -421,7 +421,10 @@ dialog {
 }
 
 @media print {
-  .no-print {
+  /* The header, the phone bar and the chat carry .no-print. The skip link is
+     fixed, so on paper it would sit over the text of every page. */
+  .no-print,
+  .skip-link {
     display: none !important;
   }
 }
