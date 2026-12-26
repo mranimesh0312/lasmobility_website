@@ -1,0 +1,25 @@
+.note {
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--fg-soft);
+}
+
+.machines li {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.machines li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  color: var(--fg-soft);
+}

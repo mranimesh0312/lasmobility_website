@@ -31,7 +31,9 @@
 
 .logo {
   display: inline-flex;
+  align-items: center;
   justify-self: start;
+  min-height: var(--tap);
   color: var(--white);
 }
 

@@ -46,6 +46,12 @@
   font-weight: 600;
 }
 
+/* A phone number is read as one thing: it moves to the next line whole. */
+.fail a[href^="tel:"],
+.done a[href^="tel:"] {
+  white-space: nowrap;
+}
+
 .done {
   display: grid;
   gap: var(--s-4);

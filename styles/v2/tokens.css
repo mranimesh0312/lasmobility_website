@@ -18,6 +18,7 @@
 
   /* Alerts only. Two strengths each: for dark and for light surfaces. */
   --amber: #f0b040;
+  --amber-pale: #ffd98a; /* on deep teal, where amber itself is 4.2:1: 5.9:1 */
   --amber-ink: #7a4e00;
   --red: #f0786a;
   --red-ink: #b3261e;
@@ -135,7 +136,7 @@
   --accent-fg: var(--deep-teal);
   --accent-hover: var(--mist);
   --focus: var(--white);
-  --warn: var(--amber);
+  --warn: var(--amber-pale);
   --crit: #ffd2cc;
   --field-bg: rgb(255 255 255 / 0.08);
   color-scheme: dark;

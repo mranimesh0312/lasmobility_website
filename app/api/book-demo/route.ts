@@ -1,10 +1,51 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { COMPANY } from "@/data/company";
+import { mailHold, mailHoldWarning } from "@/lib/mailGate";
 import { PALETTE } from "@/lib/palette";
+import {
+  DEMO_FIELDS,
+  DEMO_LIMITS,
+  DEMO_MESSAGES,
+  FLEET_VALUES,
+  MIN_FILL_MS,
+  fleetLabel,
+  phoneDigits,
+  phoneLooksReal,
+  type DemoField,
+  type DemoFieldErrors,
+} from "./contract";
+
+/*
+ * Spam protection. Three measures, none of which asks the visitor to do
+ * anything.
+ *
+ * 1. Rate limit. Five requests an hour from one address, counted in this
+ *    server's memory. On Vercel every instance keeps its own count, so this
+ *    is a first line only. A visitor over the limit is told so (429).
+ * 2. Honeypot. The form carries a field named "website" that people cannot
+ *    see or reach. A script that fills in every field gives itself away.
+ * 3. Timing. The form reports how long it was open. Nobody types a name, a
+ *    phone number and an email address in under three seconds, so a request
+ *    that claims to, or does not say, is treated as a script.
+ *
+ * A request caught by 2 or 3 is dropped, and answered exactly like one that
+ * was sent: `{ success: true }`, after a pause about as long as a real send.
+ * The sender cannot tell that nothing happened. The drop is logged here.
+ */
 
 const rlMap = new Map<string, { count: number; windowStart: number }>();
 const RL_WINDOW_MS = 60 * 60 * 1000;
 const RL_MAX = 5;
+
+/** A demo request is a few hundred bytes. Anything far larger is not one. */
+const MAX_BODY_BYTES = 16 * 1024;
+
+/*
+ * Email leaves only from the live site. A development server and a Vercel
+ * preview deployment never talk to Microsoft Graph unless told to on purpose:
+ * see lib/mailGate.ts for the two switches.
+ */
 
 const ADMIN_RECIPIENTS = [
   "animesh@lasmobility.com",
@@ -22,6 +63,7 @@ type GraphRecipient = {
   };
 };
 
+/** Spam measure 1. */
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
   const entry = rlMap.get(ip);
@@ -34,20 +76,44 @@ function checkRateLimit(ip: string): boolean {
   return true;
 }
 
+/** Spam measure 3: true when the form says it was open long enough for a person to have filled it in. */
+function filledByAPerson(elapsedMs: unknown): boolean {
+  return typeof elapsedMs === "number" && Number.isFinite(elapsedMs) && elapsedMs >= MIN_FILL_MS;
+}
+
+/** What a caught script receives: the same answer as a real success, after about as long. */
+async function dropped(reason: "honeypot" | "timing") {
+  console.info(`[book-demo] dropped as automated (${reason}); nothing sent`);
+  await new Promise((resolve) => setTimeout(resolve, 400 + Math.random() * 500));
+  return NextResponse.json({ success: true });
+}
+
+const TOO_LONG = "One of the details is too long.";
+const extra = (max: number) => z.string().max(max, TOO_LONG).optional().default("");
+
 const schema = z.object({
-  fullName: z.string().min(2, "Full name must be at least 2 characters"),
-  companyName: z.string().min(1, "Company name is required"),
-  email: z.string().email("Please enter a valid email"),
-  countryDial: z.string().default("+91"),
-  countryName: z.string().default(""),
-  phone: z.string().min(6, "Phone number must be at least 6 digits"),
-  fleetSize: z.string().min(1, "Please select a fleet size"),
-  businessType: z.string().min(1, "Please select a business type"),
-  preferredDate: z.string().optional().default(""),
-  preferredTime: z.string().optional().default(""),
-  message: z.string().optional().default(""),
-  sourceUrl: z.string().optional().default(""),
-  website: z.string().optional().default("")
+  // The four fields the form asks for. Limits and wording come from ./contract.
+  fullName: z
+    .string()
+    .min(DEMO_LIMITS.nameMin, DEMO_MESSAGES.fullName)
+    .max(DEMO_LIMITS.nameMax, DEMO_MESSAGES.fullNameLong),
+  email: z.email(DEMO_MESSAGES.email).max(DEMO_LIMITS.emailMax, DEMO_MESSAGES.email),
+  phone: z
+    .string()
+    .max(DEMO_LIMITS.phoneMax, DEMO_MESSAGES.phone)
+    .refine((value) => phoneLooksReal(phoneDigits(value).length), DEMO_MESSAGES.phone),
+  fleetSize: z.enum(FLEET_VALUES, DEMO_MESSAGES.fleetSize),
+
+  // Not asked for by the four-field form. Read when a caller sends them, and
+  // left out of the emails when it does not.
+  companyName: extra(160),
+  businessType: extra(80),
+  countryDial: z.string().regex(/^(\+\d{1,4})?$/, "That dialling code is not valid.").optional().default(""),
+  countryName: extra(80),
+  preferredDate: extra(20),
+  preferredTime: extra(20),
+  message: extra(2000),
+  sourceUrl: extra(300)
 });
 
 type DemoRequest = z.infer<typeof schema>;
@@ -66,6 +132,14 @@ function readString(record: Record<string, unknown>, ...keys: string[]) {
   return "";
 }
 
+/** One line of text: control characters, tabs and line breaks become a single space. */
+function readLine(record: Record<string, unknown>, ...keys: string[]) {
+  return readString(record, ...keys)
+    .replace(/[\u0000-\u001f\u007f]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function normalizeDate(value: string) {
   const trimmed = value.trim();
   const ddmmyyyy = /^(\d{2})-(\d{2})-(\d{4})$/.exec(trimmed);
@@ -75,23 +149,29 @@ function normalizeDate(value: string) {
   return trimmed;
 }
 
-function normalizePayload(body: unknown) {
-  const record = asRecord(body);
+function normalizePayload(record: Record<string, unknown>) {
   return {
-    fullName: readString(record, "fullName", "name"),
-    companyName: readString(record, "companyName", "company"),
-    email: readString(record, "email"),
-    countryDial: readString(record, "countryDial") || "+91",
-    countryName: readString(record, "countryName"),
-    phone: readString(record, "phone").replace(/[^\d+\-\s()]/g, ""),
-    fleetSize: readString(record, "fleetSize"),
-    businessType: readString(record, "businessType"),
-    preferredDate: normalizeDate(readString(record, "preferredDate")),
-    preferredTime: readString(record, "preferredTime"),
-    message: readString(record, "message"),
-    sourceUrl: readString(record, "sourceUrl"),
-    website: readString(record, "website")
+    fullName: readLine(record, "fullName", "name"),
+    companyName: readLine(record, "companyName", "company"),
+    email: readLine(record, "email"),
+    // Empty unless the caller chose a country separately. No code is assumed.
+    countryDial: readLine(record, "countryDial"),
+    countryName: readLine(record, "countryName"),
+    phone: readLine(record, "phone")
+      .replace(/[^\d+\-\s()]/g, "")
+      .trim(),
+    fleetSize: readLine(record, "fleetSize"),
+    businessType: readLine(record, "businessType"),
+    preferredDate: normalizeDate(readLine(record, "preferredDate")),
+    preferredTime: readLine(record, "preferredTime"),
+    message: readString(record, "message").replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, " "),
+    // Written by the form, not typed by the visitor: cut to length, never refused.
+    sourceUrl: readLine(record, "sourceUrl").slice(0, 300)
   };
+}
+
+function isDemoField(key: unknown): key is DemoField {
+  return typeof key === "string" && (DEMO_FIELDS as readonly string[]).includes(key);
 }
 
 function escapeHtml(value: string) {
@@ -103,8 +183,27 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#039;");
 }
 
+/**
+ * The number for the email, as close to what the visitor typed as it can be.
+ *
+ * A dialling code is put in front only when one came with the request as a
+ * field of its own AND the number does not already carry a code. The earlier
+ * version always put a code in front (and assumed +91 when none was sent), so
+ * "+91 98765 43210" was printed as "+91 +91 98765 43210" and a number from
+ * another country got India's code. When it is not clear whether the code is
+ * already there, the number is left exactly as typed.
+ */
 function formatPhone(data: DemoRequest) {
-  return `${data.countryDial} ${data.phone}`;
+  const typed = data.phone;
+  const dial = data.countryDial;
+  if (!dial) return typed;
+  if (/^(\+|00)/.test(typed)) return typed;
+  if (phoneDigits(typed).startsWith(phoneDigits(dial))) return typed;
+  return `${dial} ${typed}`;
+}
+
+function formatFleet(data: DemoRequest) {
+  return fleetLabel(data.fleetSize) ?? data.fleetSize;
 }
 
 function formatPreferredDemo(data: DemoRequest) {
@@ -177,14 +276,15 @@ function emailShell(content: string) {
 
 function acknowledgementEmailHtml(data: DemoRequest) {
   const firstName = escapeHtml(data.fullName.trim().split(/\s+/)[0] || data.fullName);
-  const company = escapeHtml(data.companyName);
+  // The four-field form does not ask for a company; the sentence reads without one.
+  const forCompany = data.companyName ? ` for <strong>${escapeHtml(data.companyName)}</strong>` : "";
 
   return emailShell(`
     <tr>
       <td style="padding:34px 32px 18px;">
         <h1 style="margin:0;font-size:28px;line-height:36px;color:#06152b;">Thank you for booking a LAS Mobility demo</h1>
         <p style="margin:16px 0 0;font-size:16px;line-height:26px;color:#475569;">
-          Hi ${firstName}, we have received your demo request for <strong>${company}</strong>. Our fleet intelligence team will review your requirements and contact you within one business day.
+          Hi ${firstName}, we have received your demo request${forCompany}. Our fleet intelligence team will review your requirements and contact you within one business day.
         </p>
       </td>
     </tr>
@@ -213,20 +313,19 @@ function acknowledgementEmailHtml(data: DemoRequest) {
 }
 
 function adminEmailHtml(data: DemoRequest, submittedAt: string) {
-  const country = data.countryName ? `${data.countryName} (${data.countryDial})` : data.countryDial;
-  const rows: [string, string][] = [
-    ["Name", data.fullName],
-    ["Company", data.companyName],
-    ["Email", data.email],
-    ["Phone", formatPhone(data)],
-    ["Country", country],
-    ["Fleet Size", data.fleetSize],
-    ["Business Type", data.businessType],
-    ["Preferred Demo Time", formatPreferredDemo(data)],
-    ["Message", data.message || "Not provided"],
-    ["Source Page", data.sourceUrl || "Not captured"],
-    ["Submitted At", submittedAt]
-  ];
+  // A row is printed only for a detail the request carries, so the table has
+  // no empty or "not provided" lines for fields the form no longer asks for.
+  const rows: [string, string][] = [["Name", data.fullName]];
+  if (data.companyName) rows.push(["Company", data.companyName]);
+  rows.push(["Email", data.email], ["Phone", formatPhone(data)]);
+  if (data.countryName || data.countryDial) {
+    rows.push(["Country", data.countryName && data.countryDial ? `${data.countryName} (${data.countryDial})` : data.countryName || data.countryDial]);
+  }
+  rows.push(["Fleet Size", formatFleet(data)]);
+  if (data.businessType) rows.push(["Business Type", data.businessType]);
+  if (data.preferredDate) rows.push(["Preferred Demo Time", formatPreferredDemo(data)]);
+  if (data.message) rows.push(["Message", data.message]);
+  rows.push(["Source Page", data.sourceUrl || "Not captured"], ["Submitted At", submittedAt]);
 
   return emailShell(`
     <tr>
@@ -257,6 +356,12 @@ function adminEmailHtml(data: DemoRequest, submittedAt: string) {
       </td>
     </tr>
   `);
+}
+
+/** The subject names the company when there is one, and the fleet size when there is not. */
+function adminSubject(data: DemoRequest) {
+  const who = data.companyName ? `${data.companyName} (${data.fullName})` : `${data.fullName} (${formatFleet(data)})`;
+  return `New LAS Mobility Demo Request - ${who}`;
 }
 
 async function getGraphAccessToken() {
@@ -338,12 +443,35 @@ async function sendGraphMail(params: {
   }
 }
 
+/** The request body as text, or null once it passes the size limit. Reading stops there. */
+async function readBody(req: NextRequest): Promise<string | null> {
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return null;
+  const reader = req.body?.getReader();
+  if (!reader) return "";
+
+  const decoder = new TextDecoder();
+  let text = "";
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
 export async function POST(req: NextRequest) {
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
     req.headers.get("x-real-ip") ??
     "unknown";
 
+  // Spam measure 1: the rate limit.
   if (!checkRateLimit(ip)) {
     return NextResponse.json(
       { error: "Too many requests. Please try again in an hour." },
@@ -351,25 +479,44 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const raw = await readBody(req);
+  if (raw === null) {
+    return NextResponse.json({ error: "That request is too large." }, { status: 413 });
+  }
+
   let body: unknown;
   try {
-    body = await req.json();
+    body = JSON.parse(raw);
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
+  const record = asRecord(body);
 
-  const result = schema.safeParse(normalizePayload(body));
+  const result = schema.safeParse(normalizePayload(record));
   if (!result.success) {
-    const flat = result.error.flatten();
-    const firstError = Object.values(flat.fieldErrors).flat()[0] ?? "Validation error.";
-    console.warn("[book-demo] validation failed:", flat.fieldErrors);
-    return NextResponse.json({ error: firstError }, { status: 422 });
+    // One message per field, so the form can print each under its own field.
+    const fields: DemoFieldErrors = {};
+    let other = "";
+    for (const issue of result.error.issues) {
+      const key = issue.path[0];
+      if (isDemoField(key)) fields[key] ??= issue.message;
+      else other ||= issue.message;
+    }
+    const first = DEMO_FIELDS.map((key) => fields[key]).find(Boolean) ?? (other || "Validation error.");
+    console.warn("[book-demo] validation failed:", Object.keys(fields).join(", ") || other);
+    return NextResponse.json({ error: first, fields }, { status: 422 });
   }
 
   const data = result.data;
 
-  if (data.website) {
-    return NextResponse.json({ success: true });
+  // Spam measure 2: the honeypot. Spam measure 3: the timing check.
+  if (readString(record, "website")) return dropped("honeypot");
+  if (!filledByAPerson(record.elapsedMs)) return dropped("timing");
+
+  const hold = mailHold();
+  if (hold) {
+    console.info(`[book-demo] ${hold} server: request accepted, nothing sent`);
+    return NextResponse.json({ success: true, warning: mailHoldWarning(hold) });
   }
 
   const submittedAt = new Date().toLocaleString("en-IN", {
@@ -392,7 +539,7 @@ export async function POST(req: NextRequest) {
         token,
         to: ADMIN_RECIPIENTS,
         replyTo: data.email,
-        subject: `New LAS Mobility Demo Request - ${data.companyName} (${data.fullName})`,
+        subject: adminSubject(data),
         html: adminEmailHtml(data, submittedAt)
       })
     ]);
@@ -410,7 +557,7 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json(
-      { error: "Failed to send your request. Please try again or email support@lasmobility.com." },
+      { error: `We could not send your request. Please try again, call ${COMPANY.phone} or email ${COMPANY.email}.` },
       { status: 500 }
     );
   }

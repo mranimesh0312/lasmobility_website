@@ -1,0 +1,230 @@
+/* Coming soon. First screen: what the page is, and one drawing (a truck with
+   the planned camera in dashed lines). Then the list itself, set as a ledger:
+   item, what it is, status. */
+
+.top {
+  padding-block: var(--s-7) var(--section);
+}
+
+.topGrid {
+  display: grid;
+  gap: var(--s-7);
+  align-items: center;
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-top: var(--s-2);
+}
+
+/* ---------- The drawing ---------- */
+
+.figure {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  min-width: 0;
+}
+
+.drawing {
+  /* Same scale as every vehicle drawing: one unit is 4 cm. The drawing is 400
+     units wide: the truck, then the road ahead of it. */
+  --unit: clamp(0.78px, 0.215vw, 1.6px);
+  position: relative;
+  width: calc(400 * var(--unit));
+}
+
+.plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ground {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Planned, so drawn in dashes: the camera and what it would see. */
+.view {
+  fill: var(--accent);
+  fill-opacity: 0.1;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.cam {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.lens {
+  fill: var(--accent);
+}
+
+/* Sits where the view is widest, clear of its two edges. */
+.drawing .planTag {
+  position: absolute;
+  left: 85%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  border-style: dashed;
+  border-color: var(--accent);
+  background: var(--bg);
+  color: var(--fg-strong);
+}
+
+.caption {
+  color: var(--fg-soft);
+  line-height: 1.5;
+}
+
+/* ---------- The list ---------- */
+
+.listGrid {
+  display: grid;
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.listCopy {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 30rem;
+  line-height: 1.6;
+}
+
+.listCopy h2 {
+  margin-bottom: var(--s-2);
+}
+
+.listCopy a {
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+
+.ledgers {
+  display: grid;
+  gap: var(--s-5);
+  min-width: 0;
+}
+
+.ledger + .ledger,
+.devNote + .ledger {
+  margin-top: var(--s-6);
+}
+
+.ledgerTitle {
+  font-size: var(--step-h3);
+  padding-bottom: var(--s-4);
+  border-bottom: 2px solid var(--fg-strong);
+}
+
+/* Column names: only where the rows are set in columns. */
+.columns {
+  display: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "item status"
+    "what what";
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.item {
+  grid-area: item;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  /* A full-height tap target on a short word. */
+  min-height: var(--tap);
+  color: var(--fg-strong);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.what {
+  grid-area: what;
+  line-height: 1.5;
+}
+
+.status {
+  grid-area: status;
+  justify-self: end;
+}
+
+/* A note for the business while developing; nothing for visitors. */
+.devNote:empty {
+  display: none;
+}
+
+@media (min-width: 40em) {
+  .columns,
+  .row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 8.5rem;
+    grid-template-areas: none;
+    gap: var(--s-5);
+  }
+
+  .columns {
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--fg-soft);
+    font-weight: 600;
+  }
+
+  .item,
+  .what,
+  .status {
+    grid-area: auto;
+  }
+
+  .columns > :last-child,
+  .status {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 64em) {
+  .listGrid {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: var(--s-9);
+  }
+}
+
+@media (min-width: 72em) {
+  .top {
+    padding-top: var(--s-8);
+  }
+
+  .topGrid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s-8);
+  }
+}

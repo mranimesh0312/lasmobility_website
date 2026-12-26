@@ -23,6 +23,8 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
+  /* A short word such as "Home" is still a full-size target. */
+  min-width: var(--tap);
   color: var(--fg);
   text-decoration: underline;
   text-decoration-color: var(--line-strong);

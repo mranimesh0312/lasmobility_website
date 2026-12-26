@@ -49,7 +49,7 @@ export default function DemoDialog({ open, source, onClose }: DemoDialogProps) {
           </button>
         </div>
         <p className={s.sub}>
-          Four fields. We reply within one business day. Prefer to talk now? Call{" "}
+          Four fields, then we call or email you back. Prefer to talk now? Call{" "}
           <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>.
         </p>
         <DemoForm key={round} source={source} idPrefix="dlg" />

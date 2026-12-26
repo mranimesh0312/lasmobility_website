@@ -1,0 +1,93 @@
+/* Government: a shed of six bays. Two bays to a row on phones, three on
+   tablets, all six under one roof from 64em. */
+
+.scene {
+  --unit: 1px;
+  --post: 2px;
+  --bay-h: calc(114 * var(--unit) + 1.75rem);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-5);
+  color: var(--fg-soft);
+}
+
+.shed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: var(--s-6);
+  /* Neighbouring bays share a post. */
+  padding-left: var(--post);
+}
+
+.bay {
+  display: grid;
+  align-content: start;
+  margin-left: calc(var(--post) * -1);
+}
+
+/* One bay: a roof slab, a post each side, the floor. */
+.stall {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  height: var(--bay-h);
+  border: var(--post) solid var(--fg-strong);
+  border-top-width: 0.5rem;
+  background: var(--bg-up);
+}
+
+/* Tyres on the floor: the drawing's ground line is 4 units above its edge. */
+.stall .suv {
+  margin-bottom: calc(-4 * var(--unit));
+}
+
+/* An empty bay keeps the outline of what should be standing in it. */
+.gap {
+  width: calc(126 * var(--unit));
+  height: calc(70 * var(--unit));
+  border: 2px dashed var(--line-strong);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.plate {
+  display: grid;
+  gap: var(--s-1);
+  justify-items: start;
+  padding: var(--s-3) var(--s-3) 0 var(--post);
+}
+
+.reg {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.detail {
+  line-height: 1.4;
+  color: var(--fg-soft);
+}
+
+@media (min-width: 48em) {
+  .scene {
+    --unit: 1.2px;
+  }
+
+  .shed {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .scene {
+    --unit: clamp(1px, 0.4px + 0.06vw, 1.3px);
+  }
+
+  .shed {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

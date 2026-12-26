@@ -1,0 +1,172 @@
+/* The features page around the truck drawing: the words above it, the two
+   platform features under it, the full list and what every feature shares. */
+
+/* ---------- Top: h1, lead, the drawing ---------- */
+
+/* Compact on purpose: the drawing has to be on the first screen. */
+.top {
+  padding-block: var(--s-6) calc(var(--section) * 0.7);
+}
+
+.masthead {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+
+/* ---------- The two features that are not a part of the vehicle ---------- */
+
+/* On a phone the list of parts above ends in a rule of its own. */
+.platform {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-7);
+}
+
+.platformHead {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+}
+
+.platformHead h2 {
+  font-size: var(--step-h3);
+  line-height: 1.12;
+}
+
+.platformHead p {
+  max-width: 26rem;
+  color: var(--fg-soft);
+}
+
+.platformList {
+  display: grid;
+}
+
+.platformList li {
+  padding-bottom: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.platformFact {
+  max-width: 34rem;
+  line-height: 1.45;
+}
+
+/* ---------- Every feature, as a plain list ---------- */
+
+.allHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-6);
+  margin-bottom: var(--s-6);
+}
+
+.allHead p {
+  color: var(--fg-soft);
+}
+
+.allList {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.allList li {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- What every feature shares ---------- */
+
+.shared {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.sharedHead {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+.sharedHead h2 {
+  max-width: 16ch;
+}
+
+.sharedList {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.sharedRow {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.sharedRow dt {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.25;
+  color: var(--fg-strong);
+}
+
+.sharedRow dd {
+  max-width: 34rem;
+  color: var(--fg-soft);
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 48em) {
+  .platform {
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .sharedRow {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: var(--s-6);
+    align-items: baseline;
+    padding-block: var(--s-5);
+  }
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-top: var(--s-7);
+  }
+
+  /* The h1 at the left, the lead set against its last line at the right. */
+  .masthead {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: end;
+    margin-bottom: var(--s-6);
+  }
+
+  .masthead p {
+    padding-bottom: 0.35rem;
+  }
+
+  .platform {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr);
+    gap: var(--s-8);
+  }
+
+  .platformList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-7);
+  }
+
+  .platformList li {
+    padding-bottom: 0;
+  }
+
+  .shared {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+}

@@ -1,0 +1,116 @@
+/* Privacy policy and terms of service. One reading column, with the notice
+   above it and the list of sections beside it on wide screens. No words are
+   styled into a different case: the text is shown exactly as written. */
+
+.body {
+  padding-block: var(--s-7) var(--section);
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-7);
+  align-items: start;
+}
+
+/* The notice that came with the text. Amber marks it as a caution. */
+.notice {
+  display: flex;
+  gap: var(--s-3);
+  max-width: var(--measure);
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--warn);
+  border-radius: var(--radius);
+  color: var(--fg-strong);
+  line-height: 1.55;
+}
+
+.notice svg {
+  flex: none;
+  margin-top: 0.15em;
+  color: var(--warn);
+}
+
+/* ---------- On this page ---------- */
+
+.toc {
+  max-width: var(--measure);
+  padding-top: var(--s-4);
+  border-top: 2px solid var(--fg-strong);
+}
+
+.tocTitle {
+  font-size: 1rem;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+  line-height: 1.4;
+  margin-bottom: var(--s-2);
+}
+
+.toc a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--fg-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+/* ---------- The text ---------- */
+
+.text {
+  line-height: 1.7;
+  font-size: var(--step-body);
+}
+
+.text h2 {
+  font-size: var(--step-h3);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+.text h2:first-child {
+  margin-top: 0;
+}
+
+/* A heading reached from "On this page" shows where the reader has landed. */
+.text h2:target {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+@media (min-width: 64em) {
+  .body {
+    padding-top: var(--s-8);
+  }
+
+  .grid {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    grid-template-areas:
+      "toc notice"
+      "toc text";
+    column-gap: var(--s-9);
+    row-gap: var(--s-7);
+  }
+
+  .notice {
+    grid-area: notice;
+  }
+
+  .text {
+    grid-area: text;
+  }
+
+  .toc {
+    grid-area: toc;
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-5));
+  }
+}

@@ -1,0 +1,114 @@
+/* The hub's second way in: a ruled list of features, each with the fleets
+   that lean on it. Copy on the left from 64em, list on the right. */
+
+.split {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.other {
+  max-width: var(--measure);
+  color: var(--fg-soft);
+}
+
+.tell {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.tell:hover {
+  text-decoration-color: currentColor;
+}
+
+.features li {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.features li:first-child {
+  border-top-color: var(--line-strong);
+}
+
+.features li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* The name is running text, so the arrow follows its last word when it wraps.
+   The padding keeps a one-line name at tap height. */
+.name {
+  display: inline-block;
+  padding-block: max(0.55rem, calc((var(--tap) - 1.15em) / 2));
+  font-size: var(--step-h3);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.012em;
+  line-height: 1.15;
+  color: var(--fg-strong);
+  text-decoration: none;
+}
+
+.name:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.name svg {
+  color: var(--accent);
+}
+
+.line {
+  color: var(--fg-soft);
+}
+
+.usedBy {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-5);
+}
+
+.usedBy a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.usedBy a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 48em) {
+  .features li {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--s-6);
+    align-items: start;
+  }
+}
+
+@media (min-width: 64em) {
+  .split {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.5fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+
+  .copy {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+}

@@ -1,0 +1,14 @@
+.last {
+  white-space: nowrap;
+}
+
+.last svg {
+  display: inline-block;
+  margin-left: 0.4em;
+  vertical-align: -0.16em;
+  transition: transform var(--fast) var(--ease);
+}
+
+a:hover > .last svg {
+  transform: translateX(3px);
+}

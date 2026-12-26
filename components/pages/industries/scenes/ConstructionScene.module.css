@@ -1,0 +1,200 @@
+/* Construction: a site drawn as a polygon geofence, with one machine outside
+   it on the access road. Stacked on phones, side by side on one road from 64em. */
+
+.scene {
+  --unit: clamp(0.44px, 0.12vw, 0.6px);
+  --lane: clamp(2rem, 1.6rem + 0.9vw, 2.5rem);
+  --sink: calc(var(--lane) * 0.34);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-4);
+  color: var(--fg-soft);
+}
+
+.plan {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter);
+  row-gap: var(--s-6);
+}
+
+.site,
+.outside {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-column: 2;
+  align-content: space-between;
+}
+
+.site {
+  grid-row: 1;
+  gap: var(--s-5);
+  /* The fence stands on the kerb. */
+  margin-bottom: var(--lane);
+  padding: var(--s-5) var(--s-4) 0;
+}
+
+.outside {
+  grid-row: 2;
+  gap: var(--s-4);
+  justify-items: end;
+  /* This tipper is in the road. */
+  margin-bottom: calc(var(--lane) - var(--sink));
+}
+
+.road {
+  grid-column: 1 / -1;
+  grid-row: calc(var(--row) + 1);
+  align-self: end;
+}
+
+/* Two classes: the shared road sets its own height on the same element. */
+.road .lane {
+  --road-h: var(--lane);
+}
+
+/* ---------- The fence ---------- */
+
+.fence {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.area {
+  fill: var(--bg-up);
+}
+
+.edge {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- What is counted ---------- */
+
+.board {
+  display: grid;
+  gap: var(--s-1);
+  justify-items: start;
+}
+
+.site .board {
+  padding-left: clamp(1.5rem, 9%, 5rem);
+}
+
+.outside .board {
+  justify-self: start;
+}
+
+.fenceName {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.count {
+  font-size: var(--step-h3);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.1;
+  color: var(--fg-strong);
+}
+
+.count span {
+  font-size: clamp(2.5rem, 1.9rem + 2.4vw, 4rem);
+  letter-spacing: -0.03em;
+}
+
+.state {
+  color: var(--fg-soft);
+}
+
+.alerts {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-2);
+}
+
+.alerts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+/* ---------- The machines ---------- */
+
+.parked {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+@media (min-width: 48em) {
+  .scene {
+    --unit: 0.8px;
+  }
+
+  .site {
+    padding-inline: var(--s-6);
+  }
+
+  .parked {
+    justify-content: flex-start;
+    gap: var(--s-6);
+  }
+
+  .outside {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+@media (min-width: 64em) {
+  .scene {
+    --unit: clamp(0.62px, 0.07vw, 0.9px);
+  }
+
+  /* The site takes 64% of the page's measure; a percentage here is the full-bleed width. */
+  .plan {
+    --measure-w: min(var(--wrap), 100% - 2 * var(--gutter));
+    grid-template-columns:
+      1fr
+      calc(var(--measure-w) * 0.64)
+      calc(var(--measure-w) * 0.36)
+      1fr;
+  }
+
+  .site,
+  .outside {
+    grid-row: 1;
+  }
+
+  .outside {
+    grid-column: 3;
+    grid-template-columns: none;
+    align-content: end;
+    padding-left: var(--s-7);
+  }
+
+  .road:last-child {
+    display: none;
+  }
+
+  .parked {
+    gap: var(--s-7);
+  }
+}

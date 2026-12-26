@@ -1,0 +1,98 @@
+/* Specialised fleets: one ambulance, drawn large, and four checks under it. */
+
+.scene {
+  --unit: 1.5px;
+  --lane: 2.25rem;
+  display: grid;
+  gap: var(--s-4);
+  max-width: 38rem;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  color: var(--fg-soft);
+}
+
+/* Two classes: the shared road sets its own height on the same element. */
+.scene .lane {
+  --road-h: var(--lane);
+}
+
+.bay {
+  padding-left: clamp(1rem, 8%, 3rem);
+}
+
+.checks {
+  display: grid;
+  gap: 0 var(--s-6);
+  padding-top: var(--s-2);
+}
+
+.checks li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--s-3);
+  align-content: start;
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+/* A tick in a filled ring: clear. An alert sign in an open ring: flagged. */
+.mark {
+  display: grid;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: 0.1rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.checks li[data-flag] .mark {
+  border-color: var(--warn);
+  background: none;
+  color: var(--warn);
+}
+
+.label {
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  color: var(--fg-strong);
+}
+
+.value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  color: var(--fg-soft);
+}
+
+/* Amber words are under 4.5:1 on the teal ground. The words go white; the
+   amber stays in the tag's border and in the ring beside the row. */
+.value :global(.tag[data-kind="warn"]) {
+  color: var(--fg-strong);
+}
+
+@media (min-width: 30em) {
+  .scene {
+    --unit: 2px;
+    --lane: 2.5rem;
+  }
+
+  .checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80em) {
+  .scene {
+    --unit: 2.3px;
+  }
+}

@@ -29,7 +29,7 @@ const DAY: Step[] = [
   {
     time: "06:10",
     place: "Depot",
-    title: "The driver taps his key.",
+    title: "The driver taps their key.",
     text: "An iButton or RFID tag tells the platform who is driving. The trip, the fuel and the score now go under a name, not just a number plate.",
     link: { href: "/features/driver-identification", label: "Driver identification" },
     speed: 0,

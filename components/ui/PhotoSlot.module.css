@@ -1,0 +1,25 @@
+.photo {
+  display: block;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+/* Seen only while developing: marks where a real photograph goes. */
+.slot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: var(--s-5);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.slot p {
+  max-width: 32rem;
+}

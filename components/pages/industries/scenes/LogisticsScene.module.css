@@ -1,0 +1,190 @@
+/* Logistics: a road with five signposts and the truck at the far end. Two
+   places to a row on phones, three on tablets, all five in one row from 64em.
+   Each row has one road, drawn edge to edge behind its places. */
+
+.scene {
+  --unit: clamp(0.5px, 0.14px + 0.045vw, 0.85px);
+  --lane: clamp(2rem, 1.6rem + 0.9vw, 2.5rem);
+  /* Tyres stand a third of the way into the carriageway. */
+  --sink: calc(var(--lane) * 0.34);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-4);
+  color: var(--fg-soft);
+}
+
+.trail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Each place takes two rows of the grid: what stands at the roadside, then
+   the note under the road. Sharing the rows keeps every road level. */
+.stop {
+  --pad: var(--s-4);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-column: var(--c2);
+  grid-row: var(--r2) / span 2;
+  grid-template-rows: subgrid;
+}
+
+.stop:nth-child(odd) {
+  --pad: var(--gutter);
+}
+
+.road {
+  grid-column: 1 / -1;
+  grid-row: calc(var(--row) * 2 + 1);
+  align-self: end;
+}
+
+/* Two classes: the shared road sets its own height on the same element. */
+.road .lane {
+  --road-h: var(--lane);
+}
+
+.post,
+.fence {
+  align-self: end;
+  justify-self: start;
+  margin-left: var(--pad);
+  /* Posts stand on the kerb; only tyres go into the carriageway. */
+  margin-bottom: var(--lane);
+}
+
+.post {
+  display: grid;
+  justify-items: start;
+}
+
+.sign {
+  display: grid;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-up);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.time {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  color: var(--fg-strong);
+}
+
+.place {
+  font-size: 0.9375rem;
+  color: var(--fg);
+}
+
+.pole {
+  width: 2px;
+  height: calc(56 * var(--unit) + 0.5rem);
+  margin-left: 1rem;
+  background: var(--line-strong);
+}
+
+/* The yard's geofence: a dashed bracket standing on the kerb, open below. */
+.fence {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3) 0;
+  border: 2px dashed var(--accent);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.fenceLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.fence .truck {
+  margin-bottom: calc(var(--sink) * -1);
+}
+
+.note {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  align-content: start;
+  padding: var(--s-3) var(--s-3) var(--s-6) var(--pad);
+}
+
+.note p {
+  line-height: 1.4;
+  color: var(--fg-soft);
+}
+
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .trail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stop {
+    grid-column: var(--c3);
+    grid-row: var(--r3) / span 2;
+  }
+
+  .trail > .stop {
+    --pad: var(--s-4);
+  }
+
+  .trail > .stop:nth-child(3n + 1) {
+    --pad: var(--gutter);
+  }
+
+  .road:nth-last-child(1) {
+    display: none;
+  }
+}
+
+@media (min-width: 64em) {
+  .trail {
+    grid-template-columns:
+      minmax(var(--gutter), 1fr)
+      repeat(5, minmax(0, calc(var(--wrap) / 5)))
+      minmax(var(--gutter), 1fr);
+  }
+
+  .stop {
+    grid-column: var(--c5);
+    grid-row: 1 / span 2;
+  }
+
+  .trail > .stop {
+    --pad: 0px;
+  }
+
+  .road:nth-last-child(-n + 2) {
+    display: none;
+  }
+
+  .note {
+    padding-right: var(--s-5);
+    padding-bottom: 0;
+  }
+}
+
+/* Without subgrid every roadside gets one fixed height, so the road still lines up. */
+@supports not (grid-template-rows: subgrid) {
+  .stop {
+    grid-template-rows: calc(114 * var(--unit) + 9rem) auto;
+  }
+
+  .road {
+    align-self: start;
+    margin-top: calc(114 * var(--unit) + 9rem - var(--lane));
+  }
+}

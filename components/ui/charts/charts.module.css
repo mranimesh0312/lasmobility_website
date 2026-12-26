@@ -44,12 +44,25 @@
   border-top: 2px dashed var(--fg-soft);
 }
 
+/* A line chart is a size container, so its plot can be shorter when the
+   chart itself is narrow (a phone, or a narrow column on a desktop). */
+.sized {
+  container-type: inline-size;
+}
+
 .plot {
   position: relative;
   width: 100%;
+  height: var(--chart-h, 300px);
   touch-action: pan-y;
   cursor: crosshair;
   border-radius: var(--radius);
+}
+
+@container (max-width: 479px) {
+  .plot {
+    height: min(var(--chart-h, 300px), 250px);
+  }
 }
 
 .plot svg {

@@ -166,9 +166,9 @@ The website may claim only what is on this list. It was read from the product co
 
 **Safe to state**
 - 46 standard reports in nine categories, a custom report builder, scheduled email delivery, export to PDF, Excel, CSV and Word.
-- 24 alert rule types: overspeed, idle, harsh braking, harsh acceleration, harsh cornering, ignition on and off, device online and offline, no GPS, power connected and disconnected, low vehicle battery, low device battery, geofence enter and exit, low fuel, refuelling, fuel theft, fuel sensor unavailable, high engine temperature, SOS, panic button, tow.
+- 24 named alert types: overspeed, idle, harsh braking, harsh acceleration, harsh cornering, ignition on and off, device online and offline, no GPS, power connected and disconnected, low vehicle battery, low device battery, geofence enter and exit, low fuel, refuelling, fuel theft, fuel sensor unavailable, high engine temperature, SOS, panic button, tow. (Corrected 26 December 2026: these are alert types, not 24 rules made in one form. The alert rule form offers 17 of them plus a custom threshold; geofence, fuel and engine temperature alerts are set up on their own screens. The product also raises maintenance-due and off-route alerts, which the website does not count.)
 - Alerts arrive in the app. Automation playbooks can send an email or call a webhook.
-- Geofences in six shapes: circle, rectangle, square, polygon, hexagon, free-draw.
+- Geofences in five shapes: circle, rectangle, polygon, hexagon, free-draw. (Corrected 26 December 2026: an earlier version of this list said six and included "square", which the product does not offer.)
 - Trackers: Teltonika (Codec 8 and 8E), Concox GT06 and Galileosky. Sensors read through them: fuel level probes, Dallas temperature probes (up to four per vehicle), iButton and RFID driver keys, OBD and CAN data.
 - Immobilizer: the command is queued, sent, and recorded when the device acknowledges it; it expires after 10 minutes. **The platform refuses the command while the vehicle is moving with the ignition on.** It needs its own permission and every use is logged.
 - Driver identification by iButton or RFID. Driver score from overspeed and harsh acceleration and braking per 100 km, shown green, amber or red.
@@ -177,7 +177,7 @@ The website may claim only what is on this list. It was read from the product co
 - Maintenance schedules, expenses, documents with expiry, vendors, support tickets.
 - AI: five analysis screens (Driver Intelligence, Risk and Anomalies, Fuel Efficiency, Fleet Utilization, Smart Insights) built on statistics and rules, with four fitted models (fuel use per vehicle, habitual stops, weekday demand, next service date). A chat assistant answers from fleet data with read-only lookups and can draft a support ticket, which a person must confirm. Nothing acts on its own.
 - Rental: quotations, bookings by hour, day, week or month, a calendar, agreement, invoice and receipt PDFs, check-out and return inspections with photos and damage marked on a diagram, deposits, fines, damage claims, corporate accounts, leasing, approvals, branches. Signatures are drawn on screen or acknowledged by one-time code. Payments are recorded by staff.
-- Platform: roles with per-module permissions, one database per franchise, white-label logo, theme and domain, 12 languages including Arabic right-to-left, sign-in with an authenticator app, email or WhatsApp one-time code, Microsoft sign-in, audit logs. One mobile app with Android and iOS projects.
+- Platform: roles with per-module permissions, one database per franchise, white-label logo, theme and domain, 12 languages including Arabic right-to-left, sign-in with an authenticator app or an email or WhatsApp one-time code, audit logs. (Microsoft sign-in exists but the product limits it to LAS Mobility staff email domains, so the website does not offer it to customers. Corrected 26 December 2026.) One mobile app with Android and iOS projects.
 - 27 vehicle types, from cars and buses to excavators and ambulances.
 
 **Must not be claimed** (not found in the product)

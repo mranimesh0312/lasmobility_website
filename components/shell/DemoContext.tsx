@@ -27,6 +27,18 @@ export default function DemoProvider({ children }: { children: ReactNode }) {
 
   const openDemo = useCallback((source = "") => {
     setChat((c) => ({ ...c, open: false }));
+
+    // The contact page has the same form in its first screen (id="demo").
+    // Go to that one, in place of laying a second copy over it.
+    const own = document.getElementById("demo");
+    const field = own?.querySelector<HTMLElement>("form input:not([tabindex='-1']), form select");
+    if (own && field) {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      own.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+      field.focus({ preventScroll: true });
+      return;
+    }
+
     setDemo({ open: true, source, mounted: true });
   }, []);
   const closeDemo = useCallback(() => setDemo((d) => ({ ...d, open: false })), []);

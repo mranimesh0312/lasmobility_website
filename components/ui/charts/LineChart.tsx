@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import s from "./charts.module.css";
 
 export interface LinePoint {
@@ -83,19 +83,27 @@ export default function LineChart({
   className,
 }: LineChartProps) {
   const boxRef = useRef<HTMLDivElement>(null);
-  const [w, setW] = useState(680);
+  /* The box's height is set in CSS (charts.module.css), so the space is held
+     before any script runs. The drawing waits for the first measurement:
+     drawn at a guessed width, its text would be scaled down on a phone for a
+     moment and the box would change height. */
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const [own, setOwn] = useState<number | null>(null);
 
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setW(Math.max(280, Math.round(e.contentRect.width))));
+    const ro = new ResizeObserver(([e]) => {
+      const next = { w: Math.max(280, Math.round(e.contentRect.width)), h: Math.round(e.contentRect.height) };
+      setSize((cur) => (cur && cur.w === next.w && cur.h === next.h ? cur : next));
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
   const main = series[0].points;
-  const h = w < 480 ? Math.min(height, 250) : height;
+  const w = size?.w ?? 680;
+  const h = size?.h || height;
   const L = 48;
   const R = w - 14;
   const T = events.length ? 46 : 26;
@@ -162,7 +170,7 @@ export default function LineChart({
   const tableRows = main.filter((_, i) => i % tableEvery === 0 || i === main.length - 1);
 
   return (
-    <figure className={[s.figure, className ?? ""].join(" ")}>
+    <figure className={[s.figure, s.sized, className ?? ""].join(" ")} style={{ "--chart-h": `${height}px` } as CSSProperties}>
       <figcaption className={s.caption}>
         <span className={s.title}>{title}</span>
         {note ? <span className="tag">{note}</span> : null}
@@ -182,7 +190,6 @@ export default function LineChart({
       <div
         ref={boxRef}
         className={s.plot}
-        style={{ height: h }}
         tabIndex={0}
         role="group"
         aria-label={`${title}. Use the left and right arrow keys to read values.`}
@@ -192,6 +199,7 @@ export default function LineChart({
         onKeyDown={onKey}
         onBlur={() => setCursor(null)}
       >
+        {size ? (
         <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false">
           {band ? (
             <>
@@ -271,6 +279,7 @@ export default function LineChart({
             </g>
           ) : null}
         </svg>
+        ) : null}
 
         {readout ? (
           <div className={s.tip} style={{ left: tipLeft }}>

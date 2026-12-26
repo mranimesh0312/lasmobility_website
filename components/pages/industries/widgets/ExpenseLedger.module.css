@@ -1,0 +1,16 @@
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding-top: var(--s-4);
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.total span:last-child {
+  font-size: var(--step-h3);
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.012em;
+}

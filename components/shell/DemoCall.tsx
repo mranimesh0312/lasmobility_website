@@ -1,4 +1,5 @@
 import { COMPANY } from "@/data/company";
+import { NEXT_STEPS } from "@/data/demoSteps";
 import DemoForm from "./DemoForm";
 import s from "./DemoCall.module.css";
 
@@ -7,6 +8,10 @@ interface DemoCallProps {
   text?: string;
   /** Page name for the request email. */
   source?: string;
+  /** Heading on the form card. */
+  cardTitle?: string;
+  /** Text on the send button. */
+  submitLabel?: string;
 }
 
 /**
@@ -17,6 +22,8 @@ export default function DemoCall({
   title = "See it with your own fleet in mind.",
   text = "Tell us how many vehicles you run. We will show you the product on a call, on the parts that matter to you.",
   source = "page end",
+  cardTitle = "Book a demo",
+  submitLabel,
 }: DemoCallProps) {
   return (
     <section className={`section ${s.call}`} data-tone="teal" aria-labelledby="demo-call-title">
@@ -27,15 +34,11 @@ export default function DemoCall({
 
           <h3 className={s.nextTitle}>What happens next</h3>
           <ol className={s.next}>
-            <li>
-              <strong>We reply within one business day.</strong> By phone or email, whichever you prefer.
-            </li>
-            <li>
-              <strong>We ask about your fleet.</strong> Vehicle types, where they run, and what you want to fix first.
-            </li>
-            <li>
-              <strong>We show you the product live.</strong> A call with a screen share, not a slide deck.
-            </li>
+            {NEXT_STEPS.map((step) => (
+              <li key={step.title}>
+                <strong>{step.title}</strong> {step.before}
+              </li>
+            ))}
           </ol>
 
           <p className={s.direct}>
@@ -45,8 +48,8 @@ export default function DemoCall({
         </div>
 
         <div className={s.card} data-tone="white">
-          <h3>Book a demo</h3>
-          <DemoForm source={source} idPrefix="call" />
+          <h3>{cardTitle}</h3>
+          <DemoForm source={source} idPrefix="call" submitLabel={submitLabel} />
         </div>
       </div>
     </section>

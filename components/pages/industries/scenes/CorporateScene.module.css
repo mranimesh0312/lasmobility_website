@@ -1,0 +1,141 @@
+/* Corporate mobility: one bus across 24 hours, drawn as a dial. */
+
+.scene {
+  --unit: 0.46px;
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  max-width: 36rem;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  color: var(--fg-soft);
+}
+
+/* ---------- The dial ---------- */
+
+.dial {
+  position: relative;
+  width: min(100%, 27rem);
+  aspect-ratio: 1;
+}
+
+.dial > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.base {
+  fill: none;
+  stroke: var(--bg-up-2);
+  stroke-width: 22;
+}
+
+.tick {
+  stroke: var(--fg-low);
+  stroke-width: 2;
+}
+
+.hour {
+  fill: var(--fg-soft);
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.span {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 22;
+}
+
+/* The wait is amber and broken, so it does not rest on colour alone. */
+.span[data-kind="idle"] {
+  stroke: var(--warn);
+  stroke-dasharray: 3 3;
+}
+
+.centre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: var(--s-3);
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.total {
+  display: grid;
+  line-height: 1.3;
+  color: var(--fg-soft);
+}
+
+.total span:first-child {
+  font-size: var(--step-h3);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  color: var(--fg-strong);
+}
+
+/* ---------- The same day in words ---------- */
+
+.legend {
+  display: grid;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.legend li {
+  display: grid;
+  grid-template-columns: auto 7.75rem minmax(0, 1fr);
+  gap: var(--s-1) var(--s-3);
+  align-items: baseline;
+  padding-block: 0.625rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.swatch {
+  align-self: center;
+  width: 0.625rem;
+  height: 1.125rem;
+  background: var(--accent);
+}
+
+.legend li[data-kind="idle"] .swatch {
+  background: repeating-linear-gradient(var(--warn) 0 3px, transparent 3px 6px);
+}
+
+.times {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.what {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+@media (max-width: 29.99em) {
+  .legend li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .what {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 30em) {
+  .scene {
+    --unit: 0.6px;
+  }
+}

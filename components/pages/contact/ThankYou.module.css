@@ -1,0 +1,247 @@
+/* Thank-you page. The confirmation, then the road ahead as a line of stops
+   (the page's one drawing): down the page on a phone, across it on a wide
+   screen. Below: three places to go next. */
+
+.top {
+  padding-block: var(--s-7) var(--section);
+  /* The road into the first stop runs in from the left edge of the screen. */
+  overflow-x: clip;
+}
+
+/* The section takes focus when the page arrives after a request, so a screen
+   reader starts here. It is not a control, so it shows no ring. */
+.top:focus-visible {
+  outline: none;
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-8);
+  align-items: start;
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.urgent {
+  max-width: var(--measure);
+  line-height: 1.6;
+}
+
+.urgent a {
+  color: var(--fg-strong);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- The road ahead ---------- */
+
+.routeTitle {
+  font-size: var(--step-h3);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  margin-bottom: var(--s-6);
+}
+
+.stops {
+  --pin: 1.75rem;
+  /* Room for the stretch of road that led to the first stop. */
+  padding-top: var(--s-5);
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  padding-left: calc(var(--pin) + var(--s-5));
+  padding-bottom: var(--s-6);
+  line-height: 1.5;
+  color: var(--fg-soft);
+}
+
+.stop:last-child {
+  padding-bottom: 0;
+}
+
+.stop strong {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--fg-strong);
+  padding-top: 0.1rem;
+  text-wrap: balance;
+}
+
+.pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--pin);
+  height: var(--pin);
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+/* Still to come: a dashed line to the next stop. */
+.stop::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--pin) / 2 - 1px);
+  top: var(--pin);
+  bottom: 0;
+  border-left: 2px dashed var(--line-strong);
+}
+
+.stop:last-child::before {
+  content: none;
+}
+
+/* Already covered: the stop is filled and the road into it is solid. */
+.stop[data-done] .pin {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.stop[data-done]::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--pin) / 2 - 1px);
+  top: calc(var(--s-5) * -1);
+  height: var(--s-5);
+  border-left: 2px solid var(--accent);
+}
+
+/* ---------- Where to go next ---------- */
+
+.moreGrid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.moreTitle {
+  font-size: var(--step-h3);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+.links {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.15rem var(--s-4);
+  min-height: 4.5rem;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.linkName {
+  grid-column: 1;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  color: var(--fg-strong);
+}
+
+.linkLine {
+  grid-column: 1;
+  color: var(--fg-soft);
+  line-height: 1.4;
+}
+
+.linkArrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--accent);
+  transition: transform var(--fast) var(--ease);
+}
+
+.link:hover .linkName {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover .linkArrow {
+  transform: translateX(4px);
+}
+
+.direct {
+  margin-top: var(--s-5);
+  color: var(--fg-soft);
+}
+
+.direct a {
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+
+@media (min-width: 48em) {
+  .link {
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    gap: var(--s-5);
+  }
+
+  .linkLine {
+    grid-column: 2;
+  }
+
+  .linkArrow {
+    grid-column: 3;
+    grid-row: auto;
+  }
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-top: var(--s-8);
+  }
+
+  /* The road turns to run across the page: four stops, left to right. */
+  .stops {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: 0;
+  }
+
+  .stop {
+    align-content: start;
+    padding: calc(var(--pin) + var(--s-5)) var(--s-6) 0 0;
+  }
+
+  .stop::before {
+    left: var(--pin);
+    right: 0;
+    top: calc(var(--pin) / 2 - 1px);
+    bottom: auto;
+    border-left: 0;
+    border-top: 2px dashed var(--line-strong);
+  }
+
+  .stop[data-done]::after {
+    left: -100vw;
+    right: 100%;
+    top: calc(var(--pin) / 2 - 1px);
+    height: 0;
+    border-left: 0;
+    border-top: 2px solid var(--accent);
+  }
+
+  .moreGrid {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: var(--s-8);
+  }
+}

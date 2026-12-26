@@ -1,0 +1,42 @@
+/* Top of an inner page. The header is solid on these pages, so the text starts
+   a comfortable step below it. */
+
+.head {
+  padding-block: var(--s-7) var(--s-8);
+}
+
+.head[data-tight] {
+  padding-bottom: var(--s-6);
+}
+
+.inner {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+}
+
+.title {
+  max-width: 22ch;
+}
+
+.lead {
+  max-width: var(--measure);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  margin-top: var(--s-3);
+}
+
+@media (min-width: 64em) {
+  .head {
+    padding-block: var(--s-8) var(--s-9);
+  }
+
+  .head[data-tight] {
+    padding-bottom: var(--s-7);
+  }
+}
