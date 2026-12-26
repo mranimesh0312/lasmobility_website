@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import RoadLine from "@/components/art/RoadLine";
 import Vehicle from "@/components/art/Vehicle";
 import Logo from "@/components/brand/Logo";
@@ -86,6 +87,10 @@ const SPEED = [0, 22, 41, 48, 52, 61, 58, 72, 86, 79, 64, 55, 47, 38, 0, 0, 31, 
 const PLAN = [0, 30, 45, 50, 55, 60, 60, 60, 60, 60, 60, 55, 50, 40, 0, 0, 35, 50, 55, 60, 45, 20, 0].map((y, i) => ({ x: i * 4, y }));
 
 export default function SystemPreview() {
+  // A working sheet for whoever builds the site. It is made on a developer's
+  // machine and on preview deployments, and answers "not found" on the live site.
+  if (process.env.VERCEL_ENV === "production") notFound();
+
   return (
     <>
       <section className="section-tight" data-tone="night">

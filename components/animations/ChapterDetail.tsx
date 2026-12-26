@@ -92,7 +92,7 @@ function Road() {
           <dt>
             <ShieldCheck size={12} /> Driver score
           </dt>
-          <dd>92 / 100</dd>
+          <dd>0.8 / 100 km</dd>
         </div>
       </dl>
       <svg className={styles.spark} viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
@@ -187,7 +187,7 @@ function Twin() {
     { icon: Fingerprint, label: "Driver ID" },
     { icon: Gauge, label: "Tyre pressure" },
     { icon: Thermometer, label: "Cargo temp" },
-    { icon: DoorOpen, label: "Door sensor" },
+    { icon: DoorOpen, label: "Door status" },
   ];
   return (
     <div className={styles.card}>

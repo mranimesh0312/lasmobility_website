@@ -1164,7 +1164,9 @@ $stage-max: 660px;
     top: var(--site-header-h, 69px);
     display: flex;
     flex-direction: column;
-    height: calc(100svh - var(--site-header-h, 69px));
+    // --site-bar-h: a bar fixed to the foot of the screen (the new site's
+    // phone bar); the pinned screen stops above it. Unset on the old site: 0.
+    height: calc(100svh - var(--site-header-h, 69px) - var(--site-bar-h, 0px));
     padding: $spacing-2 0 $spacing-4;
   }
 

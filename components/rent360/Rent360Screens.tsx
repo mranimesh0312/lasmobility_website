@@ -342,8 +342,8 @@ const SCREENS: Record<ScreenId, ScreenDef> = {
         <p className={s.alert}>
           <Info size={15} aria-hidden="true" />
           <span>
-            <b>Unauthorised movement</b>
-            <small>Outside permitted hours</small>
+            <b>Geofence exit</b>
+            <small>Left the permitted zone</small>
           </span>
           <time>06:42</time>
         </p>
@@ -411,7 +411,7 @@ const SCREENS: Record<ScreenId, ScreenDef> = {
           Balance due <b>AED 220.15</b>
         </p>
         <Row k="Security deposit · AED 1,000" v="Held" tone="strong" />
-        <p className={s.cta}>Collect AED 220.15</p>
+        <p className={s.cta}>Record payment · AED 220.15</p>
         <p className={s.actions}>
           <span>Print</span>
           <span>Download</span>

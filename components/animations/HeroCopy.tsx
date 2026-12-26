@@ -42,16 +42,15 @@ export default function HeroCopy({ experienceLink = false }: { experienceLink?: 
 
   return (
     <div ref={root} style={{ display: "contents" }}>
-      <p className={`${styles.badge} ${styles.introRise}`} style={at(0)}>AI-powered fleet intelligence</p>
       <h1 className={`${styles.heroTitle} ${styles.introMask}`}>
-        Your fleet, <span className={styles.accent}>live</span> on one screen.
+        Your fleet, live on one screen.
       </h1>
       <p className={`${styles.heroBody} ${styles.introRise}`} style={at(0.3)}>
-        Track every vehicle in real time, coach drivers, control fuel and maintenance costs, and act on AI insights from one command platform.
+        One tracked vehicle, the readings its tracker sends, and the screens your team reads them on. Scroll to follow it.
       </p>
       <div className={`${styles.ctaRow} ${styles.introRise}`} style={at(0.42)}>
         <Link href="/contact" className={styles.ctaPrimary}>
-          <CalendarCheck size={16} /> Book a free demo
+          <CalendarCheck size={16} /> Book a demo
         </Link>
         {experienceLink ? (
           <Link href="/experience" className={styles.ctaGhost} onPointerEnter={warmExperience} onFocus={warmExperience} onTouchStart={warmExperience}>
@@ -59,16 +58,10 @@ export default function HeroCopy({ experienceLink = false }: { experienceLink?: 
           </Link>
         ) : (
           <Link href="/features" className={styles.ctaGhost}>
-            Explore platform <ArrowRight size={16} />
+            See the features <ArrowRight size={16} />
           </Link>
         )}
       </div>
-      <ul className={`${styles.proof} ${styles.introRise}`} style={at(0.54)}>
-        <li>Live GPS tracking</li>
-        <li>Remote immobilize</li>
-        <li>Fuel &amp; cold-chain sensors</li>
-        <li>Web &amp; mobile</li>
-      </ul>
     </div>
   );
 }

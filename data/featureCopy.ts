@@ -34,7 +34,7 @@ export const FEATURE_COPY: Record<string, { summary: string; points: string[] }>
   },
   immobilization: {
     summary: "Remote mobilize and immobilize, sent to the device and tracked to acknowledgement.",
-    points: ["Command status tracking", "Blocked while the device is offline", "Role-based permission"],
+    points: ["Command status tracking", "Refused while the vehicle is moving", "Role-based permission"],
   },
   fuel: {
     summary: "Fuel level over time with refuel and drain events, efficiency analytics and reports.",

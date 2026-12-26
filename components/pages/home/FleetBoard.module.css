@@ -121,3 +121,9 @@
     align-items: end;
   }
 }
+
+/* The copy sits in a plain frame, with no mock browser bar: its three
+   coloured dots were decoration, and the address it printed does not exist. */
+.legacy [class*="Replica_chrome"] {
+  display: none;
+}

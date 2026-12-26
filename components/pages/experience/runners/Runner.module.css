@@ -1,0 +1,95 @@
+/* The few things the new site changes inside the old tours. Each rule finds
+   an old element by what it is (a link to a missing section, the numbered
+   list of steps), so the old files stay as they were. The tours' own styles
+   already use this kind of selector ([class*="flash"]). */
+
+/* ---------- Platform story ---------- */
+
+/* The last panel's second button links to "#platform", a section of the old
+   home page. This page never had it, so the link went nowhere. Left out. */
+.platform a[href="#platform"] {
+  display: none;
+}
+
+/* The screens chapter lists the four product screens and marks the one on
+   the laptop as the page scrolls. The names and the mark stay; the 01 to 04
+   count in front of them goes. */
+.platform ol[class*="screenList"] > li::before {
+  content: none;
+}
+
+/* Where the story shows the product screens as pictures (phones, tablets,
+   reduced motion), each sits under a small title bar that printed an address,
+   "app.lasmobility.com". That address does not exist. The screen's name
+   beside it stays. */
+.platform [class*="Replica_embedPath"] {
+  display: none;
+}
+
+/* The label above each chapter was set in small spaced capitals. The new
+   site writes labels in ordinary letters, at a size that can be read. */
+.platform p[class*="_eyebrow"],
+.platform p[class*="_kicker"] {
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Rental journey ---------- */
+
+/* Phones and tablets: the strip of numbered steps above the scene. It
+   counted the steps and slid sideways by itself as the page scrolled. The
+   scene and the step's own words stay. */
+@media (max-width: 991px) {
+  .rental ol[class*="rail"] {
+    display: none;
+  }
+
+  /* The room that was kept above the strip. */
+  .rental div[class*="journeyPin"] {
+    padding-top: 0;
+  }
+}
+
+/* Desktop: the list of steps stays as a way to jump to one. Its progress
+   line, its dots and the 01 to 12 numbers go. */
+@media (min-width: 992px) {
+  .rental ol[class*="rail"]::before,
+  .rental ol[class*="rail"]::after,
+  .rental ol[class*="rail"] > li::before {
+    content: none;
+  }
+
+  .rental ol[class*="rail"] span[class*="railNo"] {
+    display: none;
+  }
+
+  .rental ol[class*="rail"] > li[data-state] > button {
+    padding-left: 0;
+  }
+}
+
+/* Above each step's title: "08 / 12  Live GPS tracking". The count goes, the
+   step's name stays, in ordinary letters like the new site's other labels. */
+.rental p[class*="stepNo"] {
+  font-size: 0;
+}
+
+.rental p[class*="stepNo"] > b {
+  display: none;
+}
+
+.rental p[class*="stepNo"] > i {
+  margin-left: 0;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The old journey sat in a section with room above and below it. Here the
+   heading above it is the new site's, so only the room below is kept. */
+.journey {
+  padding-bottom: 4rem;
+}

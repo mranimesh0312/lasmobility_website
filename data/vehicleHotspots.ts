@@ -58,7 +58,7 @@ export const COMPONENTS: Record<ComponentId, ComponentInfo> = {
   immobilizer: {
     id: "immobilizer",
     label: "Immobilizer relay",
-    summary: "Remote mobilize / immobilize commands, queued and acknowledged by the device. Blocked while the device is offline.",
+    summary: "Remote mobilize / immobilize commands, queued and acknowledged by the device. Refused while the vehicle is moving with the ignition on.",
     readings: [
       { label: "Engine", value: "Mobilized" },
       { label: "Command", value: "Acknowledged" },
