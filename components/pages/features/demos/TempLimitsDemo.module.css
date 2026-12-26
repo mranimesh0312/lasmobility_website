@@ -1,0 +1,773 @@
+/* One run, drawn as a recorder strip: a wide trace with the allowed band
+   behind it, and under it the same run as a ribbon with its minutes counted.
+
+   Phones and tablets: the probe, the trace and its counts, then the two
+   limits, so a thumb on a slider does not cover what it changes. Wide
+   screens: the limits sit above the trace, where a pointer reaches them
+   first. The order in the page is the same in both: probe, limits, trace. */
+
+.demo {
+  --pad: var(--s-4);
+  /* How tall the trace is drawn. The sliders read it too, see "Tabbed to". */
+  --plot-h: clamp(11.5rem, 30vw, 19rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  padding: var(--s-4) var(--pad) var(--s-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+}
+
+.who {
+  order: 1;
+}
+
+.picker {
+  order: 2;
+}
+
+.chart {
+  order: 3;
+}
+
+.limits {
+  order: 4;
+}
+
+.note {
+  order: 5;
+}
+
+/* ---------- The truck ---------- */
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+/* The box from the side, rear at the left, with a dot where each probe sits. */
+.box {
+  position: relative;
+  flex: none;
+  width: 5rem;
+  line-height: 0;
+}
+
+.dot {
+  position: absolute;
+  top: 44%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--night);
+  opacity: 0.3;
+  transform: translate(-50%, -50%);
+}
+
+.dot[data-on] {
+  background: var(--deep-teal);
+  box-shadow:
+    0 0 0 2px var(--white),
+    0 0 0 3.5px var(--deep-teal);
+  opacity: 1;
+}
+
+.what {
+  min-width: 0;
+}
+
+.title {
+  font-size: 1.125rem;
+  letter-spacing: -0.006em;
+}
+
+/* A number plate is never broken over two lines. */
+.plate {
+  white-space: nowrap;
+}
+
+.sub {
+  margin-top: 0.15rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--fg-soft);
+}
+
+/* ---------- Which probe ---------- */
+
+.picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.pick {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+/* A real radio button, out of sight in the middle of its label. Reached by
+   Tab, it is scrolled clear of the sticky header and of the bar at the foot
+   of a phone screen; being a dot in the middle of a label, it asks for half
+   a label more than a button would. */
+.radio {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  scroll-margin-block: 7rem;
+}
+
+.pickBody {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 3.5rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  line-height: 1.25;
+  transition:
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.pick:hover .pickBody {
+  border-color: var(--fg-strong);
+}
+
+.radio:checked + .pickBody {
+  border-color: var(--fg-strong);
+  background: var(--bg);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.radio:focus-visible + .pickBody {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.pickName {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.pickWhere {
+  font-size: 0.875rem;
+  color: var(--fg-soft);
+}
+
+/* A probe that has something to show for itself: red if it left its limits,
+   amber if it only went silent. */
+.mark {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.mark[data-kind="crit"] {
+  background: var(--crit);
+}
+
+.mark[data-kind="warn"] {
+  background: var(--warn);
+}
+
+/* ---------- The two limits ---------- */
+
+.limits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-1) var(--s-5);
+  align-items: center;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+
+.limitsFor {
+  color: var(--fg-soft);
+}
+
+.limitsFor strong {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.limit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.limitName {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+/* Wide enough for its longest value, so the number changing moves nothing. */
+.limitValue {
+  min-width: 4.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--fg-strong);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* A thin track under a 44 px hit area. The teal part is the allowed side:
+   under the maximum, over the minimum. */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  height: var(--tap);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  /* Tabbed to on a phone, it must clear the header and the fixed bar. */
+  scroll-margin-block: 5.5rem;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--accent) calc(0.75rem + (100% - 1.5rem) * var(--p, 0)),
+    var(--line-strong) 0
+  );
+}
+
+.range[data-end="min"]::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--line-strong) calc(0.75rem + (100% - 1.5rem) * var(--p, 0)),
+    var(--accent) 0
+  );
+}
+
+.range::-moz-range-track {
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.range::-moz-range-progress {
+  height: 2px;
+  background: var(--accent);
+}
+
+.range[data-end="min"]::-moz-range-track {
+  background: var(--accent);
+}
+
+.range[data-end="min"]::-moz-range-progress {
+  background: var(--line-strong);
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: calc(1px - 0.75rem);
+  border: 0;
+  border-radius: 50%;
+  background: var(--fg-strong);
+  box-shadow: 0 0 0 3px var(--bg-up);
+}
+
+.range::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fg-strong);
+  box-shadow: 0 0 0 3px var(--bg-up);
+}
+
+/* Two classes: this has to win over the shared button's own rules. */
+.limits .reset {
+  justify-self: start;
+  white-space: nowrap;
+  scroll-margin-block: 5.5rem;
+}
+
+/* ---------- The trace ---------- */
+
+.chart {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: var(--s-2);
+  min-width: 0;
+}
+
+.axis {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 0.875rem;
+  line-height: 1;
+  color: var(--fg-soft);
+}
+
+.axisMark,
+.unit {
+  position: absolute;
+  right: 0;
+}
+
+.axisMark {
+  transform: translateY(-50%);
+}
+
+.unit {
+  top: 0;
+}
+
+.plot {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  height: var(--plot-h);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* The drawing is stretched to the plot; its lines keep their weight. */
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.plot svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.rule {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+/* The allowed band: a wash between two solid lines. */
+.band {
+  fill: var(--accent);
+  opacity: 0.16;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+/* The limit whose slider is in use. */
+.edge[data-held] {
+  stroke-width: 4;
+}
+
+.trace {
+  fill: none;
+  stroke: var(--fg-strong);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Outside the limits: the trace turns red and the space between it and the limit is filled. */
+.out {
+  fill: none;
+  stroke: var(--crit);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.wedge {
+  fill: var(--crit);
+  opacity: 0.3;
+}
+
+/* Where the probe sent nothing: no line, hatching, and the words. */
+.gap {
+  position: absolute;
+  top: 1.9rem;
+  bottom: 0;
+  border-inline: 1px dashed var(--warn);
+}
+
+.gap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, var(--warn) 0 1.5px, transparent 1.5px 7px);
+  opacity: 0.45;
+}
+
+.gapName,
+.limitTag {
+  position: absolute;
+  padding: 0.1rem 0.35rem;
+  border-radius: 2px;
+  background: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* The name stands on top of its block, and may be wider than it. */
+.gapName {
+  top: -1.55rem;
+  left: 50%;
+  color: var(--warn);
+  transform: translateX(-50%);
+}
+
+/* Each limit is named on its own line: the maximum above it, the minimum under it. */
+.limitTag {
+  left: 0.4rem;
+  color: var(--fg-strong);
+}
+
+.limitTag[data-held] {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.tagValue {
+  display: none;
+}
+
+.limitTag[data-end="max"] {
+  transform: translateY(calc(-100% - 0.3rem));
+}
+
+.limitTag[data-end="min"] {
+  transform: translateY(0.3rem);
+}
+
+/* ---------- The run as a ribbon ---------- */
+
+.ribbon {
+  position: relative;
+  grid-column: 2;
+  height: 0.75rem;
+  margin-top: var(--s-2);
+}
+
+.ribbon span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+/* In range is a thin line. Time above the maximum stands up from it, time
+   below the minimum hangs under it, and time without data fills the height:
+   told apart by shape as well as by colour. */
+.ribbon [data-kind="ok"] {
+  top: 0.25rem;
+  bottom: 0.25rem;
+  background: var(--accent);
+}
+
+.ribbon [data-kind="above"] {
+  bottom: 0.25rem;
+  background: var(--crit);
+}
+
+.ribbon [data-kind="below"] {
+  top: 0.25rem;
+  background: var(--crit);
+}
+
+.ribbon [data-kind="none"] {
+  background: repeating-linear-gradient(135deg, var(--warn) 0 1.5px, transparent 1.5px 5px);
+  box-shadow: inset 0 0 0 1px var(--warn);
+}
+
+.hours {
+  position: relative;
+  grid-column: 2;
+  height: 1.25rem;
+  margin-top: var(--s-1);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--fg-soft);
+}
+
+.hours span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.hours span:first-child {
+  transform: none;
+}
+
+.hours span:last-child {
+  transform: translateX(-100%);
+}
+
+/* ---------- The minutes, counted ---------- */
+
+.counts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3) var(--s-4);
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+
+.count {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.count dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+.count dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.count[data-kind="above"][data-some] dd,
+.count[data-kind="below"][data-some] dd {
+  color: var(--crit);
+}
+
+.count[data-kind="none"][data-some] dd {
+  color: var(--warn);
+}
+
+/* The same marks as on the ribbon. */
+.key {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.count[data-kind="ok"] .key {
+  height: 0.25rem;
+  background: var(--accent);
+}
+
+.count[data-kind="above"] .key,
+.count[data-kind="below"] .key {
+  background: var(--crit);
+}
+
+/* Pointing up for above the maximum, down for below the minimum. */
+.count[data-kind="above"] .key {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.count[data-kind="below"] .key {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.count[data-kind="none"] .key {
+  background: repeating-linear-gradient(135deg, var(--warn) 0 1.5px, transparent 1.5px 5px);
+  box-shadow: inset 0 0 0 1px var(--warn);
+}
+
+.note {
+  max-width: 44rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--fg-soft);
+}
+
+/* ---------- Small phones: every second hour is named ---------- */
+
+@media (max-width: 33.99em) {
+  .hours span:nth-child(even) {
+    display: none;
+  }
+}
+
+/* ---------- Larger phones: the limits side by side, the counts in one row ---------- */
+
+@media (min-width: 34em) {
+  .limits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .limitsFor,
+  .limits .reset {
+    grid-column: 1 / -1;
+  }
+
+  .counts {
+    grid-column: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tagValue {
+    display: inline;
+  }
+}
+
+/* ---------- Tablets and up: more room around everything ---------- */
+
+@media (min-width: 48em) {
+  .demo {
+    --pad: var(--s-5);
+    padding-top: var(--s-5);
+  }
+
+  .box {
+    width: 8rem;
+  }
+}
+
+/* ---------- Wide screens: the truck and its probes on one line, and the
+   limits in one line above the trace ---------- */
+
+@media (min-width: 64em) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    gap: var(--s-4) var(--s-5);
+  }
+
+  .who {
+    grid-column: 1;
+  }
+
+  .picker {
+    grid-column: 2;
+  }
+
+  .chart,
+  .limits,
+  .note {
+    grid-column: 1 / -1;
+  }
+
+  /* The two sliders share what the words at either end leave them. */
+  .limits {
+    order: 3;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+    padding-top: var(--s-4);
+  }
+
+  .limit {
+    max-width: 28rem;
+  }
+
+  .chart {
+    order: 4;
+  }
+
+  .limitsFor,
+  .limits .reset {
+    grid-column: auto;
+  }
+
+  .limits .reset {
+    justify-self: end;
+  }
+}
+
+/* ---------- Widest: each limit on one line, its name, its track, its value ---------- */
+
+@media (min-width: 80em) {
+  .limit {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--s-3);
+  }
+
+  .limitName {
+    grid-column: 1;
+  }
+
+  .range {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .limitValue {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* ---------- Tabbed to: a slider brings the trace into view with it ----------
+   A browser scrolls the control it focuses to the middle of the window. Under
+   the trace, that pushes the trace off the top; above it, on a short window,
+   it leaves the foot of the trace below the edge. So each slider asks for the
+   room up to the top of the trace, or down to its foot, as part of itself.
+
+   Only where the window is tall enough to hold both. In a shorter one the
+   slider alone comes into view, which is what it did before. The lengths are
+   the measured distances from a slider to the trace in each layout. */
+
+@media (max-width: 63.99em) and (min-height: 48em) {
+  .range {
+    scroll-margin-top: calc(var(--plot-h) + 14.5rem);
+    scroll-margin-bottom: 1rem;
+  }
+
+  /* The button that puts the limits back is a row under the sliders. */
+  .limits .reset {
+    scroll-margin-top: calc(var(--plot-h) + 17.75rem);
+    scroll-margin-bottom: 1rem;
+  }
+}
+
+/* One slider under the other: the second is a row further from the trace. */
+@media (max-width: 33.99em) and (min-height: 48em) {
+  .range {
+    scroll-margin-top: calc(var(--plot-h) + 16.5rem);
+  }
+
+  .range[data-end="max"] {
+    scroll-margin-top: calc(var(--plot-h) + 21.25rem);
+  }
+}
+
+/* And the button a row further again, which takes a little more height. */
+@media (max-width: 33.99em) and (min-height: 51em) {
+  .limits .reset {
+    scroll-margin-top: calc(var(--plot-h) + 24.5rem);
+  }
+}
+
+/* Above the trace: room for the slider's own name over it, and the trace under it. */
+@media (min-width: 64em) and (min-height: 35em) {
+  .range,
+  .limits .reset {
+    scroll-margin-top: 3rem;
+    scroll-margin-bottom: calc(var(--plot-h) + 3rem);
+  }
+}

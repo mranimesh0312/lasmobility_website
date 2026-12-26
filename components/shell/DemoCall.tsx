@@ -26,7 +26,7 @@ export default function DemoCall({
   submitLabel,
 }: DemoCallProps) {
   return (
-    <section className={`section ${s.call}`} data-tone="teal" aria-labelledby="demo-call-title">
+    <section className="section" data-tone="teal" aria-labelledby="demo-call-title">
       <div className={`wrap ${s.grid}`}>
         <div className={s.copy}>
           <h2 id="demo-call-title">{title}</h2>

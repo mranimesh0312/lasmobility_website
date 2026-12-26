@@ -1,0 +1,1318 @@
+/* Product screens, drawn in the site's own tokens.
+
+   Every size inside a screen is in em, and the canvas takes its font size from
+   the width of the frame it sits in. So a screen is always whole: it scales to
+   fit, it is never cropped. The labels are the product's own; the data is the
+   example rental in data.ts.
+
+   Hairlines are drawn as inset shadows and outlines, not borders. A 1px border
+   takes room that does not shrink with the screen, and on a phone-sized frame
+   forty of them would push the last row out of it.
+
+   Two ways of showing one screen:
+   fit   the default. The whole screen at the frame's width, 3:2.
+   read  inside the "view larger" dialog on a narrow screen. The same markup
+         flows in one column at a readable size, as the product itself does on
+         a phone. */
+
+.screen {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--mist-soft);
+  color: var(--ink);
+  font-variation-settings: "wdth" 100;
+  font-weight: 400;
+  text-align: left;
+  letter-spacing: 0;
+}
+
+.canvas {
+  --w: 60;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  font-size: 1.5vw; /* browsers without container units */
+  font-size: calc(100cqw / var(--w));
+  line-height: 1.3;
+  /* Letter widths that scale exactly with the size, so a line that fits at
+     one width of the frame fits at every width. */
+  text-rendering: geometricPrecision;
+}
+
+.canvas b,
+.canvas strong {
+  font-weight: 700;
+}
+
+.canvas small {
+  font-size: 0.875em;
+}
+
+/* ---------- Page chrome ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-width: 0;
+  padding: 0.5em 1em;
+  background: var(--white);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.crumb {
+  color: var(--ink-soft);
+}
+
+.crumb::after {
+  content: "/";
+  margin-left: 0.6em;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4em;
+  margin-left: auto;
+}
+
+.page {
+  display: grid;
+  align-content: start;
+  gap: 0.55em;
+  min-height: 0;
+  padding: 0.7em 1em;
+}
+
+.cols {
+  display: grid;
+  align-items: start;
+  gap: 0.55em;
+}
+
+.cols[data-cols="side"] {
+  grid-template-columns: minmax(0, 1fr) 18.5em;
+}
+
+.cols[data-cols="2-1"] {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.stack {
+  display: grid;
+  align-content: start;
+  gap: 0.55em;
+  min-width: 0;
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 0.45em;
+  min-width: 0;
+  padding: 0.6em 0.85em;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: 0.35em;
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8em;
+}
+
+.h {
+  font-weight: 700;
+}
+
+.sub {
+  font-size: 0.875em;
+  color: var(--ink-soft);
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Small parts ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2em 0.7em;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  border-radius: 0.3em;
+  background: var(--white);
+  font-size: 0.875em;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.btn[data-kind="primary"] {
+  background: var(--deep-teal);
+  box-shadow: none;
+  color: var(--white);
+}
+
+.btn[data-kind="dashed"] {
+  justify-self: start;
+  box-shadow: none;
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+
+/* The booking wizard keeps its buttons to the right, as the product does. */
+.actions[data-end] {
+  justify-content: flex-end;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.65em;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  border-radius: 99em;
+  font-size: 0.875em;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.chip[data-s="reserved"] {
+  box-shadow: inset 0 0 0 1px var(--deep-teal);
+  background: var(--mist);
+  color: var(--deep-teal);
+}
+
+.chip[data-s="rent"] {
+  box-shadow: none;
+  background: var(--deep-teal);
+  color: var(--white);
+}
+
+.chip[data-s="returned"] {
+  background: var(--mist);
+  color: var(--ink);
+}
+
+.chip[data-s="ok"] {
+  box-shadow: inset 0 0 0 1px var(--deep-teal);
+  color: var(--deep-teal);
+}
+
+.note {
+  padding: 0.4em 0.7em;
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+  border-radius: 0.3em;
+  background: var(--mist-soft);
+  font-size: 0.875em;
+  color: var(--ink-soft);
+}
+
+.note b {
+  color: var(--ink);
+}
+
+/* The one part of each screen the caption talks about. It comes after the
+   note so that a marked note carries this outline, not its dashed one. */
+.mark {
+  outline: 0.18em solid var(--deep-teal);
+  outline-offset: 0.2em;
+  border-radius: 0.35em;
+}
+
+/* A marked group of plain lines gets a little room inside its outline, and
+   keeps its text in line with the card's heading. */
+.markPad {
+  margin-inline: -0.4em;
+  padding: 0.25em 0.4em;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: minmax(6em, 34%) minmax(0, 1fr);
+  gap: 0.26em 0.7em;
+  font-size: 0.875em;
+}
+
+.kv dt {
+  color: var(--ink-soft);
+}
+
+.kv dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Money rows: a label and an amount. */
+.sum {
+  display: grid;
+  gap: 0.28em;
+  font-size: 0.875em;
+}
+
+.sum p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  color: var(--ink-soft);
+}
+
+.sum p b {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sum p[data-total] {
+  padding-top: 0.4em;
+  box-shadow: inset 0 1px 0 var(--line);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sum p[data-total] b {
+  font-weight: 700;
+}
+
+.sum[data-rule] {
+  padding-bottom: 0.45em;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.table {
+  width: 100%;
+  font-size: 0.875em;
+}
+
+.table th {
+  padding: 0.22em 0.45em;
+  box-shadow: inset 0 -1px 0 var(--line-strong);
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.22em 0.45em;
+  box-shadow: inset 0 -1px 0 var(--line);
+  vertical-align: top;
+}
+
+.table tr:last-child td {
+  box-shadow: none;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table .n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Filter pills, used for the stage switch and the tabs. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.18em 0.75em;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  border-radius: 99em;
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 0.875em;
+  line-height: 1.5;
+}
+
+.filter[data-on] {
+  box-shadow: inset 0 0 0 1px var(--deep-teal);
+  background: var(--mist);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.filter i {
+  padding: 0 0.5em;
+  border-radius: 99em;
+  background: var(--mist-soft);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.filter[data-on] i {
+  background: var(--white);
+}
+
+/* ---------- New booking ---------- */
+
+.wizard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8em;
+  padding: 0.2em 0 0.3em;
+}
+
+.wizard li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.55em;
+  font-size: 0.875em;
+}
+
+.wizard li::before {
+  content: "";
+  grid-row: span 2;
+  width: 1.6em;
+  height: 1.6em;
+  border: 1px solid var(--deep-teal);
+  border-radius: 50%;
+}
+
+.wizard li[data-now]::before {
+  background: var(--deep-teal);
+}
+
+.wizard li[data-done]::after {
+  content: "";
+  position: absolute;
+  left: 0.58em;
+  top: 0.36em;
+  width: 0.4em;
+  height: 0.72em;
+  border: solid var(--deep-teal);
+  border-width: 0 0.14em 0.14em 0;
+  transform: rotate(45deg);
+}
+
+.wizard span {
+  color: var(--ink-soft);
+}
+
+/* ---------- Calendar ---------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 0.9em;
+}
+
+.seg {
+  display: inline-flex;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  border-radius: 0.3em;
+  font-size: 0.875em;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+.seg span {
+  padding: 0.2em 0.7em;
+}
+
+.seg span + span {
+  box-shadow: inset 1px 0 0 var(--line-strong);
+}
+
+.seg span[data-on] {
+  background: var(--deep-teal);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em 0.9em;
+  margin-left: auto;
+  font-size: 0.875em;
+  color: var(--ink-soft);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.legend i {
+  width: 0.8em;
+  height: 0.8em;
+  border: 1px solid var(--deep-teal);
+  border-radius: 0.15em;
+}
+
+.legend i[data-s="quote"] {
+  border: 1px dashed var(--line-strong);
+}
+
+.legend i[data-s="reserved"] {
+  background: var(--mist);
+}
+
+.legend i[data-s="rent"] {
+  background: var(--deep-teal);
+}
+
+.legend i[data-s="overdue"] {
+  border-color: var(--red-ink);
+  background: var(--red-ink);
+}
+
+.legend i[data-s="returned"] {
+  border-color: var(--line-strong);
+  background: var(--mist-soft);
+}
+
+.board {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.calHead,
+.calRow {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr);
+}
+
+.calHead {
+  box-shadow: inset 0 -1px 0 var(--line-strong);
+  font-size: 0.875em;
+  color: var(--ink-soft);
+}
+
+.calHead > span {
+  align-self: center;
+  padding: 0 0.95em;
+  font-weight: 600;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.days span {
+  display: grid;
+  justify-items: center;
+  padding: 0.3em 0;
+  box-shadow: inset 1px 0 0 var(--line);
+}
+
+.days span[data-off] {
+  background: var(--mist-soft);
+}
+
+.days b {
+  font-size: 1.15em;
+  color: var(--ink);
+}
+
+.calRow + .calRow {
+  box-shadow: inset 0 1px 0 var(--line);
+}
+
+.veh {
+  display: grid;
+  align-content: center;
+  padding: 0.38em 0.85em;
+  font-size: 0.875em;
+}
+
+.veh {
+  color: var(--ink-soft);
+}
+
+.veh b {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Day lines and the "now" line are drawn as backgrounds: one element a row,
+   not eight. --now is set on the board, in percent of the week. */
+.track {
+  position: relative;
+  min-height: 3.4em;
+  background-image: linear-gradient(var(--ink), var(--ink)), linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size:
+    0.12em 100%,
+    calc(100% / 7) 100%;
+  background-position:
+    calc(var(--now) * 1%) 0,
+    0 0;
+  background-repeat: no-repeat, repeat-x;
+}
+
+.bk {
+  position: absolute;
+  top: 0.5em;
+  bottom: 0.5em;
+  left: calc(var(--l) * 1%);
+  width: calc(var(--d) * 1%);
+  display: flex;
+  align-items: center;
+  padding: 0 0.5em;
+  overflow: hidden;
+  border: 1px solid var(--deep-teal);
+  border-left-width: 0.3em;
+  border-radius: 0.25em;
+  background: var(--mist);
+  font-size: 0.875em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* A label that does not fit its bar ends in an ellipsis, as in the product. */
+.bk > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bk[data-s="rent"] {
+  background: var(--deep-teal);
+  color: var(--white);
+}
+
+.bk[data-s="quote"] {
+  border: 1px dashed var(--line-strong);
+  background: var(--white);
+  color: var(--ink-soft);
+}
+
+.bk.mark {
+  overflow: visible;
+}
+
+/* ---------- Inspection evidence ---------- */
+
+.insHead {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1em;
+}
+
+.insHead .sub {
+  grid-column: 1;
+}
+
+.insHead .chip {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.h small {
+  margin-left: 0.5em;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.turn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 18.5em;
+  border-radius: 0.3em;
+  background: var(--mist-soft);
+}
+
+.carBox {
+  position: relative;
+  width: 31em;
+}
+
+.car {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.carBody {
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.carGlass {
+  fill: var(--mist);
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.carLine {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.carTyre {
+  fill: var(--ink);
+}
+
+.carRim {
+  fill: var(--mist);
+}
+
+.carGround {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.carScratch {
+  fill: none;
+  stroke: var(--deep-teal);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+/* The numbered mark sits just above the scratch drawn on the front door. */
+.pin {
+  position: absolute;
+  left: 44.5%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  margin: -0.85em 0 0 -0.85em;
+  border-radius: 50%;
+  background: var(--deep-teal);
+  color: var(--white);
+  font-size: 0.875em;
+  font-weight: 700;
+}
+
+.facing {
+  position: absolute;
+  left: 0.9em;
+  bottom: 0.6em;
+  font-size: 0.875em;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.views {
+  display: flex;
+  justify-content: center;
+  gap: 0.4em;
+}
+
+.dmg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em 0.6em;
+  font-size: 0.875em;
+}
+
+.dmg .chip,
+.dmg .btn {
+  font-size: 1em;
+}
+
+.dmg .actions {
+  margin-left: auto;
+}
+
+/* ---------- Booking page ---------- */
+
+.bkHead {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 1.2em;
+}
+
+.bkId {
+  display: grid;
+  gap: 0.3em;
+  min-width: 0;
+}
+
+.bkTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.bkTitle b {
+  font-size: 1.3em;
+  line-height: 1.15;
+}
+
+.bkHead .actions {
+  justify-content: flex-end;
+  max-width: 34em;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55em;
+}
+
+.kpi {
+  display: grid;
+  align-content: start;
+  gap: 0.05em;
+  padding: 0.45em 0.8em;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-left: 0.25em solid var(--mist);
+  border-radius: 0.35em;
+}
+
+.kpi span,
+.kpi small {
+  font-size: 0.875em;
+  color: var(--ink-soft);
+}
+
+.kpi b {
+  font-size: 1.25em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi[data-s="due"] {
+  border-left-color: var(--ink);
+}
+
+.kpi[data-s="clear"] {
+  border-left-color: var(--deep-teal);
+}
+
+.legs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8em;
+}
+
+.legs p {
+  display: grid;
+}
+
+.legs span {
+  font-size: 0.875em;
+  color: var(--ink-soft);
+}
+
+.legs i {
+  width: 1.6em;
+  border-top: 0.12em solid var(--ink-soft);
+}
+
+.tele {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.35em;
+  font-size: 0.875em;
+}
+
+.tele::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.15em;
+  border-radius: 50%;
+  background: var(--deep-teal);
+}
+
+.rowItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  font-size: 0.875em;
+}
+
+.rowItem p {
+  display: grid;
+}
+
+.rowItem p + p {
+  justify-items: end;
+}
+
+.rowItem small {
+  font-size: 1em;
+  color: var(--ink-soft);
+}
+
+.timeline {
+  display: grid;
+  gap: 0.4em;
+  font-size: 0.875em;
+}
+
+.timeline li {
+  display: grid;
+  padding-left: 1.1em;
+  border-left: 0.14em solid var(--mist);
+}
+
+.timeline li:first-child {
+  border-left-color: var(--deep-teal);
+}
+
+.timeline small {
+  font-size: 1em;
+  color: var(--ink-soft);
+}
+
+/* ---------- Drawers ---------- */
+
+.mask {
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+  opacity: 0.5;
+}
+
+.drawer {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 31em;
+  background: var(--white);
+}
+
+.drawer[data-wide] {
+  width: 34em;
+}
+
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.6em 1.1em;
+  box-shadow: inset 0 -1px 0 var(--line);
+  font-weight: 700;
+}
+
+.drawerHead i {
+  position: relative;
+  width: 0.9em;
+  height: 0.9em;
+}
+
+.drawerHead i::before,
+.drawerHead i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.05em;
+  height: 1em;
+  border-left: 0.1em solid var(--ink-soft);
+  transform: rotate(45deg);
+}
+
+.drawerHead i::after {
+  transform: rotate(-45deg);
+}
+
+.drawerBody {
+  display: grid;
+  align-content: start;
+  gap: 0.5em;
+  min-height: 0;
+  padding: 0.7em 1.1em;
+  overflow: hidden;
+}
+
+/* A form shown part-way down carries the mark of its scroll bar. */
+.drawerBody[data-scrolled] {
+  position: relative;
+}
+
+.drawerBody[data-scrolled]::after {
+  content: "";
+  position: absolute;
+  right: 0.25em;
+  bottom: 0.4em;
+  width: 0.3em;
+  height: 46%;
+  border-radius: 99em;
+  background: var(--line-strong);
+  opacity: 0.5;
+}
+
+.drawerFoot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5em;
+  padding: 0.55em 1.1em;
+  box-shadow: inset 0 1px 0 var(--line);
+}
+
+/* The product sets these section titles in capitals. */
+.secTitle {
+  margin-top: 0.25em;
+  font-size: 0.875em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4em 0.8em;
+}
+
+.span2 {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.15em;
+  font-size: 0.875em;
+}
+
+.field > span {
+  color: var(--ink-soft);
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  min-height: 1.95em;
+  padding: 0.15em 0.65em;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  border-radius: 0.3em;
+  background: var(--white);
+  font-weight: 600;
+}
+
+.input[data-select]::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: auto;
+  border: solid var(--ink-soft);
+  border-width: 0 0.12em 0.12em 0;
+  transform: translateY(-0.1em) rotate(45deg);
+}
+
+.slider {
+  position: relative;
+  height: 0.35em;
+  margin: 0.8em 0.5em 0.75em;
+  border-radius: 99em;
+  background: var(--mist);
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--v) * 1%);
+  border-radius: inherit;
+  background: var(--deep-teal);
+}
+
+.slider::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--v) * 1%);
+  top: 50%;
+  width: 1em;
+  height: 1em;
+  margin: -0.5em 0 0 -0.5em;
+  border: 0.16em solid var(--deep-teal);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.3em;
+  font-size: 0.875em;
+}
+
+.check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.check::before {
+  content: "";
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.2em;
+}
+
+.check[data-on]::before {
+  border-color: var(--deep-teal);
+  background: var(--deep-teal);
+}
+
+.check[data-on]::after {
+  content: "";
+  position: absolute;
+  left: 0.34em;
+  top: 50%;
+  width: 0.3em;
+  height: 0.56em;
+  margin-top: -0.36em;
+  border: solid var(--white);
+  border-width: 0 0.13em 0.13em 0;
+  transform: rotate(45deg);
+}
+
+.terms {
+  font-size: 0.875em;
+}
+
+.dmgRow {
+  display: grid;
+  grid-template-columns: 9em 7em minmax(0, 1fr);
+  gap: 0.5em;
+  font-size: 0.875em;
+}
+
+.preview {
+  padding: 0.55em 0.8em;
+}
+
+/* ---------- Read mode ---------- */
+
+/* The "view larger" dialog hosts a screen in this box. Where the box is narrow
+   the screen stops scaling and flows in one column instead. Both the name and
+   the query live in this file on purpose, so they always match. */
+.host {
+  container: rent360host / inline-size;
+}
+
+@container rent360host (max-width: 43.99em) {
+  .screen {
+    aspect-ratio: auto;
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .canvas {
+    display: block;
+    height: auto;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .bar,
+  .acts {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .acts {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .page {
+    padding: 0.75em;
+    gap: 0.75em;
+  }
+
+  .cols[data-cols],
+  .form,
+  .dmgRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kpis,
+  .wizard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bkHead,
+  .insHead {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.6em;
+  }
+
+  .insHead .chip {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+
+  .bkHead .actions {
+    justify-content: flex-start;
+    max-width: none;
+  }
+
+  .legend {
+    margin-left: 0;
+  }
+
+  .legs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4em;
+  }
+
+  .legs i {
+    display: none;
+  }
+
+  .turn {
+    height: 11em;
+  }
+
+  .carBox {
+    width: min(16em, 86%);
+  }
+
+  .calHead,
+  .calRow {
+    grid-template-columns: 6.6em minmax(0, 1fr);
+  }
+
+  .calHead > span,
+  .veh {
+    padding-inline: 0.6em;
+  }
+
+  .veh b {
+    white-space: normal;
+  }
+
+  .days span {
+    font-size: 0.875rem;
+  }
+
+  .days b {
+    font-size: 1em;
+  }
+
+  /* A ledger row becomes a small block: the description, then each figure
+     with its column name. */
+  .table,
+  .table tbody,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.15em 1em;
+    padding: 0.55em 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table tr:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .table td,
+  .table td:first-child,
+  .table td:last-child {
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .table td:first-child {
+    grid-column: 1 / -1;
+    font-weight: 700;
+  }
+
+  .table td[data-l]::before {
+    content: attr(data-l) ": ";
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+
+  .table .n {
+    text-align: left;
+    white-space: normal;
+  }
+
+  /* A drawer is shown on its own: the page under it is the booking page. */
+  .under,
+  .mask {
+    display: none;
+  }
+
+  .drawer,
+  .drawer[data-wide] {
+    position: static;
+    display: block;
+    width: auto;
+  }
+
+  .drawerBody {
+    gap: 0.7em;
+    overflow: visible;
+  }
+
+  /* Nothing in the readable column is smaller than 14px. */
+  .chip {
+    font-size: 0.875rem;
+  }
+
+  /* The dialog has its own scroll bar here; the drawn one would only confuse. */
+  .drawerBody[data-scrolled]::after {
+    display: none;
+  }
+}

@@ -1,0 +1,79 @@
+/* "Rental and tracking together": a heading beside four ruled rows. */
+
+.grid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.copy {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+}
+
+.rows {
+  border-top: 1px solid var(--line-strong);
+}
+
+.row {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.row h3 {
+  font-size: 1.25rem;
+}
+
+.row p {
+  max-width: var(--measure);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 64em) {
+  .grid {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--s-6);
+    align-items: start;
+  }
+
+  /* The row's heading runs the full width, so the link beside the text never
+     forces it onto two lines. */
+  .row h3 {
+    grid-column: 1 / -1;
+  }
+
+  .row p {
+    grid-column: 1;
+  }
+
+  .link {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
+}

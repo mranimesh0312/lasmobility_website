@@ -34,7 +34,7 @@ export default function MobileBar() {
           <span className="visually-hidden">Ask a question</span>
         </button>
       </div>
-      <button type="button" className={`${s.corner} no-print`} onClick={openChat}>
+      <button type="button" className={`${s.corner} no-print`} onClick={openChat} title="Ask a question">
         <Icon name="chat" size={20} />
         <span className={s.cornerLabel}>Ask a question</span>
       </button>

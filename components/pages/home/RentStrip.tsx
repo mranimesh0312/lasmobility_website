@@ -1,12 +1,17 @@
 import Button from "@/components/ui/Button";
 import s from "./RentStrip.module.css";
 
-/** One example rental. Every step is a record Rent360 keeps (V2-PLAN.md, section 5). */
+/**
+ * One example rental. Every step is a record Rent360 keeps (V2-PLAN.md,
+ * section 5), in the order the product keeps them: the check-out inspection
+ * comes before the handover, and the agreement is issued at the handover.
+ * The times match the rental followed on /rent360.
+ */
 const LEDGER = [
-  { when: "Mon 09:10", step: "Quotation", kept: "Vehicle, dates and rate, sent as a quotation." },
-  { when: "Mon 11:40", step: "Booking", kept: "Dates held on the calendar. Deposit recorded." },
-  { when: "Tue 08:00", step: "Agreement", kept: "PDF agreement, signed on screen or by one-time code." },
-  { when: "Tue 08:15", step: "Check-out", kept: "Inspection with photos, fuel level and odometer." },
+  { when: "Mon 09:10", step: "Quotation", kept: "Vehicle, dates and price, saved as a quotation." },
+  { when: "Mon 11:40", step: "Reservation", kept: "Dates held on the calendar. Deposit recorded." },
+  { when: "Tue 08:00", step: "Inspection", kept: "Photos and damage marks, acknowledged by signature or one-time code." },
+  { when: "Tue 08:15", step: "Handover", kept: "Fuel level and odometer noted. Agreement issued as a PDF." },
   { when: "Fri 18:05", step: "Return", kept: "Second inspection. New damage marked on the diagram." },
   { when: "Fri 18:20", step: "Invoice", kept: "Invoice and receipt PDFs. Payment recorded by staff." },
 ];

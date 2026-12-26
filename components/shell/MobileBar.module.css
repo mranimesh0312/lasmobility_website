@@ -105,8 +105,18 @@
   }
 }
 
+/* From here the page has a margin about as wide as the button: the button
+   stands in it, clear of the content, instead of over its last column. */
 @media (min-width: 90em) {
   .corner {
+    right: clamp(0.125rem, calc((100% - var(--wrap)) / 4 - 1.625rem), 1.25rem);
+  }
+}
+
+/* And from here the margin holds the button with its name. */
+@media (min-width: 108em) {
+  .corner {
+    right: 1.25rem;
     width: auto;
     padding: 0 1.1rem;
   }

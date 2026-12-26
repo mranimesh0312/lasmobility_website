@@ -39,8 +39,9 @@ export default function Button(props: ButtonProps) {
 
   if (props.href !== undefined) {
     const { href, ...a } = rest as Omit<AsLink, keyof Common>;
-    const external = /^(https?:|tel:|mailto:)/.test(href);
-    if (external) {
+    // Other sites, phone and mail links, and jumps within the page are plain anchors: the router has nothing to do.
+    const plain = /^(https?:|tel:|mailto:|#)/.test(href);
+    if (plain) {
       return (
         <a href={href} className={cls(variant, size, block, className)} {...a}>
           {inner}

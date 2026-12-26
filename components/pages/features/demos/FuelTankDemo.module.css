@@ -1,0 +1,588 @@
+/* A fuel tank cut open, beside the record the platform keeps of it. The tank
+   is a drawing in the stage's own colours; the record is a ruled sheet whose
+   rows keep their place whether they are filled or not.
+
+   Phones: buttons, what just happened, the tank, then the record. Wider
+   screens: the truck's side at the left (buttons, tank, readings), the
+   platform's side at the right (what happened, the record, the totals). */
+
+.demo {
+  --pad: var(--s-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+  overflow: hidden;
+}
+
+.title {
+  font-size: 1.125rem;
+  letter-spacing: -0.006em;
+}
+
+/* ---------- The truck and what is in its tank ---------- */
+
+/* The truck's name, and under it the one figure that matters: litres in the tank. */
+.head {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--pad) 0;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+/* Two classes: this has to win over the drawing's own full-width rule. */
+.who .art {
+  flex: none;
+  width: 3.5rem;
+}
+
+/* A number plate is never broken over two lines. */
+.plate {
+  white-space: nowrap;
+}
+
+.level {
+  line-height: 1;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+.level strong {
+  font-size: 2.25rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.03em;
+  color: var(--fg-strong);
+}
+
+.of {
+  margin-left: 0.3rem;
+}
+
+/* ---------- The three things the truck can do ---------- */
+
+.acts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  padding: var(--s-3) var(--pad) 0;
+}
+
+/* Two classes: these have to win over the shared button's own rules. A label
+   may take two lines on a phone; the three buttons stay one height. */
+.acts .act {
+  min-width: 0;
+  padding-inline: 0.5rem;
+  /* Tabbed to on a phone, a button must clear the header and the fixed bar. */
+  scroll-margin-block: 5.5rem;
+}
+
+/* One that cannot be used yet is drawn faint rather than see-through, so the
+   ring around it keeps its full strength when it has the focus. */
+.acts .act[aria-disabled="true"],
+.acts .act[aria-disabled="true"]:hover {
+  opacity: 1;
+  border-color: var(--line);
+  background: none;
+  color: var(--fg-low);
+}
+
+/* ---------- What just happened ---------- */
+
+/* Room for three lines on a phone, whatever it says, so nothing under it moves. */
+.status {
+  min-height: calc(3 * 1.5em + var(--s-2) * 2);
+  margin: var(--s-3) var(--pad) 0;
+  padding: var(--s-2) 0 var(--s-2) var(--s-3);
+  border-left: 3px solid var(--line-strong);
+  line-height: 1.5;
+}
+
+.status strong {
+  color: var(--fg-strong);
+}
+
+.status[data-kind="ok"] {
+  border-left-color: var(--accent);
+}
+
+.status[data-kind="warn"] {
+  border-left-color: var(--warn);
+}
+
+.status[data-kind="warn"] strong {
+  color: var(--warn);
+}
+
+.status[data-kind="crit"] {
+  border-left-color: var(--crit);
+}
+
+.status[data-kind="crit"] strong {
+  color: var(--crit);
+}
+
+/* ---------- The tank ---------- */
+
+.gauge {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--pad) var(--s-4);
+}
+
+.tank {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  aspect-ratio: 2 / 1;
+}
+
+.tank svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Lines keep their weight whatever size the drawing is shown at. */
+.tank svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.fittings {
+  fill: var(--fg-low);
+}
+
+.fillerCap {
+  fill: var(--fg-soft);
+}
+
+/* The inside of the tank is the stage's own dark; the fuel is the deep teal. */
+.shell {
+  fill: var(--bg);
+}
+
+.outline {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2.5;
+}
+
+.fuel {
+  transition: transform 0.9s var(--ease);
+}
+
+.fuel rect {
+  fill: var(--deep-teal);
+}
+
+.surface {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+/* Fuel that has just gone in: a lighter layer on top of what was there. */
+.added {
+  fill: var(--accent);
+  opacity: 0.4;
+}
+
+/* Fuel that has just gone missing: hatched, under a broken line where the level was. */
+.hatch {
+  fill: var(--crit);
+  opacity: 0.85;
+}
+
+.was {
+  fill: none;
+  stroke: var(--crit);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.cable {
+  fill: none;
+  stroke: var(--fg-soft);
+  stroke-width: 2;
+}
+
+.probeHead {
+  fill: var(--fg-soft);
+}
+
+.rod {
+  fill: var(--fg-strong);
+}
+
+.tick {
+  fill: none;
+  stroke: var(--fg-strong);
+  stroke-width: 1.5;
+}
+
+/* Words on the drawing: page pixels, placed in percentages of the drawing. */
+.part,
+.markName,
+.delta {
+  position: absolute;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.part {
+  font-size: 0.875rem;
+  color: var(--fg-soft);
+  transform: translateY(-50%);
+}
+
+.markName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--fg-strong);
+  transform: translateY(-50%);
+}
+
+.delta {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-weight: 700;
+  color: var(--fg-strong);
+  transform: translate(-50%, -50%);
+}
+
+.delta[data-kind="theft"] {
+  border-color: var(--crit);
+  color: var(--crit);
+}
+
+.caption {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--fg-soft);
+}
+
+.facts {
+  border-top: 1px solid var(--line);
+}
+
+.facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--s-4);
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--fg-soft);
+}
+
+.facts dd {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--fg-strong);
+  text-align: right;
+}
+
+/* ---------- The record ---------- */
+
+.logHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s-4);
+  padding: var(--s-2) var(--pad) 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.logHead button {
+  scroll-margin-block: 5.5rem;
+}
+
+/* A size container: the record is a table where it has the width for one,
+   and two lines a row where it has not. */
+.log {
+  container-type: inline-size;
+  padding: var(--s-2) var(--pad) 0;
+}
+
+.cols {
+  display: none;
+}
+
+.rows {
+  border-top: 1px solid var(--line-strong);
+}
+
+/* Narrow: the event and its litres on the first line; when, where and the
+   level before and after on the second. */
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "kind kind litres"
+    "time place range";
+  align-items: center;
+  gap: 0.2rem var(--s-2);
+  min-height: 4.5rem;
+  padding-block: var(--s-2);
+  border-bottom: 1px solid var(--line);
+  line-height: 1.35;
+}
+
+/* Four rows where each takes two lines. */
+.row:nth-child(n + 5) {
+  display: none;
+}
+
+.kind {
+  grid-area: kind;
+}
+
+.litres {
+  grid-area: litres;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--fg-strong);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.time {
+  grid-area: time;
+  color: var(--fg-soft);
+}
+
+.place {
+  grid-area: place;
+  min-width: 0;
+  color: var(--fg-soft);
+}
+
+.place::before {
+  content: "\00b7\00a0";
+}
+
+.range {
+  grid-area: range;
+  color: var(--fg-soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.row[data-kind="low"] .range {
+  visibility: hidden;
+}
+
+/* Wide: one line a row, under column names. */
+@container (min-width: 35rem) {
+  .cols,
+  .row {
+    grid-template-columns: 4rem minmax(7.5rem, 1fr) 6.5rem 8.5rem minmax(0, 1.1fr);
+    gap: 0 var(--s-4);
+  }
+
+  .cols {
+    display: grid;
+    padding-bottom: var(--s-2);
+    font-size: 0.9375rem;
+    color: var(--fg-soft);
+  }
+
+  .cols span:nth-child(3) {
+    text-align: right;
+  }
+
+  .row {
+    grid-template-areas: "time kind litres range place";
+    min-height: 3.25rem;
+    padding-block: 0.35rem;
+  }
+
+  .row:nth-child(n + 5) {
+    display: grid;
+  }
+
+  .place::before {
+    content: none;
+  }
+
+  .range {
+    text-align: left;
+  }
+
+  .time,
+  .place,
+  .range {
+    color: var(--fg);
+  }
+}
+
+/* ---------- The totals ---------- */
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-4) var(--pad);
+}
+
+.totals > div {
+  display: grid;
+  gap: 0.1rem;
+  line-height: 1.25;
+}
+
+.totals dt {
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+.totals dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+/* ---------- Larger phones: the totals in one row ---------- */
+
+@media (min-width: 34em) {
+  .totals {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Tablets and up: the truck at the left, the platform at the right ---------- */
+
+@media (min-width: 48em) {
+  .demo {
+    --pad: var(--s-5);
+    grid-template-columns: minmax(0, clamp(21rem, 38%, 32rem)) minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+  }
+
+  .head,
+  .acts,
+  .gauge {
+    grid-column: 1;
+    border-right: 1px solid var(--line-strong);
+  }
+
+  .head {
+    grid-row: 1;
+    padding-top: var(--s-5);
+  }
+
+  .acts {
+    grid-row: 2;
+    align-content: center;
+    padding-block: var(--s-4) var(--s-2);
+  }
+
+  .gauge {
+    grid-row: 3 / span 2;
+    padding-bottom: var(--s-5);
+  }
+
+  .status,
+  .logHead,
+  .log,
+  .totals {
+    grid-column: 2;
+  }
+
+  /* Beside the truck's name and its litres: what the last press did. */
+  .status {
+    grid-row: 1;
+    align-self: start;
+    margin-top: var(--s-5);
+  }
+
+  /* Beside the buttons, and straight above its own rows. */
+  .logHead {
+    grid-row: 2;
+    align-self: end;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .log {
+    grid-row: 3;
+    padding-top: var(--s-3);
+  }
+
+  .totals {
+    grid-row: 4;
+    align-self: end;
+    padding-block: var(--s-4) var(--s-5);
+  }
+}
+
+/* The narrowest phones need a fourth line for the longest sentence. */
+@media (max-width: 23.4em) {
+  .status {
+    min-height: calc(4 * 1.5em + var(--s-2) * 2);
+  }
+}
+
+@media (min-width: 64em) {
+  .status {
+    min-height: calc(2 * 1.5em + var(--s-2) * 2);
+  }
+}
+
+/* ---------- Tabbed to: a button brings the tank into view with it ----------
+   A browser scrolls the button it focuses to the middle of the window, or
+   leaves it where it is if it can already be seen. Either way the tank under
+   it may be below the edge, and a press would then change a drawing nobody is
+   looking at. So each of the three buttons asks for the room down to the foot
+   of the tank as part of itself.
+
+   Only where the window is tall enough to hold both. In a shorter one the
+   button alone comes into view, which is what it did before. The lengths are
+   the measured distances from the buttons to the tank in each layout. */
+
+/* Phones: what happened, then the tank, under the buttons. */
+@media (max-width: 27.99em) and (min-height: 39em) {
+  .acts .act {
+    scroll-margin-bottom: 19rem;
+  }
+}
+
+/* Large phones: the same, with a taller tank. */
+@media (min-width: 28em) and (max-width: 47.99em) and (min-height: 43em) {
+  .acts .act {
+    scroll-margin-bottom: 23rem;
+  }
+}
+
+/* Two columns: the tank is straight under the buttons... */
+@media (min-width: 48em) and (min-height: 32em) {
+  .acts .act {
+    scroll-margin-bottom: 16rem;
+  }
+}
+
+/* ...and where there is the height, its readings as well, with the record beside them. */
+@media (min-width: 48em) and (min-height: 42em) {
+  .acts .act {
+    scroll-margin-bottom: 26.5rem;
+  }
+}

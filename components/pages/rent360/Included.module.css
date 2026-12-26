@@ -1,0 +1,63 @@
+/* "What is included": a ruled index, not a grid of cards. A group's name sits
+   in the margin; its parts are rows of a name and one line. */
+
+.intro {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-7);
+}
+
+.index {
+  border-top: 1px solid var(--line-strong);
+}
+
+.group {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.group h3 {
+  font-size: 1.1875rem;
+  color: var(--accent);
+}
+
+.part {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-3);
+}
+
+.part + .part {
+  border-top: 1px solid var(--line);
+}
+
+.part dt {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.part dd {
+  max-width: var(--measure);
+}
+
+@media (min-width: 48em) {
+  .part {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--s-5);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 64em) {
+  .group {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 3fr);
+    gap: var(--s-7);
+    padding-block: var(--s-4);
+  }
+
+  .group h3 {
+    padding-top: var(--s-3);
+  }
+}
