@@ -34,46 +34,26 @@
 }
 
 .legacy {
-  --white-rgb: 255 255 255;
-  --black-rgb: 0 0 0;
-  --surface-0-rgb: 25 28 33;
-  --surface-1: #1f2329;
-  --surface-2: #2b3038;
-  --surface-3: #363c45;
-  --surface-input: #1b1f24;
-  --mist: #e9ecf1;
-  --mist-rgb: 233 236 241;
-  --slate-50: #f5f7fa;
-  --slate-200: #dce1e7;
-  --slate-400: #939ba7;
-  --slate-500: #7a828e;
-  --slate-600: #5b636e;
-  --slate-700: #3c434c;
-  --slate-900: #1f2329;
-  --slate-900-rgb: 31 35 41;
-  --accent: #6cabae;
-  --accent-rgb: 108 171 174;
-  --accent-hover: #81c0c2;
-  --accent-text: #92d2d5;
-  --accent-mid: #4f9497;
-  --accent-strong: #39787c;
-  --on-accent: #031012;
-  --success: #69ae8e;
-  --warning: #c79b68;
-  --warning-light: #d9b98f;
-  --danger: #b97771;
-  --bg-base: var(--surface-1);
-  --text-primary: #e9ecf1;
-  --text-secondary: #bac1cc;
-  --text-muted: #939ba7;
-  --border-subtle: rgb(233 236 241 / 0.08);
   display: grid;
   gap: var(--s-4);
+}
+
+/* The app frame. It carries its own data-theme (graphite unless the visitor
+   presses the app's own switch), so the standard theme variables reach it from
+   the theme file in either mode. These are the few names the demo reads that
+   the new site spells differently or does not use. */
+.legacy > [data-theme] {
+  --slate-900: var(--surface-1);
+  --slate-900-rgb: var(--surface-1-rgb);
+  --accent: var(--brand-primary);
+  --accent-hover: var(--brand-primary-hover);
+  --border-subtle: rgb(var(--mist-rgb) / 0.08);
   color: var(--text-primary);
   line-height: 1.4;
 }
 
-/* The demo's shortcut buttons, restyled to the site's own controls. */
+/* The demo's shortcut buttons, restyled to the site's own controls. They sit
+   on the page, outside the app frame, so they take the page's colours. */
 .legacy [aria-label="Jump to a screen"] {
   gap: var(--s-2);
   /* Lines up with the heading above; the app frame below may run wider. */
@@ -85,21 +65,26 @@
   min-height: var(--tap);
   padding: 0 1rem;
   border-radius: var(--radius);
-  border-color: rgb(213 230 231 / 0.45);
-  color: #d5e6e7;
+  border-color: var(--line-strong);
+  color: var(--fg-strong);
   font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
 }
 
+.legacy [aria-label="Jump to a screen"] button:hover {
+  border-color: var(--fg-strong);
+  background: rgb(var(--accent-rgb) / 0.12);
+}
+
 .legacy [aria-label="Jump to a screen"] button[aria-pressed="true"] {
-  background: #6aabaf;
-  border-color: #6aabaf;
-  color: #15191f;
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--on-accent);
 }
 
 .legacy [aria-label="Jump to a screen"] button:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 

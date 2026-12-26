@@ -70,7 +70,7 @@
 }
 
 .dialog::backdrop {
-  background: var(--night, #0f2329);
+  background: var(--surface-0, #191C21);
   opacity: 0.82;
 }
 

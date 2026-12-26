@@ -9,13 +9,15 @@ import RentStrip from "@/components/pages/home/RentStrip";
 import TruckDay from "@/components/pages/home/TruckDay";
 import DemoCall from "@/components/shell/DemoCall";
 import Later from "@/components/ui/Later";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: { absolute: "LAS Mobility: fleet tracking and rental management software" },
+export const metadata: Metadata = pageMeta({
+  title: "LAS Mobility: fleet tracking and rental management software",
+  absoluteTitle: true,
   description:
     "Track trucks, buses, vans and cars live. Manage fuel, drivers, maintenance and rentals in one system. Follow a vehicle in the demo, then book a call.",
-  alternates: { canonical: "/" },
-};
+  path: "/",
+});
 
 export default function HomePage() {
   return (

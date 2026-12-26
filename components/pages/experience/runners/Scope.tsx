@@ -160,7 +160,7 @@ export default function Scope({ label, className, children }: ScopeProps) {
   }, []);
 
   return (
-    <div ref={box} className={`${compat.scope} ${fontVars} ${className ?? ""}`} role="region" aria-label={label} tabIndex={-1}>
+    <div ref={box} className={`${compat.scope} ${fontVars} ${className ?? ""}`} data-theme="dark" role="region" aria-label={label} tabIndex={-1}>
       <SmoothScroll />
       {children}
     </div>

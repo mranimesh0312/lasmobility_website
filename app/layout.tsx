@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f2329",
+  themeColor: "#191C21",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -63,12 +63,18 @@ const ORGANISATION = {
   sameAs: [COMPANY.linkedin, COMPANY.instagram.split("?")[0], COMPANY.facebook.split("?")[0]],
 };
 
+/* Runs before the first paint, as it did on the old site: a visitor who chose
+   the light mode gets it straight away, with no flash of the dark one. The
+   key and the attribute are the old site's, so an earlier choice still holds. */
+const THEME_SCRIPT = `try{if(localStorage.getItem("las-theme")==="light"){document.documentElement.setAttribute("data-theme","light")}}catch(e){}`;
+
 export default function V2Layout({ children }: { children: ReactNode }) {
   // The one text font, asked for before the styles that name it have arrived.
   preload("/fonts/Archivo-v2.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* Sections below the first screen are sent as parts that a few lines of
             inline script put in place. With scripts switched off, this shows
             them where they are, so the whole page can still be read. */}

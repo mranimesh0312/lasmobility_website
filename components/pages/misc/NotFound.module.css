@@ -41,7 +41,7 @@
   padding: 0.15em 0.5em;
   border: 2px solid var(--white);
   border-radius: var(--radius);
-  background: var(--deep-teal);
+  background: var(--accent-strong);
   color: var(--white);
   font-size: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
   font-weight: 700;
@@ -53,7 +53,7 @@
 .post {
   width: max(3px, calc(2.5 * var(--unit)));
   height: calc(46 * var(--unit));
-  background: var(--teal);
+  background: var(--brand-primary);
 }
 
 .barrier {
@@ -63,7 +63,7 @@
 }
 
 .leg {
-  fill: var(--teal);
+  fill: var(--brand-primary);
 }
 
 .board {
@@ -71,7 +71,7 @@
 }
 
 .stripe {
-  fill: var(--deep-teal);
+  fill: var(--accent-strong);
 }
 
 /* Past the barrier the carriageway is only an outline. It takes its height

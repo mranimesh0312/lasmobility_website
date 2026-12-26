@@ -16,10 +16,10 @@
 .lane {
   height: var(--road-h);
   background:
-    linear-gradient(90deg, rgb(213 230 231 / 0.55) 0 50%, transparent 50% 100%) 0 50% / 4.5rem 2px repeat-x,
-    #10151a;
-  border-top: 1px solid rgb(213 230 231 / 0.28);
-  border-bottom: 1px solid rgb(213 230 231 / 0.12);
+    linear-gradient(90deg, rgb(var(--mist-rgb) / 0.55) 0 50%, transparent 50% 100%) 0 50% / 4.5rem 2px repeat-x,
+    var(--stage);
+  border-top: 1px solid rgb(var(--mist-rgb) / 0.28);
+  border-bottom: 1px solid rgb(var(--mist-rgb) / 0.12);
 }
 
 .road[data-bare] .lane {

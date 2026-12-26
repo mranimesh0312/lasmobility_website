@@ -24,7 +24,7 @@ interface ShotProps {
 export default function Shot({ label, page, actions, w, drawer, children }: ShotProps) {
   const under = drawer ? c.under : "";
   return (
-    <div className={c.screen} data-tone="white" role="img" aria-label={label}>
+    <div className={c.screen} data-tone="ink" role="img" aria-label={label}>
       <div className={c.canvas} style={w ? ({ "--w": w } as CSSProperties) : undefined}>
         <p className={`${c.bar} ${under}`}>
           <span className={c.crumb}>Rental</span>

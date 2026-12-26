@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import Icon from "@/components/ui/Icon";
 import { COMPANY } from "@/data/company";
 import DemoForm from "./DemoForm";
@@ -10,9 +10,11 @@ interface DemoDialogProps {
   open: boolean;
   source: string;
   onClose: () => void;
+  /** The control that opened the dialog, where the browser did not note it itself. */
+  returnTo?: RefObject<HTMLElement | null>;
 }
 
-export default function DemoDialog({ open, source, onClose }: DemoDialogProps) {
+export default function DemoDialog({ open, source, onClose, returnTo }: DemoDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   /* A new form each time the dialog opens, so an old success message or
      error does not greet the next visit. */
@@ -35,7 +37,14 @@ export default function DemoDialog({ open, source, onClose }: DemoDialogProps) {
       className={s.dialog}
       data-tone="white"
       aria-labelledby="demo-dialog-title"
-      onClose={onClose}
+      onClose={() => {
+        onClose();
+        // The browser has already put focus back where it was. If that is nowhere (the page itself),
+        // hand it to the control that opened the dialog, when that control is still on screen.
+        const el = returnTo?.current;
+        const lost = !document.activeElement || document.activeElement === document.body;
+        if (lost && el && el.isConnected && el.getClientRects().length > 0) el.focus({ preventScroll: true });
+      }}
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}

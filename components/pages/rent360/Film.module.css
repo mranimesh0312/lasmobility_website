@@ -61,7 +61,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--night);
+  background: var(--surface-1);
 }
 
 .poster,
@@ -102,7 +102,7 @@
   align-content: center;
   padding: var(--s-2) var(--s-5) var(--s-2) var(--s-4);
   background: var(--white);
-  color: var(--ink);
+  color: var(--surface-0);
   font-weight: 700;
   line-height: 1.25;
   text-align: left;
@@ -112,7 +112,7 @@
 .length {
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-  color: var(--ink-soft);
+  color: var(--slate-600);
 }
 
 .playIcon {
@@ -121,8 +121,8 @@
   place-items: center;
   width: 3.5rem;
   height: 3.5rem;
-  background: var(--teal);
-  color: var(--night);
+  background: var(--brand-primary);
+  color: var(--on-accent);
   border-radius: var(--radius) 0 0 var(--radius);
   transition: background-color var(--fast) var(--ease);
 }

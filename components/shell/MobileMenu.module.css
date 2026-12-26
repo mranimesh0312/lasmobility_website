@@ -8,8 +8,8 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: var(--night);
-  color: var(--mist);
+  background: var(--bg);
+  color: var(--fg);
   overflow-y: auto;
   overscroll-behavior: contain;
   /* A row reached with the keyboard stops clear of the bar above it and the
@@ -32,7 +32,7 @@
 }
 
 .menu::backdrop {
-  background: var(--night);
+  background: var(--surface-0, #191C21);
 }
 
 .top {
@@ -44,7 +44,7 @@
   justify-content: space-between;
   height: var(--header-h);
   padding-inline: var(--gutter);
-  background: var(--night);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -52,7 +52,7 @@
   display: inline-flex;
   align-items: center;
   height: var(--tap);
-  color: var(--white);
+  color: var(--fg-strong);
 }
 
 .logoArt {
@@ -70,7 +70,7 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   font-weight: 600;
-  color: var(--white);
+  color: var(--fg-strong);
 }
 
 .nav {
@@ -91,7 +91,7 @@
   font-weight: 700;
   font-variation-settings: "wdth" var(--wide);
   letter-spacing: -0.02em;
-  color: var(--white);
+  color: var(--fg-strong);
   text-decoration: none;
   cursor: pointer;
   list-style: none;
@@ -102,7 +102,7 @@
 }
 
 .group summary svg {
-  color: var(--teal);
+  color: var(--accent);
   transition: transform var(--med) var(--ease);
 }
 
@@ -111,7 +111,7 @@
 }
 
 .direct[aria-current="page"] {
-  color: var(--teal);
+  color: var(--accent);
 }
 
 .sub {
@@ -127,18 +127,18 @@
   gap: 0.5rem;
   min-height: 3rem;
   font-size: 1.125rem;
-  color: var(--mist);
+  color: var(--fg);
   text-decoration: none;
 }
 
 .sub a[aria-current="page"] {
-  color: var(--teal);
+  color: var(--accent);
   font-weight: 600;
 }
 
 .hub {
   font-weight: 600;
-  color: var(--teal) !important;
+  color: var(--accent) !important;
 }
 
 .foot {
@@ -147,7 +147,7 @@
   display: grid;
   gap: var(--s-2);
   padding: var(--s-4) var(--gutter) calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
-  background: var(--night);
+  background: var(--bg);
   border-top: 1px solid var(--line-strong);
 }
 
@@ -158,8 +158,8 @@
   gap: 0.6rem;
   min-height: var(--control-h);
   border-radius: var(--radius);
-  background: var(--teal);
-  color: var(--ink);
+  background: var(--brand-primary);
+  color: var(--on-accent);
   font-weight: 600;
   font-size: 1.0625rem;
 }
@@ -170,7 +170,7 @@
   gap: 0.6rem;
   min-height: var(--tap);
   font-weight: 500;
-  color: var(--white);
+  color: var(--fg-strong);
   text-decoration: none;
 }
 

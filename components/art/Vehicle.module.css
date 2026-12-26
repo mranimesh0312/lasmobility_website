@@ -1,14 +1,21 @@
+/* The drawing has two palettes, one per kind of surface.
+
+   On a dark surface the body is pale and the running gear sits a step off the
+   surface. On a light surface the body is white with a dark edge and dark
+   running gear. Which one applies follows the surface, not only the mode: a
+   deep band and the accent band stay dark on a light page. */
 .v {
   --v-body: var(--mist);
   --v-box: var(--white);
-  --v-mid: #9eafb2;
-  --v-glass: var(--night);
-  --v-accent: var(--teal);
-  --v-frame: #2a4046;
-  --v-tyre: #1f3b41;
-  --v-rim: #9eafb2;
-  --v-well: #0a181c;
+  --v-mid: var(--slate-400);
+  --v-glass: var(--bg);
+  --v-accent: var(--brand-primary);
+  --v-frame: var(--slate-600);
+  --v-tyre: var(--bg-up-2);
+  --v-rim: var(--slate-400);
+  --v-well: var(--surface-0);
   --v-edge: transparent;
+  --v-seam: var(--surface-1);
   width: 100%;
   height: auto;
   overflow: visible;
@@ -19,18 +26,31 @@
   flex: none;
 }
 
-/* On light surfaces the pale body needs an edge, and the running gear goes dark. */
-:global([data-tone="mist"]) .v,
-:global([data-tone="white"]) .v {
+:global([data-theme="light"]) .v {
   --v-body: var(--white);
   --v-box: var(--white);
-  --v-mid: #b9cbcd;
-  --v-accent: var(--deep-teal);
-  --v-frame: var(--ink);
-  --v-tyre: var(--ink);
-  --v-rim: #b9cbcd;
-  --v-well: var(--ink);
-  --v-edge: var(--ink);
+  --v-mid: var(--slate-200);
+  --v-glass: var(--surface-1);
+  --v-accent: var(--accent);
+  --v-frame: var(--surface-1);
+  --v-tyre: var(--surface-1);
+  --v-rim: var(--slate-200);
+  --v-well: var(--surface-1);
+  --v-edge: var(--surface-1);
+}
+
+:global([data-theme="light"] [data-tone="ink"]) .v,
+:global([data-theme="light"] [data-tone="teal"]) .v {
+  --v-body: var(--mist);
+  --v-box: var(--white);
+  --v-mid: var(--slate-400);
+  --v-glass: var(--bg);
+  --v-accent: var(--brand-primary);
+  --v-frame: var(--slate-600);
+  --v-tyre: var(--bg-up-2);
+  --v-rim: var(--slate-400);
+  --v-well: var(--surface-0);
+  --v-edge: transparent;
 }
 
 .body,
@@ -97,14 +117,14 @@
 
 .seam {
   fill: none;
-  stroke: var(--night);
+  stroke: var(--v-seam);
   stroke-opacity: 0.4;
   stroke-width: 1.1;
 }
 
 .rib {
   fill: none;
-  stroke: var(--night);
+  stroke: var(--v-seam);
   stroke-opacity: 0.2;
   stroke-width: 2;
 }

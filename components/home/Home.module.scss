@@ -26,6 +26,14 @@ $hair: color-mix(in srgb, var(--text-primary) 14%, transparent);
   --bad: #cf4a35;
 }
 
+// The tour on the new site is pinned to dark while the page around it may be
+// light: there the dark values hold.
+:global([data-theme="light"]) :global([data-theme="dark"]) .page {
+  --good: #35c398;
+  --warn: #e3a53f;
+  --bad: #ea6a55;
+}
+
 .wrap {
   max-width: $page-max;
   margin: 0 auto;

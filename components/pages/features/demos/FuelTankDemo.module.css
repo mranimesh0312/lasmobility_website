@@ -183,7 +183,7 @@
 }
 
 .fuel rect {
-  fill: var(--deep-teal);
+  fill: var(--accent);
 }
 
 .surface {

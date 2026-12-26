@@ -34,60 +34,60 @@
 }
 
 .frame {
-  fill: var(--mist-low);
+  fill: var(--fg-low);
   fill-opacity: 0.5;
 }
 
 .inside {
-  fill: var(--night-up);
+  fill: var(--bg-up);
 }
 
 /* Panels that were cut through: roof, floor, front wall. */
 .shell {
-  fill: var(--mist);
+  fill: var(--fg);
 }
 
 .skin {
-  fill: var(--mist-dim);
+  fill: var(--fg-soft);
 }
 
 .rib {
   fill: none;
-  stroke: var(--night);
+  stroke: var(--bg);
   stroke-opacity: 0.22;
   stroke-width: 2.5;
 }
 
 .stripe {
-  fill: var(--deep-teal);
+  fill: var(--accent-strong);
 }
 
 .cutEdge {
   fill: none;
-  stroke: var(--white);
+  stroke: var(--fg-strong);
   stroke-width: 3;
   stroke-linecap: round;
 }
 
 /* Things inside that are not parts to pick: the load, the seat, the dashboard. */
 .fixture {
-  fill: var(--night-up-2);
-  stroke: var(--mist-low);
+  fill: var(--bg-up-2);
+  stroke: var(--fg-low);
   stroke-width: 1.25px;
   vector-effect: non-scaling-stroke;
 }
 
 .strap {
   fill: none;
-  stroke: var(--mist-low);
+  stroke: var(--fg-low);
   stroke-opacity: 0.6;
   stroke-width: 1.25px;
   vector-effect: non-scaling-stroke;
 }
 
 .cab {
-  fill: var(--night-up);
-  stroke: var(--mist);
+  fill: var(--bg-up);
+  stroke: var(--fg);
   stroke-width: 8;
   stroke-linejoin: round;
 }
@@ -95,20 +95,20 @@
 /* The windscreen: the shell's line is taken out and a thinner one drawn. */
 .glassGap {
   fill: none;
-  stroke: var(--night-up);
+  stroke: var(--bg-up);
   stroke-width: 10;
 }
 
 .glass {
   fill: none;
-  stroke: var(--teal);
+  stroke: var(--accent);
   stroke-width: 4;
 }
 
 .wheelRim,
 .column {
   fill: none;
-  stroke: var(--mist-low);
+  stroke: var(--fg-low);
   stroke-linecap: round;
 }
 
@@ -121,12 +121,12 @@
 }
 
 .lamp {
-  fill: var(--white);
+  fill: var(--fg-strong);
 }
 
 .wire {
   fill: none;
-  stroke: var(--teal);
+  stroke: var(--accent);
   stroke-opacity: 0.65;
   stroke-width: 1.5px;
   stroke-linejoin: round;
@@ -134,31 +134,31 @@
 }
 
 .tankBody {
-  fill: var(--night-up-2);
-  stroke: var(--mist-low);
+  fill: var(--bg-up-2);
+  stroke: var(--fg-low);
   stroke-width: 2;
 }
 
 .fuel {
-  fill: var(--deep-teal);
+  fill: var(--accent-strong);
 }
 
 .tyre {
-  fill: var(--night-up-2);
+  fill: var(--bg-up-2);
 }
 
 .rim {
-  fill: var(--mist-dim);
+  fill: var(--fg-soft);
 }
 
 /* ---------- The five parts ---------- */
 
 /* Each part reads its colours from these, so one rule can light it up. */
 .hot {
-  --p-line: var(--teal);
-  --p-fill: var(--night);
-  --p-figure: var(--mist-dim);
-  --p-ring: var(--teal);
+  --p-line: var(--accent);
+  --p-fill: var(--bg);
+  --p-figure: var(--fg-soft);
+  --p-ring: var(--accent);
   --p-on: 0;
 }
 
@@ -197,7 +197,7 @@
 /* An outline round the whole load space or tank, seen only when it is chosen. */
 .glow {
   fill: none;
-  stroke: var(--teal);
+  stroke: var(--accent);
   stroke-width: 2px;
   vector-effect: non-scaling-stroke;
   opacity: var(--p-on);
@@ -242,10 +242,10 @@
 .cut:has(.radio[value="cargo"]:checked) .hot[data-part="cargo"],
 .cut:has(.radio[value="camera"]:checked) .hot[data-part="camera"],
 .cut:has(.radio[value="driver"]:checked) .hot[data-part="driver"] {
-  --p-line: var(--white);
-  --p-fill: var(--teal);
-  --p-figure: var(--teal);
-  --p-ring: var(--white);
+  --p-line: var(--fg-strong);
+  --p-fill: var(--accent);
+  --p-figure: var(--accent);
+  --p-ring: var(--fg-strong);
   --p-on: 1;
 }
 
@@ -254,7 +254,7 @@
 .cut:has(.radio[value="cargo"]:checked) .leaders [data-part="cargo"],
 .cut:has(.radio[value="camera"]:checked) .leaders [data-part="camera"],
 .cut:has(.radio[value="driver"]:checked) .leaders [data-part="driver"] {
-  stroke: var(--white);
+  stroke: var(--fg-strong);
 }
 
 /* Areas of the drawing that pick a part when clicked. Wider screens only. */
@@ -492,15 +492,15 @@
 
   /* Nothing picked yet: the tracker is shown. */
   .cut:not(:has(.radio:checked)) .hot[data-part="tracker"] {
-    --p-line: var(--white);
-    --p-fill: var(--teal);
-    --p-figure: var(--teal);
-    --p-ring: var(--white);
+    --p-line: var(--fg-strong);
+    --p-fill: var(--accent);
+    --p-figure: var(--accent);
+    --p-ring: var(--fg-strong);
     --p-on: 1;
   }
 
   .cut:not(:has(.radio:checked)) .leaders [data-part="tracker"] {
-    stroke: var(--white);
+    stroke: var(--fg-strong);
   }
 
   .cut:not(:has(.radio:checked)) .part[data-part="tracker"] .panel {

@@ -10,7 +10,7 @@
   border-radius: var(--radius-lg);
   background: var(--bg);
   color: var(--fg);
-  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.75);
+  box-shadow: 0 30px 60px -24px rgb(var(--black-rgb) / 0.75);
   overflow: hidden;
 }
 
@@ -28,7 +28,7 @@
 }
 
 .panel::backdrop {
-  background: rgb(8 20 24 / 0.78);
+  background: rgb(0 0 0 / 0.62);
 }
 
 .head {
@@ -37,18 +37,18 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem 0.75rem 0.9rem 1.25rem;
-  background: var(--night);
-  color: var(--mist);
+  background: var(--bg-up);
+  color: var(--fg);
 }
 
 .head h2 {
   font-size: 1.25rem;
-  color: var(--white);
+  color: var(--fg-strong);
 }
 
 .head p {
   font-size: 0.9375rem;
-  color: var(--mist-dim);
+  color: var(--fg-soft);
   margin-top: 0.15rem;
 }
 
@@ -58,15 +58,15 @@
   width: var(--tap);
   height: var(--tap);
   border-radius: var(--radius);
-  color: var(--white);
+  color: var(--fg-strong);
 }
 
 .close:hover {
-  background: var(--night-up-2);
+  background: var(--bg-up-2);
 }
 
 .close:focus-visible {
-  outline-color: var(--white);
+  outline-color: var(--focus);
 }
 
 .log {
@@ -97,7 +97,7 @@
 
 .turn[data-from="you"] {
   align-self: flex-end;
-  background: var(--deep-teal);
+  background: var(--accent-strong);
   color: var(--white);
 }
 
@@ -162,8 +162,8 @@
   padding: 0 0.9rem;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: var(--white);
-  color: var(--ink);
+  background: var(--field-bg);
+  color: var(--fg-strong);
   font-size: 1.0625rem;
 }
 
@@ -178,12 +178,12 @@
   width: 3rem;
   height: 3rem;
   border-radius: var(--radius);
-  background: var(--deep-teal);
-  color: var(--white);
+  background: var(--brand-primary);
+  color: var(--on-accent);
 }
 
 .ask button:hover {
-  background: var(--night);
+  background: var(--brand-primary-hover);
 }
 
 @media (max-width: 47.99em) {

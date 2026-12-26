@@ -47,17 +47,22 @@
 
 /* Primary: the one filled button on a screen. */
 .primary {
-  background: var(--accent);
-  color: var(--accent-fg);
+  background: var(--brand-primary);
+  color: var(--on-accent);
 }
 
 .primary:hover {
-  background: var(--accent-hover);
+  background: var(--brand-primary-hover);
 }
 
-:global([data-tone="mist"]) .primary:hover,
-:global([data-tone="white"]) .primary:hover {
-  color: var(--white);
+/* On the accent band the filled button turns white. */
+:global([data-tone="teal"]) .primary {
+  background: var(--white);
+  color: var(--accent-strong);
+}
+
+:global([data-tone="teal"]) .primary:hover {
+  background: var(--mist);
 }
 
 /* Secondary: outlined, for the second choice. */

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { useFocusInView } from "@/lib/useFocusInView";
 import { useJumpLinks } from "@/lib/useJumpLinks";
@@ -31,6 +31,19 @@ export default function DemoProvider({ children }: { children: ReactNode }) {
   useJumpLinks();
   useFocusInView();
 
+  // Safari and iOS do not give focus to a button that is clicked or tapped, so when the dialog
+  // closes the browser has nowhere to return focus to. The last control pressed is kept for that.
+  const pressed = useRef<HTMLElement | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const note = (e: PointerEvent) => {
+      const el = e.target instanceof Element ? e.target.closest<HTMLElement>("button, a[href]") : null;
+      if (el) pressed.current = el;
+    };
+    document.addEventListener("pointerdown", note, true);
+    return () => document.removeEventListener("pointerdown", note, true);
+  }, []);
+
   const openDemo = useCallback((source = "") => {
     setChat((c) => ({ ...c, open: false }));
 
@@ -45,6 +58,8 @@ export default function DemoProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    const active = document.activeElement;
+    opener.current = active instanceof HTMLElement && active !== document.body ? active : pressed.current;
     setDemo({ open: true, source, mounted: true });
   }, []);
   const closeDemo = useCallback(() => setDemo((d) => ({ ...d, open: false })), []);
@@ -56,7 +71,7 @@ export default function DemoProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={value}>
       {children}
-      {demo.mounted ? <DemoDialog open={demo.open} source={demo.source} onClose={closeDemo} /> : null}
+      {demo.mounted ? <DemoDialog open={demo.open} source={demo.source} onClose={closeDemo} returnTo={opener} /> : null}
       {chat.mounted ? <ChatPanel open={chat.open} onClose={closeChat} /> : null}
     </Ctx.Provider>
   );

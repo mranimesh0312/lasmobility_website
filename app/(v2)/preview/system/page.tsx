@@ -22,20 +22,25 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true },
 };
 
+/* The standard LAS theme. Each chip is painted with the variable itself, so
+   this sheet shows the mode the page is in; the value printed is the dark
+   set's, with the light set's beside it where the two differ. */
 const SWATCHES = [
-  { name: "Night", hex: "#0f2329", use: "Main dark surface" },
-  { name: "Ink", hex: "#15191f", use: "Text on light, footer, roads" },
-  { name: "Deep teal", hex: "#0b5a5d", use: "Action colour on light surfaces" },
-  { name: "Teal", hex: "#6aabaf", use: "Action colour on dark surfaces" },
-  { name: "Mist", hex: "#d5e6e7", use: "Text on dark, light surface" },
-  { name: "White", hex: "#ffffff", use: "Light surface, strong text on dark" },
+  { name: "Page", token: "--bg-base", value: "#1F2329 / #F0F6FF", use: "Main surface" },
+  { name: "Deep", token: "--bg-deep", value: "#191C21 / #E4EEF8", use: "Header, footer, deep bands" },
+  { name: "Card", token: "--bg-card", value: "#2B3038 / #FFFFFF", use: "Raised surface" },
+  { name: "Raised", token: "--bg-card-hover", value: "#363C45 / #F7FBFF", use: "The step above a card" },
+  { name: "Accent", token: "--brand-primary", value: "#6CABAE / #0EA5A8", use: "Filled buttons, marks" },
+  { name: "Accent strong", token: "--accent-strong", value: "#39787C / #087F83", use: "The accent band, white type on it" },
+  { name: "Text", token: "--text-primary", value: "#E9ECF1 / #0B1628", use: "Running text" },
+  { name: "Text, second", token: "--text-secondary", value: "#BAC1CC / #475569", use: "Supporting text" },
 ];
 
 const ALERTS = [
-  { name: "Amber", hex: "#f0b040", use: "Warnings on dark" },
-  { name: "Amber ink", hex: "#7a4e00", use: "Warnings on light" },
-  { name: "Red", hex: "#f0786a", use: "Critical on dark" },
-  { name: "Red ink", hex: "#b3261e", use: "Critical on light" },
+  { name: "Warning", token: "--warning", value: "#C79B68 / #B07A3A", use: "Warnings" },
+  { name: "Warning, light", token: "--warning-light", value: "#D9B98F / #C08C4E", use: "Warnings on raised surfaces" },
+  { name: "Danger", token: "--danger", value: "#B97771 / #B4554E", use: "Critical" },
+  { name: "Danger, light", token: "--danger-light", value: "#C68A84 / #C2665F", use: "Critical, as text" },
 ];
 
 const KINDS: VehicleKind[] = ["car", "suv", "pickup", "van", "ambulance", "tipper", "schoolbus", "truck", "reefer", "tanker", "bus"];
@@ -109,10 +114,11 @@ export default function SystemPreview() {
           <h2>Colour</h2>
           <ul className={s.swatches}>
             {SWATCHES.map((c) => (
-              <li key={c.hex}>
-                <span className={s.chip} style={{ background: c.hex }} />
+              <li key={c.token}>
+                <span className={s.chip} style={{ background: `var(${c.token})` }} />
                 <strong>{c.name}</strong>
-                <span className="num">{c.hex}</span>
+                <span className="num">{c.token}</span>
+                <span className="num">{c.value}</span>
                 <span className="soft">{c.use}</span>
               </li>
             ))}
@@ -120,10 +126,11 @@ export default function SystemPreview() {
           <h3>Alerts only</h3>
           <ul className={s.swatches}>
             {ALERTS.map((c) => (
-              <li key={c.hex}>
-                <span className={s.chip} style={{ background: c.hex }} />
+              <li key={c.token}>
+                <span className={s.chip} style={{ background: `var(${c.token})` }} />
                 <strong>{c.name}</strong>
-                <span className="num">{c.hex}</span>
+                <span className="num">{c.token}</span>
+                <span className="num">{c.value}</span>
                 <span className="soft">{c.use}</span>
               </li>
             ))}

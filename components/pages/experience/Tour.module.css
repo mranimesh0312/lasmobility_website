@@ -272,7 +272,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgb(21 25 31 / 0.92) 0%, rgb(21 25 31 / 0.7) 28%, rgb(21 25 31 / 0) 56%);
+    background: linear-gradient(90deg, rgb(var(--surface-0-rgb) / 0.92) 0%, rgb(var(--surface-0-rgb) / 0.7) 28%, rgb(var(--surface-0-rgb) / 0) 56%);
     pointer-events: none;
   }
 

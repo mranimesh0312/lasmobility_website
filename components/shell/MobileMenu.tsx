@@ -7,6 +7,7 @@ import Icon from "@/components/ui/Icon";
 import { COMPANY } from "@/data/company";
 import { COMPANY_LINKS, FEATURES, INDUSTRIES, OPERATIONS, PROBLEMS, SITE } from "@/data/site";
 import { useDemo } from "./DemoContext";
+import ThemeSwitch from "./ThemeSwitch";
 import s from "./MobileMenu.module.css";
 
 interface MobileMenuProps {
@@ -134,6 +135,7 @@ export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps)
       </nav>
 
       <div className={s.foot}>
+        <ThemeSwitch variant="row" />
         <button
           type="button"
           className={s.demo}

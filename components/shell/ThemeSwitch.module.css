@@ -1,0 +1,82 @@
+/* ---------- One button, in the header ---------- */
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--fg);
+  transition:
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.icon:hover {
+  border-color: var(--line-strong);
+  background: rgb(var(--accent-rgb) / 0.12);
+  color: var(--fg-strong);
+}
+
+.icon svg {
+  grid-area: 1 / 1;
+}
+
+/* Which picture shows comes from the page's own mode, not from script. */
+.toDark {
+  display: none;
+}
+
+:global([data-theme="light"]) .toLight {
+  display: none;
+}
+
+:global([data-theme="light"]) .toDark {
+  display: block;
+}
+
+/* ---------- Two named choices, in the phone menu ---------- */
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: var(--control-h);
+}
+
+.rowLabel {
+  font-weight: 500;
+  color: var(--fg-soft);
+}
+
+.options {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 5.75rem;
+  min-height: var(--tap);
+  padding-inline: 0.9rem;
+  border-radius: 2px;
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+/* The chosen one is marked from the page's mode, so it is right at first paint. */
+:global(html:not([data-theme="light"])) .option[data-mode="dark"],
+:global([data-theme="light"]) .option[data-mode="light"] {
+  background: var(--bg-up);
+  color: var(--fg-strong);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}

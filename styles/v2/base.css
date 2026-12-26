@@ -62,7 +62,7 @@ html {
   scroll-padding-top: calc(var(--header-h) + 1rem);
   /* Keyboard focus must not land under the fixed phone bar (0 from tablets up). */
   scroll-padding-bottom: calc(var(--bar-h) + 1rem);
-  background: var(--ink);
+  background: var(--bg-deep);
 }
 
 body {
@@ -190,8 +190,8 @@ table {
 }
 
 ::selection {
-  background: var(--teal);
-  color: var(--ink);
+  background: var(--brand-primary);
+  color: var(--on-accent);
 }
 
 /* One focus style everywhere: a solid ring that clears the element. */
@@ -292,7 +292,7 @@ h3:focus-visible {
   z-index: 200;
   padding: 0.75rem 1rem;
   background: var(--white);
-  color: var(--ink);
+  color: var(--surface-0);
   font-weight: 600;
   border-radius: var(--radius);
   transform: translateY(-200%);
@@ -300,7 +300,7 @@ h3:focus-visible {
 
 .skip-link:focus-visible {
   transform: none;
-  outline-color: var(--teal);
+  outline-color: var(--brand-primary);
 }
 
 /* Marks content that still needs a real fact from the business. Shown in

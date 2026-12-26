@@ -45,24 +45,24 @@
 }
 
 .metal {
-  fill: var(--mist);
+  fill: var(--fg);
 }
 
 .bow {
   fill: none;
-  stroke: var(--mist);
+  stroke: var(--fg);
   stroke-width: 22;
 }
 
 .ring {
   fill: none;
-  stroke: var(--teal);
+  stroke: var(--accent);
   stroke-width: 5;
 }
 
 .tagEdge {
   fill: none;
-  stroke: var(--white);
+  stroke: var(--fg-strong);
   stroke-width: 2;
 }
 

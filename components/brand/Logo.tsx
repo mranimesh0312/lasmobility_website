@@ -1,7 +1,11 @@
 import { LOGO_NAVY, LOGO_TEAL, WORDMARK } from "./logoPaths";
+import s from "./Logo.module.css";
 
 interface LogoProps {
-  /** The surface the logo sits on. Dark surfaces take the white artwork. */
+  /**
+   * Leave out to follow the surface and the mode (white artwork on dark, navy
+   * on light). Set it where the surface is fixed, such as a printed sheet.
+   */
   on?: "dark" | "light";
   className?: string;
   /**
@@ -15,15 +19,15 @@ interface LogoProps {
 const ART_ID = "las-wordmark-art";
 
 /** The official LAS Mobility wordmark as inline vector. */
-export default function Logo({ on = "dark", className, reuse = false, title = "LAS Mobility" }: LogoProps) {
-  const ink = on === "dark" ? "#ffffff" : LOGO_NAVY;
+export default function Logo({ on, className, reuse = false, title = "LAS Mobility" }: LogoProps) {
+  const fixed = on === "dark" ? "#ffffff" : on === "light" ? LOGO_NAVY : undefined;
   return (
     <svg
-      className={className}
+      className={className ? `${s.art} ${className}` : s.art}
       viewBox={`0 0 ${WORDMARK.width} ${WORDMARK.height}`}
       role="img"
       aria-label={title}
-      style={{ color: ink, aspectRatio: `${WORDMARK.width} / ${WORDMARK.height}` }}
+      style={{ color: fixed, aspectRatio: `${WORDMARK.width} / ${WORDMARK.height}` }}
     >
       {reuse ? (
         <use href={`#${ART_ID}`} />

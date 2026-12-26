@@ -31,8 +31,8 @@
   margin-inline: calc(var(--s-4) / -2);
   padding-inline: calc(var(--s-4) / 2);
   margin-bottom: var(--s-3);
-  border-bottom: 0.7rem solid var(--ink);
-  background: linear-gradient(90deg, rgb(21 25 31 / 0.5) 0 55%, transparent 55% 100%) 0 100% / 2.2rem 2px repeat-x;
+  border-bottom: 0.7rem solid var(--stage);
+  background: linear-gradient(90deg, rgb(var(--surface-0-rgb) / 0.5) 0 55%, transparent 55% 100%) 0 100% / 2.2rem 2px repeat-x;
 }
 
 /* Two classes: this has to win over the drawing's own full-width rule. */

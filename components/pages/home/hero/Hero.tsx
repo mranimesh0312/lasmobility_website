@@ -283,7 +283,7 @@ export default function Hero() {
   const busy = immo === "queued" || immo === "sent" || immo === "freeing" || immo === "freed";
 
   return (
-    <section className={s.hero} data-under-header="" data-tone="night" aria-labelledby="hero-title">
+    <section className={s.hero} data-under-header="" data-tone="ink" aria-labelledby="hero-title">
       <div className={s.stage} ref={stageRef}>
         <div className={s.world} ref={worldRef}>
           <picture>

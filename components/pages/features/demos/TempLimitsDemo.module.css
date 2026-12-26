@@ -62,16 +62,16 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--night);
+  background: var(--fg-strong);
   opacity: 0.3;
   transform: translate(-50%, -50%);
 }
 
 .dot[data-on] {
-  background: var(--deep-teal);
+  background: var(--accent);
   box-shadow:
-    0 0 0 2px var(--white),
-    0 0 0 3.5px var(--deep-teal);
+    0 0 0 2px var(--bg),
+    0 0 0 3.5px var(--accent);
   opacity: 1;
 }
 

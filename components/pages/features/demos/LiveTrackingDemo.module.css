@@ -44,7 +44,7 @@
 
 .water {
   fill: none;
-  stroke: var(--deep-teal);
+  stroke: var(--accent-strong);
   stroke-width: 46;
   opacity: 0.8;
 }

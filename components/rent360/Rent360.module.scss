@@ -22,6 +22,12 @@ $gutter: $spacing-4;
   --r-ink: #0c7f76;
 }
 
+// The tour on the new site is pinned to dark while the page around it may be
+// light: there the dark value holds.
+:global([data-theme="light"]) :global([data-theme="dark"]) .page {
+  --r-ink: #62d2c7;
+}
+
 .wrap {
   max-width: $page-max;
   margin: 0 auto;
