@@ -1,0 +1,883 @@
+/* A route sheet: one saved route held against one drive of it. The stops
+   run down the sheet in the order they were planned. The planned route is the
+   dotted line through them; the driven path runs beside it, and how far it
+   strays is drawn to scale across the sheet, in metres from the planned line.
+   Each row says what was planned and what was driven. */
+
+/* On a phone the parts follow one another: the route, the three drives, the
+   sheet, what the lines mean, the result. The two wrappers only matter on
+   wide screens, where the sheet and its result stand beside the rest. */
+.demo {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+  overflow: hidden;
+}
+
+.side,
+.main {
+  display: contents;
+}
+
+.head {
+  order: 1;
+}
+
+.pick {
+  order: 2;
+}
+
+.sheet {
+  order: 3;
+}
+
+.key {
+  order: 4;
+}
+
+.verdict {
+  order: 5;
+}
+
+/* ---------- Which route this is ---------- */
+
+.head {
+  display: grid;
+  gap: 0.125rem;
+  padding: var(--s-4) var(--s-4) var(--s-3);
+}
+
+.head h3,
+.verdict h3 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  letter-spacing: -0.006em;
+}
+
+.head p {
+  line-height: 1.45;
+  color: var(--fg-soft);
+}
+
+/* ---------- The three drives ---------- */
+
+.pick {
+  min-width: 0;
+  padding: 0 var(--s-4) var(--s-4);
+}
+
+.pickTitle {
+  margin-bottom: var(--s-2);
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.options {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 3rem;
+  padding: 0.5rem var(--s-3);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.option:hover,
+.option[data-on] {
+  background: var(--bg-up-2);
+}
+
+/* The chosen drive: the mark is filled and a rule stands at the row's edge. */
+.option[data-on] {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.mark::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform var(--fast) var(--ease);
+}
+
+.option[data-on] .mark {
+  border-color: var(--accent);
+}
+
+.option[data-on] .mark::after {
+  transform: scale(1);
+}
+
+/* The input itself is not drawn, so its focus ring goes round the row. */
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+@supports not selector(:has(*)) {
+  .option input:focus-visible + .mark {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+.optText {
+  display: grid;
+  line-height: 1.35;
+}
+
+.optName {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.option[data-on] .optName {
+  color: var(--fg-strong);
+}
+
+/* Shown where there is room: on a phone the three names say enough. */
+.optNote {
+  display: none;
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+/* ---------- The sheet ---------- */
+
+.sheet {
+  /* One metre across the sheet. The drawing is 780 m wide: 120 m to the left
+     of the planned line, the 600 m the handle can reach, and 60 m beyond. On
+     a phone it takes what the words beside it can spare. */
+  --u: clamp(0.15px, calc((100vw - 13rem) / 780), 0.4px);
+  --row-h: 4rem;
+  --head-h: 4.5rem;
+  --foot-h: 2rem;
+  --strip-w: calc(780 * var(--u));
+  --strip-left: var(--s-2);
+  /* The planned line, the off-route distance and the end of the scale. */
+  --x0: calc(120 * var(--u));
+  --x-limit: calc(420 * var(--u));
+  --x-max: calc(720 * var(--u));
+  position: relative;
+  padding-bottom: var(--foot-h);
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+}
+
+/* The table keeps its roles in the markup, so it can be laid out as a grid:
+   on a phone the drawing takes the left and each row reads name over result. */
+.table,
+.table thead,
+.table tbody {
+  display: block;
+}
+
+.headRow,
+.row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: calc(var(--strip-left) + var(--strip-w)) minmax(0, 1fr);
+  align-content: center;
+}
+
+.headRow {
+  height: var(--head-h);
+}
+
+.row {
+  height: var(--row-h);
+  border-top: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.headPlan,
+.headDrive,
+.plan,
+.drive {
+  grid-column: 2;
+  min-width: 0;
+  padding: 0 var(--s-3) 0 var(--s-2);
+  text-align: left;
+}
+
+/* On a phone a row is a name over a result, which needs no heading: the two
+   column headings are only read out. */
+.headPlan,
+.headDrive,
+.order {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.plan {
+  font-weight: 600;
+  line-height: 1.375rem;
+  color: var(--fg-strong);
+}
+
+.name {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* One fixed line, whether it holds a time or the word "Missed". */
+.drive {
+  display: flex;
+  align-items: center;
+  height: 1.75rem;
+  font-weight: 400;
+  color: var(--fg);
+}
+
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+}
+
+.done svg {
+  flex: none;
+  color: var(--accent);
+}
+
+/* ---------- The drawing ---------- */
+
+.strip {
+  position: absolute;
+  left: var(--strip-left);
+  top: var(--head-h);
+  width: var(--strip-w);
+  height: calc(var(--row-h) * 6);
+  pointer-events: none;
+}
+
+.strip > * {
+  position: absolute;
+}
+
+/* The scale the handle runs along: 0 to 600 m from the planned line. */
+.track,
+.trackFill {
+  left: var(--x0);
+  top: calc(var(--tap) / -2 - 1px);
+  height: 2px;
+  border-radius: 1px;
+}
+
+.track {
+  width: calc(600 * var(--u));
+  background: var(--line-strong);
+}
+
+.trackFill {
+  width: calc(var(--d) * var(--u));
+  background: var(--fg);
+}
+
+/* 300 m: farther than this from the planned line is off route. */
+.limit {
+  left: var(--x-limit);
+  top: calc(var(--tap) / -2);
+  bottom: 0;
+  border-left: 1px dashed var(--line-strong);
+}
+
+.scale {
+  top: calc(100% + 0.5rem);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  color: var(--fg-soft);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.scale::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.125rem);
+  height: 0.375rem;
+  border-left: 1px solid var(--line-strong);
+}
+
+.scale[data-at="zero"] {
+  left: var(--x0);
+}
+
+.scale[data-at="limit"] {
+  left: var(--x-limit);
+}
+
+.scale[data-at="max"] {
+  left: var(--x-max);
+}
+
+/* The planned route: straight down, from the start to the destination. */
+.planLine {
+  left: calc(var(--x0) - 1px);
+  top: calc(var(--row-h) / 2);
+  bottom: calc(var(--row-h) / 2);
+  border-left: 2px dotted var(--fg-soft);
+}
+
+/* A checkpoint's radius: 100 m to each side of it. The driven path has to
+   pass inside for the checkpoint to count as reached. */
+.ring {
+  left: var(--x0);
+  top: calc((var(--i) + 0.5) * var(--row-h));
+  width: calc(200 * var(--u));
+  height: min(2.25rem, calc(200 * var(--u)));
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fg);
+  opacity: 0.07;
+}
+
+/* The driven path, stretched to the strip: its line stays 2 px wide. */
+.driven {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--accent);
+}
+
+.driven path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The same path again, cut off at 300 m: what lies beyond is off route. Red,
+   and the words "Off route" stand beside it. */
+.beyond {
+  inset: 0;
+  clip-path: inset(-1rem -1rem -1rem var(--x-limit));
+}
+
+.beyond .driven {
+  color: var(--crit);
+}
+
+.stop {
+  left: var(--x0);
+  top: calc((var(--i) + 0.5) * var(--row-h));
+  transform: translate(-50%, -50%);
+}
+
+.stop[data-kind="stop"] {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--fg-soft);
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--fg);
+}
+
+/* Where the route starts (round) and where it ends (square). */
+.stop[data-kind="start"],
+.stop[data-kind="end"] {
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--fg);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.stop[data-kind="start"] {
+  border-radius: 50%;
+}
+
+.stop[data-kind="end"] {
+  border-radius: 2px;
+}
+
+/* Amber and broken, and the row beside it says "Missed". */
+.stop[data-missed] {
+  border-color: var(--warn);
+  border-style: dashed;
+}
+
+/* The handle, the line under it and the point on the path are moved with a
+   transform, in whole pixels where the browser can round: nothing is laid
+   out again while the handle is dragged, and the thin line stays sharp. */
+.guide,
+.apex,
+.handle {
+  transform: translateX(calc(var(--d) * var(--u)));
+  transform: translateX(round(calc(var(--d) * var(--u)), 1px));
+}
+
+/* From the handle down to the point on the path that it pulls. */
+.guide {
+  left: calc(var(--x0) - 0.5px);
+  top: calc(var(--tap) / -2);
+  height: calc(var(--tap) / 2 + var(--sy) * var(--row-h));
+  border-left: 1px solid var(--fg-soft);
+  opacity: 0.6;
+  transition: opacity var(--fast) var(--ease);
+}
+
+.apex {
+  left: var(--x0);
+  top: calc(var(--sy) * var(--row-h));
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: -0.3125rem 0 0 -0.3125rem;
+  border-radius: 50%;
+  background: var(--fg-strong);
+  box-shadow: 0 0 0 2px var(--bg);
+  transition: opacity var(--fast) var(--ease);
+}
+
+/* While the path eases from one drive to another the two are left out. */
+.sheet[data-busy] .guide,
+.sheet[data-busy] .apex {
+  opacity: 0;
+  transition: none;
+}
+
+/* Under the stretch it names. The dashed line passes behind it. */
+.offTag {
+  right: 0;
+  top: calc(var(--by) * var(--row-h) + 0.375rem);
+  background: var(--bg);
+}
+
+/* ---------- The handle ---------- */
+
+.pull {
+  position: absolute;
+  left: var(--strip-left);
+  top: 0;
+  width: var(--strip-w);
+  height: var(--head-h);
+}
+
+.pullLine {
+  position: absolute;
+  left: var(--x0);
+  top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+/* As wide as its longest value, so nothing beside it moves. */
+.pullValue {
+  display: inline-block;
+  min-width: 3.5em;
+  margin-left: 0.25em;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+/* A real range input, laid over the scale and made invisible. It runs half a
+   handle past each end, so the handle's centre covers exactly 0 to 600 m and
+   stands at the same distance as the point of the path under it. */
+.pullInput {
+  position: absolute;
+  left: calc(var(--x0) - var(--tap) / 2);
+  bottom: 0;
+  width: calc(600 * var(--u) + var(--tap));
+  height: var(--tap);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pullInput::-webkit-slider-runnable-track {
+  height: var(--tap);
+}
+
+.pullInput::-webkit-slider-thumb {
+  width: var(--tap);
+  height: var(--tap);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pullInput::-moz-range-track {
+  height: var(--tap);
+}
+
+.pullInput::-moz-range-thumb {
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: 0;
+}
+
+.handle {
+  position: absolute;
+  left: var(--x0);
+  bottom: calc(var(--tap) / 2);
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0 0 -0.875rem -0.875rem;
+  border-radius: 50%;
+  background: var(--fg-strong);
+  box-shadow: 0 0 0 2px var(--bg);
+  pointer-events: none;
+}
+
+/* Two small arrowheads: it moves sideways. */
+.handle::before,
+.handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  margin-top: -0.25rem;
+  border: 0.25rem solid transparent;
+}
+
+.handle::before {
+  left: 0.0625rem;
+  border-right-color: var(--bg);
+}
+
+.handle::after {
+  right: 0.0625rem;
+  border-left-color: var(--bg);
+}
+
+/* The input is invisible, so its focus ring is drawn round the handle. */
+.pullInput:focus-visible + .handle {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* ---------- What the lines mean ---------- */
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  background: var(--bg);
+  line-height: 1.4;
+  color: var(--fg-soft);
+  list-style: none;
+}
+
+.key li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  white-space: nowrap;
+}
+
+.keyPlan,
+.keyDriven,
+.keyRing,
+.keyLimit {
+  flex: none;
+  width: 1.5rem;
+}
+
+.keyPlan {
+  border-top: 2px dotted var(--fg-soft);
+}
+
+.keyDriven {
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.keyRing {
+  position: relative;
+  height: 0.875rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.keyRing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fg);
+  opacity: 0.07;
+}
+
+.keyLimit {
+  position: relative;
+  height: 1rem;
+}
+
+.keyLimit::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--line-strong);
+}
+
+/* ---------- The result ---------- */
+
+/* As tall as its longest sentence under two rows of tags, so the page under
+   the demo stays where it is whatever the result says. */
+.verdict {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  min-height: 11.5rem;
+  padding: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+/* The heading, then the tags: each goes on the line where it fits. */
+.verdictTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.verdictTop h3 {
+  margin-right: var(--s-2);
+}
+
+.tags {
+  display: contents;
+}
+
+/* Nothing wrong: the words stay in the text colour, only the tick is teal. */
+.fine svg {
+  color: var(--accent);
+}
+
+.why {
+  max-width: 44rem;
+  text-wrap: balance;
+}
+
+/* The narrowest phones: the sentence takes one line more. */
+@media (max-width: 22em) {
+  .verdict {
+    min-height: 13rem;
+  }
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 48em) {
+  .head {
+    padding: var(--s-5) var(--s-5) var(--s-3);
+  }
+
+  .pick {
+    padding: 0 var(--s-5) var(--s-5);
+  }
+
+  /* The three drives side by side, each with a line about it. */
+  .options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .option {
+    align-items: start;
+    padding: 0.75rem var(--s-3);
+  }
+
+  .mark {
+    margin-top: 0.1rem;
+  }
+
+  .optNote {
+    display: block;
+  }
+
+  /* Planned at the left, the drawing between, driven at the right. */
+  .sheet {
+    --u: 0.4px;
+    --head-h: 4.75rem;
+    --strip-left: calc((100% - var(--strip-w)) / 2);
+  }
+
+  .headRow,
+  .row {
+    grid-template-columns: minmax(0, 1fr) var(--strip-w) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .headRow {
+    align-content: end;
+    padding-bottom: 0.6875rem;
+  }
+
+  .headPlan,
+  .headDrive,
+  .order {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .headPlan,
+  .headDrive {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.375rem;
+    color: var(--fg-soft);
+  }
+
+  .headPlan,
+  .plan {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 0 var(--s-4);
+    text-align: right;
+  }
+
+  .headDrive,
+  .drive {
+    grid-column: 3;
+    grid-row: 1;
+    padding: 0 var(--s-4);
+  }
+
+  .order {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--fg-soft);
+  }
+
+  .offTag {
+    left: calc(var(--x-limit) + 0.5rem);
+    right: auto;
+  }
+
+  .key {
+    justify-content: center;
+    padding: var(--s-3) var(--s-5);
+  }
+
+  .verdict {
+    min-height: 8.75rem;
+    padding: var(--s-4) var(--s-5) var(--s-5);
+  }
+}
+
+@media (min-width: 64em) {
+  /* The route, the three drives and the key at the left; the sheet and its
+     result beside them. */
+  .demo {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-left: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet {
+    --u: 0.36px;
+    border-top: 0;
+  }
+
+  /* One under another, at the foot of the column: as tall as the result
+     beside it, so the two rules meet. */
+  .key {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 8.75rem;
+    margin-top: auto;
+    padding: var(--s-3) var(--s-5);
+    border-top: 1px solid var(--line);
+    background: none;
+  }
+
+  .verdict {
+    flex: 1;
+    background: var(--bg-up);
+  }
+}
+
+@media (min-width: 76em) {
+  .demo {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  }
+
+  .sheet {
+    --u: 0.48px;
+  }
+}

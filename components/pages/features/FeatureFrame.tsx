@@ -158,6 +158,7 @@ export default function FeatureFrame({ content, demo, planned }: FeatureFramePro
                 </li>
               ))}
             </ol>
+            {content.how.after ? <div className={s.howAfter}>{content.how.after}</div> : null}
             {content.how.note ? <Note>{content.how.note}</Note> : null}
           </div>
         </section>

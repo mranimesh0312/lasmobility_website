@@ -354,7 +354,7 @@ export default function SystemPreview() {
           </div>
           <div className={s.three}>
             <Stat value="46" label="Standard reports" note="PDF, Excel, CSV or Word. Emailed on a schedule if you want." />
-            <Stat value="24" label="Alert types" note="From overspeed to a fuel drop while parked." />
+            <Stat value="23" label="Alert types" note="From overspeed to a fuel drop while parked." />
             <Stat value="12" label="Languages" note="Including Hindi, Tamil, Kannada, Telugu and Arabic." />
           </div>
           <div className={s.two}>

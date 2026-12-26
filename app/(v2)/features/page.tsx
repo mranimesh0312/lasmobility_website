@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata = pageMeta({
   title: "Fleet management features",
   description:
-    "Live tracking, trips and replay, alerts, routes and checkpoints, driver safety and identification, fuel and temperature monitoring. See what each part of the vehicle reads.",
+    "Live tracking, trip replay, alerts, routes, driver safety and identification, fuel and temperature monitoring. See what each part of the vehicle reads.",
   path: "/features",
 });
 

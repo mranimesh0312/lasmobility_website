@@ -1,0 +1,757 @@
+/* One finished trip on one time axis. From the top: the stops as flags, the
+   route as a line with a capsule wherever the truck stood, the speed under
+   it, and the clock along the bottom. Every horizontal position in the plot
+   is a share of the trip's seventy minutes, so a stop lines up with the gap
+   in the speed below it. */
+
+.demo {
+  display: grid;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+  overflow: hidden;
+}
+
+/* ---------- The readout: the control, then time, speed and place ---------- */
+
+.bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3) var(--s-4);
+}
+
+/* Two classes: these have to win over the shared button's own rules. On a
+   small phone the control is its mark alone; its name is still read out. */
+.bar .go {
+  flex: none;
+  min-width: var(--control-h);
+  padding-inline: 0;
+  gap: 0;
+}
+
+.goInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.goWord {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.read {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.time,
+.kmh {
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--fg-strong);
+}
+
+.kmh {
+  white-space: pre;
+}
+
+.speed {
+  color: var(--fg-soft);
+}
+
+/* One line on a phone, whatever it says: the bar keeps its height while the
+   replay runs, so nothing under it moves. */
+.where {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  min-height: 1.75rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* A fixed width on a phone, so the status beside it starts at the same place
+   whatever the place is called. */
+.place {
+  flex: none;
+  width: 8.75rem;
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.status {
+  color: var(--fg-soft);
+}
+
+.still {
+  display: none;
+}
+
+/* ---------- The plot ---------- */
+
+.stage {
+  padding-block: var(--s-3) var(--s-4);
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.plot {
+  /* Row heights. The scrubber, and everything drawn under it, is sized from these. */
+  --flags-h: 3.25rem;
+  --ride-h: 2.75rem;
+  --names-h: 0.25rem;
+  --head-h: 1.875rem;
+  --chart-h: 6.25rem;
+  --zone-h: calc(var(--ride-h) + var(--names-h) + var(--head-h) + var(--chart-h));
+  /* The route line, measured from the top of the zone. */
+  --line-top: calc(var(--ride-h) - 0.625rem);
+  --rider-w: 2.5rem;
+  position: relative;
+  /* Half the scrubber's handle: the first and the last moment sit this far in. */
+  margin-inline: calc(var(--tap) / 2);
+}
+
+/* The stops, each a button standing over its own stretch of the timeline. */
+.flags {
+  position: relative;
+  height: var(--flags-h);
+}
+
+.flag {
+  position: absolute;
+  left: calc(var(--mid) * 1%);
+  top: 0;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  min-width: max(var(--tap), calc(var(--dur) * 1%));
+  height: 100%;
+  padding: 0 0.25rem 0.3rem;
+  border-radius: var(--radius);
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.flagName {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.flagTime {
+  font-size: 0.875rem;
+  color: var(--fg-soft);
+}
+
+.flag:hover .flagName,
+.flag[data-on] .flagName {
+  color: var(--fg-strong);
+}
+
+.flag:hover .flagName {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.flag:focus-visible {
+  outline-offset: -2px;
+}
+
+/* On a phone three full names do not fit along the line: the short ones are
+   shown and the full ones are still read out. */
+.long {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.zone {
+  position: relative;
+  height: var(--zone-h);
+}
+
+/* A stop, from the route down to the clock: the truck stood for this long. */
+.band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--fg);
+  opacity: 0.05;
+  transition: opacity var(--fast) var(--ease);
+}
+
+.band[data-on] {
+  opacity: 0.12;
+}
+
+/* The route and the speed trace are drawn twice. The dim copy is the whole
+   trip, drawn solid and faded as one group so that joins do not show. The
+   bright copy lies on top and is cut off at the playhead. */
+.tracks {
+  position: absolute;
+  inset: 0;
+  color: var(--fg);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.tracks[data-played] {
+  color: var(--accent);
+  opacity: 1;
+  clip-path: inset(-1rem calc(100% - var(--p) * 100%) -1rem -1rem);
+}
+
+.road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--line-top) - 1px);
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+/* Where the trip starts (round) and where it ends (square). */
+.cap {
+  position: absolute;
+  top: calc(var(--line-top) - 5px);
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+}
+
+.cap[data-end="start"] {
+  left: -5px;
+  border-radius: 50%;
+}
+
+.cap[data-end="end"] {
+  right: -5px;
+  border-radius: 2px;
+}
+
+/* A stop on the route: a capsule as long as the truck stood there. */
+.pill {
+  position: absolute;
+  top: calc(var(--line-top) - 7px);
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 7px;
+  background: var(--bg);
+}
+
+.trace,
+.over {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--chart-h);
+  overflow: visible;
+}
+
+.line,
+.over path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.area {
+  fill: currentColor;
+  fill-opacity: 0.12;
+}
+
+/* ---------- What is printed on the plot ---------- */
+
+.marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.zero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--chart-h) * var(--at));
+  border-top: 1px solid var(--line);
+}
+
+/* The speed the overspeed alert is set to. */
+.rule[data-limit] {
+  border-top: 1px dashed var(--line-strong);
+}
+
+.rule > span {
+  position: absolute;
+  right: 0;
+  bottom: 0.125rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+/* Amber, with the word beside it: the stretch driven above the limit. */
+.over path {
+  stroke: var(--warn);
+}
+
+/* Above the playhead: the line passes behind the word, not through it. */
+.alert {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--ride-h) + var(--names-h));
+  background: var(--bg);
+  transition: opacity var(--fast) var(--ease);
+}
+
+/* The label under the pointer would lie over the word: the word makes way
+   for it, and comes back when the pointer moves on. */
+.zone[data-yield] .alert {
+  opacity: 0;
+}
+
+.roadName,
+.joint {
+  display: none;
+}
+
+/* ---------- The scrubber ---------- */
+
+/* A real range input, laid over the route and the speed trace and made
+   invisible. Its handle is a full-height strip under the truck, so the truck
+   can be dragged and the timeline can be pressed anywhere. It runs half a
+   handle past each end of the plot: the handle's centre then covers exactly
+   the plot's width. */
+.scrub {
+  position: absolute;
+  left: calc(var(--tap) / -2);
+  top: 0;
+  width: calc(100% + var(--tap));
+  height: var(--zone-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.scrub::-webkit-slider-runnable-track {
+  height: var(--zone-h);
+}
+
+.scrub::-webkit-slider-thumb {
+  width: var(--tap);
+  height: var(--zone-h);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.scrub::-moz-range-track {
+  height: var(--zone-h);
+}
+
+.scrub::-moz-range-thumb {
+  width: var(--tap);
+  height: var(--zone-h);
+  border: 0;
+  border-radius: 0;
+}
+
+/* ---------- The playhead ---------- */
+
+.head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--p) * 100%);
+  width: 0;
+  pointer-events: none;
+}
+
+.stem {
+  position: absolute;
+  left: -1px;
+  top: var(--line-top);
+  bottom: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--fg-strong);
+}
+
+/* The truck rides just above the route line. */
+.rider {
+  position: absolute;
+  left: calc(var(--rider-w) / -2);
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  width: var(--rider-w);
+  height: calc(var(--line-top) - 0.625rem);
+}
+
+.dot {
+  position: absolute;
+  left: -7px;
+  top: calc(var(--line-top) - 7px);
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--fg-strong);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* The speed at the playhead, on the trace. */
+.speedDot {
+  position: absolute;
+  left: -5px;
+  bottom: calc(var(--v) * var(--chart-h) - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--fg-strong);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* The input is invisible, so its focus ring is drawn round the truck. */
+.scrub:focus-visible ~ .head::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--rider-w) / -2 - 0.3rem);
+  top: -0.125rem;
+  width: calc(var(--rider-w) + 0.6rem);
+  height: calc(var(--line-top) + 0.75rem);
+  border: 2px solid var(--focus);
+  border-radius: var(--radius-lg);
+}
+
+/* Under a mouse: the time and speed at that point, before anything is moved.
+   It follows the pointer by a transform, so nothing is laid out again. */
+.ghost {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  transform: translateX(var(--gx));
+  pointer-events: none;
+}
+
+.ghost::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--line-top);
+  bottom: 0;
+  border-left: 1px dashed var(--fg-soft);
+}
+
+.ghostTag {
+  position: absolute;
+  left: 0;
+  top: calc(var(--ride-h) + var(--names-h) + 0.125rem);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius);
+  background: var(--fg-strong);
+  color: var(--accent-fg);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  /* Kept as written: the space that pads a short speed counts towards the width. */
+  white-space: pre;
+  transform: translateX(-50%);
+}
+
+.ghost[data-side="l"] .ghostTag {
+  transform: translateX(-0.75rem);
+}
+
+.ghost[data-side="r"] .ghostTag {
+  transform: translateX(calc(0.75rem - 100%));
+}
+
+/* ---------- The clock along the bottom ---------- */
+
+.axis {
+  position: relative;
+  height: 2.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--fg-soft);
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.tick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 0.375rem;
+  border-left: 1px solid var(--line-strong);
+}
+
+.tick[data-wide] {
+  display: none;
+}
+
+.end {
+  position: absolute;
+  top: 0;
+  display: grid;
+  white-space: nowrap;
+}
+
+.end[data-end="end"] {
+  right: 0;
+  justify-items: end;
+}
+
+.endTime {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.ignition {
+  display: none;
+}
+
+/* ---------- What the platform keeps for the trip ---------- */
+
+.sum {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+}
+
+.sumHead h3 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  letter-spacing: -0.006em;
+}
+
+.sumHead p {
+  color: var(--fg-soft);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3) var(--s-4);
+}
+
+.facts > div {
+  display: grid;
+  align-content: start;
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line);
+  line-height: 1.35;
+}
+
+.facts dt {
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+.facts dd {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 30em) {
+  .bar .go {
+    min-width: 9rem;
+    padding-inline: 1.1rem;
+    gap: 0.6rem;
+  }
+
+  /* The control is as wide as its longest word needs, and the mark and the
+     word stand in its middle whichever word it is. */
+  .goWord {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .ignition {
+    display: inline;
+  }
+}
+
+@media (min-width: 48em) {
+  /* One line: the control, the time, the speed, then the place over its status. */
+  .bar {
+    display: flex;
+    gap: var(--s-5);
+    padding: var(--s-4) var(--s-5);
+  }
+
+  .read {
+    gap: var(--s-5);
+  }
+
+  .where {
+    display: grid;
+    gap: 0;
+    min-height: 0;
+    overflow: visible;
+    line-height: 1.3;
+  }
+
+  .place {
+    width: auto;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    min-height: 1.75rem;
+  }
+
+  .still {
+    display: block;
+    max-width: 15rem;
+    margin-left: auto;
+    line-height: 1.35;
+    text-align: right;
+    color: var(--fg-soft);
+  }
+
+  .stage {
+    padding-block: var(--s-4) var(--s-5);
+  }
+
+  .plot {
+    --ride-h: 3rem;
+    --chart-h: 7.5rem;
+    --rider-w: 3rem;
+    margin-inline: var(--s-6);
+  }
+
+  .flag {
+    padding-inline: 0.625rem;
+  }
+
+  .long {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .short {
+    display: none;
+  }
+
+  .sum {
+    padding: var(--s-4) var(--s-5) var(--s-5);
+  }
+
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  /* Room for the names of the roads, under the route line. */
+  .plot {
+    --ride-h: 3.5rem;
+    --names-h: 1.5rem;
+    --rider-w: 4rem;
+  }
+
+  .tick[data-wide] {
+    display: block;
+  }
+
+  .roadName {
+    display: block;
+    position: absolute;
+    top: var(--ride-h);
+    font-size: 0.875rem;
+    line-height: var(--names-h);
+    color: var(--fg-soft);
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  /* A small cross-stroke where one road gives way to the next. */
+  .joint {
+    display: block;
+    position: absolute;
+    top: calc(var(--line-top) - 5px);
+    width: 2px;
+    height: 10px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: var(--fg-low);
+  }
+}
+
+@media (min-width: 76em) {
+  .sum {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--s-6);
+  }
+
+  /* One row: the rules between the cells are not needed. */
+  .facts {
+    grid-template-columns: repeat(6, minmax(0, auto));
+    justify-content: space-between;
+  }
+
+  .facts > div {
+    padding-top: 0;
+    border-top: 0;
+  }
+}

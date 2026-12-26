@@ -41,9 +41,9 @@ export interface FeatureLink {
 
 export const FEATURES: FeatureLink[] = [
   { slug: "live-tracking", href: "/features/live-tracking", name: "Live tracking", line: "Where every vehicle is, right now", part: "tracker", status: "live" },
-  { slug: "route-analytics", href: "/features/route-analytics", name: "Trips and replay", line: "Replay any trip, stop by stop", part: "tracker", status: "live" },
+  { slug: "route-analytics", href: "/features/route-analytics", name: "Trips and replay", line: "Replay any trip, see every stop", part: "tracker", status: "live" },
   { slug: "route-optimization", href: "/features/route-optimization", name: "Routes and checkpoints", line: "Plan the route, see where the drive left it", part: "platform", status: "live" },
-  { slug: "smart-alerts", href: "/features/smart-alerts", name: "Alerts", line: "24 alert types, from overspeed to fuel theft", part: "platform", status: "live" },
+  { slug: "smart-alerts", href: "/features/smart-alerts", name: "Alerts", line: "23 alert types, from overspeed to fuel theft", part: "platform", status: "live" },
   { slug: "driver-safety", href: "/features/driver-safety", name: "Driver safety", line: "A score per driver, from the way they drive", part: "driver", status: "live" },
   { slug: "driver-identification", href: "/features/driver-identification", name: "Driver identification", line: "Know who drove, by key or card", part: "driver", status: "live" },
   { slug: "fuel-monitoring", href: "/features/fuel-monitoring", name: "Fuel monitoring", line: "Every fill and every drop in the tank", part: "tank", status: "live" },

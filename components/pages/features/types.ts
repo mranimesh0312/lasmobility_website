@@ -38,7 +38,9 @@ export interface FeatureContent {
     title: string;
     /** In order. Each step is one thing that happens, not a slogan. */
     steps: { title: string; body: string }[];
-    /** An honest limit or condition, printed after the steps. */
+    /** A reference that belongs with the steps and needs the full width: a list, a table. */
+    after?: ReactNode;
+    /** An honest limit or condition, printed last. */
     note?: ReactNode;
   };
 

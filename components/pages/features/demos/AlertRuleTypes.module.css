@@ -1,0 +1,59 @@
+/* The 23 alert types as a ruled list: what is watched at the left, the types
+   at the right. It sits under the steps in the page frame, at the full
+   width, and only sets its own text colours. */
+
+.title {
+  font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+  line-height: 1.2;
+}
+
+.intro {
+  max-width: 46rem;
+  margin-top: var(--s-2);
+  color: var(--fg-soft);
+}
+
+/* The gap marker under the list (printed while developing only). */
+.types :global(.need) {
+  display: inline-block;
+  margin-top: var(--s-4);
+}
+
+.list {
+  margin-top: var(--s-4);
+  border-top: 1px solid var(--line-strong);
+}
+
+.row {
+  display: grid;
+  gap: var(--s-1) var(--s-5);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.row dt {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.row dd {
+  color: var(--fg);
+}
+
+/* A type's name stays on one line; the list breaks between names. */
+.type {
+  white-space: nowrap;
+}
+
+/* Where these alerts come from, when they are not written as rules: a line of its own under the names. */
+.where {
+  display: block;
+  color: var(--fg-soft);
+}
+
+@media (min-width: 40em) {
+  .row {
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+  }
+}

@@ -205,6 +205,11 @@
   color: var(--fg-soft);
 }
 
+/* A reference under the steps (a list, a table), at the full width. */
+.howAfter {
+  margin-top: var(--s-8);
+}
+
 .note {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -455,6 +460,32 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--s-6);
   }
+
+  /* Names share one row and lines the next, so a name that wraps to two lines
+     does not push its own line below its neighbours'. */
+  @supports (grid-template-rows: subgrid) {
+    .relList > li,
+    .relLink {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+
+    .relLink {
+      height: auto;
+    }
+
+    .relName {
+      align-self: start;
+      align-content: flex-start;
+      min-height: 0;
+    }
+
+    .relArrow {
+      align-self: start;
+      margin-top: 0.1rem;
+    }
+  }
 }
 
 @media (min-width: 64em) {
@@ -516,6 +547,16 @@
 
   .step:last-child {
     padding-right: 0;
+  }
+
+  /* Titles share one row and texts the next, so a title that wraps in a
+     narrow column does not push its text out of line with its neighbours. */
+  @supports (grid-template-rows: subgrid) {
+    .step {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: var(--s-2);
+    }
   }
 
   .step::before {
