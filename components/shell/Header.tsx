@@ -239,8 +239,11 @@ export default function Header() {
       const pad = parseFloat(getComputedStyle(bar).paddingLeft) || 0;
       const min = edge.left + pad;
       const max = edge.right - pad - panel.offsetWidth;
-      // The first drawing in the card lines up with the button's own label.
-      const want = trigger.getBoundingClientRect().left - 12;
+      // The first thing in the card lines up with the button's own label: the
+      // card's content starts 1.5rem in from its edge.
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const label = trigger.getBoundingClientRect().left + (parseFloat(getComputedStyle(trigger).paddingLeft) || 0);
+      const want = label - 1.5 * rem;
       pop.style.setProperty("--pop-x", `${Math.round(Math.max(min, Math.min(want, max)))}px`);
       pop.style.setProperty("--pop-w", `${panel.offsetWidth}px`);
       pop.style.setProperty("--pop-h", `${panel.offsetHeight}px`);

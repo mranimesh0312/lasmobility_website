@@ -6,7 +6,11 @@
   gap: 0.5rem;
   height: var(--bar-h);
   padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
-  background: var(--nav-bg);
+  /* The theme's bar colour is a little see-through; over the page's own
+     surface it is solid, so the page does not show through the bar. */
+  background:
+    linear-gradient(var(--nav-bg), var(--nav-bg)),
+    var(--bg);
   border-top: 1px solid var(--line-strong);
 }
 

@@ -381,7 +381,7 @@ export default function Hero() {
           <label className={s.pickLabel} htmlFor={selectId}>
             Follow
           </label>
-          <select id={selectId} className={s.select} value={picked} onChange={(e) => pick(e.target.value)}>
+          <select id={selectId} className={s.select} data-pick="" value={picked} onChange={(e) => pick(e.target.value)}>
             <option value="">All vehicles</option>
             {HERO_FLEET_LIST.filter((v) => !tall || v.phone).map((v) => (
               <option key={v.id} value={v.id}>

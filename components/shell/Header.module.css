@@ -7,7 +7,11 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--nav-bg);
+  /* The theme's bar colour is a little see-through; laid over the page's own
+     surface it is solid, so nothing scrolling under the bar shows in it. */
+  background:
+    linear-gradient(var(--nav-bg), var(--nav-bg)),
+    var(--bg);
   border-bottom: 1px solid transparent;
   transition:
     background-color var(--med) var(--ease),
@@ -110,6 +114,7 @@
 .actions {
   display: flex;
   align-items: center;
+  flex: none;
   gap: var(--s-3);
   margin-inline-start: auto;
 }
@@ -120,6 +125,10 @@
 .actions .theme,
 .actions .demo {
   display: none;
+}
+
+.actions .demo {
+  white-space: nowrap;
 }
 
 .login {
@@ -216,7 +225,7 @@
 /* Each menu is laid out at its own natural size (the card is then given that
    size), so a menu never reflows while the card is moving. */
 .panel {
-  --col: 18rem;
+  --col: 19rem;
   position: absolute;
   inset: 0 auto auto 0;
   width: max-content;
@@ -229,11 +238,11 @@
 }
 
 .panel[data-menu="industries"] {
-  --col: 21rem;
+  --col: 23rem;
 }
 
 .panel[data-menu="company"] {
-  --col: 17.5rem;
+  --col: 18rem;
 }
 
 @keyframes panelIn {
@@ -324,6 +333,8 @@
   font-size: 0.9375rem;
   line-height: 1.35;
   color: var(--fg-soft);
+  /* Two even lines, not one long line and a word left over. */
+  text-wrap: balance;
 }
 
 /* An industry's vehicle, standing on the row's lower edge. */
@@ -462,6 +473,40 @@
 
   .menuBtn {
     display: none;
+  }
+}
+
+/* The first desktop widths: everything in the bar a little closer, so the
+   whole bar stays on one line. */
+@media (min-width: 70em) and (max-width: 74.99em) {
+  .bar {
+    gap: var(--s-3);
+  }
+
+  .logoArt {
+    height: 1.875rem;
+  }
+
+  .nav {
+    margin-inline-start: var(--s-3);
+  }
+
+  .item {
+    padding-inline: 0.45rem;
+  }
+
+  .item::after {
+    inset-inline: 0.45rem;
+  }
+
+  .actions {
+    gap: var(--s-2);
+  }
+}
+
+@media (min-width: 75em) and (max-width: 79.99em) {
+  .nav {
+    margin-inline-start: var(--s-4);
   }
 }
 

@@ -90,6 +90,7 @@ export function SelectField({
           {...select}
           id={id}
           className={`${s.control} ${s.select}`}
+          data-pick=""
           required={!optional}
           aria-invalid={error ? true : undefined}
           aria-describedby={described(id, hint, error)}

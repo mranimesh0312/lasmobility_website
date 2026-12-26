@@ -72,6 +72,8 @@
 }
 
 .select {
+  /* The list it opens is a card of the field's own surface. */
+  --pick-bg: var(--field-bg);
   padding-right: 3rem;
   cursor: pointer;
 }
@@ -88,6 +90,12 @@
   transform: translateY(-50%);
   color: var(--fg-soft);
   pointer-events: none;
+  transition: transform var(--med) var(--ease);
+}
+
+/* The arrow turns over while the list is open (where the browser can tell). */
+.selectWrap:has(select:open) .chevron {
+  transform: translateY(-50%) rotate(180deg);
 }
 
 .field[data-invalid] .control {

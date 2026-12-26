@@ -405,6 +405,95 @@ dialog {
 }
 }
 
+/* ---------- Dropdown lists ----------
+   Where the browser lets a page draw the list a <select> opens (Chrome and
+   Edge today), the list is a card of the surface the control sits on, like
+   the header's menus: the theme's line round it, a shadow under it, one row
+   per choice and a tick on the chosen one. Other browsers show the system's
+   own list, and phones their own picker, as before.
+
+   Outside the layer on purpose: a component sets "appearance: none" on its
+   own select, and a rule inside the layer could not take that back. */
+@supports (appearance: base-select) {
+  select[data-pick],
+  select[data-pick]::picker(select) {
+    appearance: base-select;
+  }
+
+  select[data-pick] {
+    align-items: center;
+  }
+
+  /* Each control draws its own arrow. */
+  select[data-pick]::picker-icon {
+    display: none;
+  }
+
+  select[data-pick]::picker(select) {
+    margin-block: var(--s-2);
+    padding: var(--s-2);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--pick-bg, var(--bg-up));
+    color: var(--fg);
+    box-shadow:
+      0 0 0 1px var(--line-strong),
+      0 2px 6px rgb(var(--black-rgb) / 0.2),
+      0 24px 48px -16px rgb(var(--black-rgb) / 0.5);
+    opacity: 0;
+    transition:
+      opacity var(--fast) var(--ease),
+      overlay var(--fast) allow-discrete,
+      display var(--fast) allow-discrete;
+  }
+
+  select[data-pick]::picker(select):popover-open {
+    opacity: 1;
+  }
+
+  @starting-style {
+    select[data-pick]::picker(select):popover-open {
+      opacity: 0;
+    }
+  }
+
+  select[data-pick] option {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: var(--tap);
+    padding: var(--s-1) var(--s-3);
+    border-radius: var(--radius);
+    background: none;
+    font-weight: 500;
+    color: var(--fg);
+    cursor: pointer;
+  }
+
+  select[data-pick] option:hover,
+  select[data-pick] option:focus-visible {
+    background: rgb(var(--accent-rgb) / 0.14);
+    color: var(--fg-strong);
+  }
+
+  select[data-pick] option:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  select[data-pick] option:checked {
+    font-weight: 600;
+    color: var(--fg-strong);
+  }
+
+  /* The tick, at the far end of the chosen row. */
+  select[data-pick] option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--accent);
+  }
+}
+
 /* ---------- Motion ---------- */
 
 /* Outside the layer on purpose: an important rule inside a layer would beat a
