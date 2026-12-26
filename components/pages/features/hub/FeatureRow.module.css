@@ -1,0 +1,79 @@
+/* A feature as a link: name, one line, arrow. The rule above or below it
+   belongs to the list it sits in. */
+
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.15rem var(--s-4);
+  min-height: var(--tap);
+  padding-block: var(--s-3);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.25;
+  color: var(--fg-strong);
+}
+
+.name :global(.tag) {
+  font-variation-settings: "wdth" 100;
+}
+
+.arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  flex: none;
+  color: var(--accent);
+  transition: transform var(--fast) var(--ease);
+}
+
+.line {
+  grid-column: 1;
+  line-height: 1.4;
+  color: var(--fg-soft);
+}
+
+.link:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover .arrow {
+  transform: translateX(4px);
+}
+
+.link:focus-visible {
+  outline-offset: 2px;
+}
+
+/* In a full-width list: the name, then its line, then the arrow, on one row. */
+@media (min-width: 48em) {
+  .link[data-wide] {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) auto;
+    column-gap: var(--s-6);
+    padding-block: var(--s-4);
+  }
+
+  .link[data-wide] .name {
+    font-size: 1.3125rem;
+  }
+
+  .link[data-wide] .arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .link[data-wide] .line {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

@@ -1,0 +1,830 @@
+/* One rule, the truck it watches and the list its alerts land in. Read from
+   the top on a phone and from the left on a wide screen: the rule, the
+   readings, the alerts. Nothing in it changes size while it runs. */
+
+.demo {
+  display: grid;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+  overflow: hidden;
+}
+
+.title {
+  font-size: 1.125rem;
+  letter-spacing: -0.006em;
+}
+
+/* The warning triangle: amber, always beside a word. */
+.warn {
+  flex: none;
+}
+
+.warnFill {
+  fill: var(--warn);
+  stroke: var(--warn);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.warnBang {
+  fill: none;
+  stroke: var(--accent-fg);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+/* A critical alert: the triangle is red, in the list, in the line that says it
+   and on the chart. The list and that line also say "Critical" in words, so
+   the colour never carries it alone. */
+.warn[data-critical] .warnFill,
+.mark[data-critical] .warnFill {
+  fill: var(--crit);
+  stroke: var(--crit);
+}
+
+/* ---------- The rule ---------- */
+
+.rule {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-4);
+}
+
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.kind {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  /* Narrow sides, so a name has its whole third of a 320 px screen. */
+  padding: 0 var(--s-1);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.kind + .kind {
+  border-left: 1px solid var(--line-strong);
+}
+
+.kind:hover {
+  background: var(--field-bg);
+}
+
+.kind:has(:checked) {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.kind:has(:focus-visible) {
+  z-index: 1;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+/* Reached by Tab, a control is scrolled clear of the site's sticky header and
+   of the bar fixed to the foot of a phone screen, not left under them. The
+   radio itself is a 1 px box in the middle of its label, so it asks for half
+   a label more. */
+.kind input {
+  scroll-margin-block: 7rem;
+}
+
+.range,
+.controls button {
+  scroll-margin-block: 5.5rem;
+}
+
+/* The rule as a sentence: two lines of words, the limit, and what happens. */
+.sentence {
+  display: grid;
+}
+
+.words {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fg-strong);
+}
+
+.words span {
+  display: block;
+}
+
+.limit {
+  margin-top: var(--s-1);
+  font-size: 3rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--fg-strong);
+  white-space: nowrap;
+}
+
+.unit {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: 0;
+  color: var(--fg-soft);
+}
+
+/* A thin track under a 44 px hit area. The part up to the handle is teal. */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--tap);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--accent) calc(0.75rem + (100% - 1.5rem) * var(--p, 0)),
+    var(--line-strong) 0
+  );
+}
+
+.range::-moz-range-track {
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.range::-moz-range-progress {
+  height: 2px;
+  background: var(--accent);
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: calc(1px - 0.75rem);
+  border: 0;
+  border-radius: 50%;
+  background: var(--fg-strong);
+  box-shadow: 0 0 0 3px var(--bg-up);
+}
+
+.range::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fg-strong);
+  box-shadow: 0 0 0 3px var(--bg-up);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--s-2);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  color: var(--fg-soft);
+}
+
+/* ---------- The truck and its readings ---------- */
+
+.watch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "reading"
+    "plot"
+    "status"
+    "controls";
+  align-content: start;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-4);
+  border-top: 1px solid var(--line-strong);
+  background: var(--bg);
+}
+
+.head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* Two classes: this has to win over the drawing's own full-width rule. */
+.head .art {
+  flex: none;
+  width: 3.5rem;
+}
+
+/* The reading's name, the reading, and what it means for the rule. The words
+   change with every reading, so each line keeps its height. */
+.reading {
+  grid-area: reading;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--s-1) var(--s-3);
+}
+
+.readName {
+  grid-column: 1 / -1;
+  line-height: 1.3;
+  color: var(--fg-soft);
+}
+
+.value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--fg-strong);
+  white-space: nowrap;
+}
+
+.value .unit {
+  font-size: 1.125rem;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  margin-bottom: 0.2rem;
+  padding: 0.15rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.state[data-over] {
+  border-color: var(--warn);
+  color: var(--fg-strong);
+}
+
+/* The narrowest screens (a 320 px phone, or a page zoomed to 400%): the
+   longest state, "Below the limit" with its triangle, leaves no room beside
+   "11.4 V", so the state always sits on its own line under the reading. */
+@media (max-width: 22.49em) {
+  .reading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .state {
+    justify-self: start;
+  }
+}
+
+/* The chart. Its drawing is sized from this box, in pixels. */
+.plot {
+  grid-area: plot;
+  position: relative;
+  height: 10.5rem;
+  min-width: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.chart {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.tick,
+.clock,
+.limitName {
+  font-size: 0.875rem;
+}
+
+.tick {
+  fill: var(--fg-soft);
+}
+
+.clock {
+  fill: var(--fg);
+  font-weight: 600;
+}
+
+/* The limit: a dashed line in a text colour, named where it starts. */
+.limitLine {
+  stroke: var(--fg-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.limitName {
+  fill: var(--fg);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+/* One line drawn twice: teal where the rule holds, amber where a reading
+   breaks it (over the limit, or for the battery under it). */
+.trace,
+.traceOver {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.traceOver {
+  stroke: var(--warn);
+}
+
+.pen {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.pen[data-over] {
+  fill: var(--warn);
+}
+
+/* The reading under the pointer: a hairline, a ring on the line, and its
+   value and time above the scale. */
+.cross {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.crossRod {
+  stroke: var(--fg-soft);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.crossRing {
+  fill: var(--bg);
+  stroke: var(--fg-strong);
+  stroke-width: 2;
+}
+
+.crossName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  fill: var(--fg-strong);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+/* An alert raised at a reading: the triangle stands over it. */
+.mark {
+  visibility: hidden;
+}
+
+.markRing {
+  fill: var(--bg);
+  stroke: var(--bg);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+/* What just happened, in words. Always room for two lines, so nothing under
+   it moves when the line changes. */
+.status {
+  grid-area: status;
+  min-height: 2.9em;
+  line-height: 1.45;
+  color: var(--fg);
+}
+
+/* An alert is said with its triangle, set in the first line of the words. The
+   negative margin lifts it a little and keeps its box shorter than the line,
+   so a line with the triangle is exactly as tall as one without. */
+.status .warn {
+  display: inline-block;
+  margin: -0.2rem 0.4rem 0 0;
+  vertical-align: middle;
+}
+
+.controls {
+  grid-area: controls;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* Two classes: this has to win over the shared button's own rules. "Pause"
+   and "Play" take the same room. */
+.controls .ctl {
+  min-width: 7.25rem;
+}
+
+/* ---------- The alerts list ---------- */
+
+.feed {
+  min-width: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.feedHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-4) var(--s-3);
+}
+
+.count {
+  flex: none;
+  color: var(--fg-soft);
+}
+
+/* Three rows on a phone, four from tablets up. The rows are always there,
+   empty or not, so an alert arriving moves nothing. */
+.list {
+  --row: 4.875rem;
+  border-top: 1px solid var(--line);
+}
+
+.item,
+.blank {
+  height: var(--row);
+  border-bottom: 1px solid var(--line);
+}
+
+.list > :last-child,
+.list > :nth-child(3) {
+  border-bottom: 0;
+}
+
+.list > :nth-child(n + 4) {
+  display: none;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon what when"
+    "icon detail detail"
+    "icon meta meta";
+  align-content: center;
+  column-gap: var(--s-3);
+  padding: 0 var(--s-4);
+  line-height: 1.35;
+  animation: arrive var(--med) var(--ease);
+}
+
+/* A new alert is washed amber once, as it lands. */
+.item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--warn);
+  opacity: 0;
+  pointer-events: none;
+  animation: wash 1.4s var(--ease);
+}
+
+.item[data-critical]::before {
+  background: var(--crit);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes wash {
+  from {
+    opacity: 0.2;
+  }
+}
+
+.item .warn {
+  grid-area: icon;
+  align-self: start;
+  margin-top: 0.05rem;
+}
+
+.what {
+  grid-area: what;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  color: var(--fg-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.when {
+  grid-area: when;
+  justify-self: end;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.detail {
+  grid-area: detail;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  grid-area: meta;
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+.sev::before {
+  content: " · ";
+}
+
+.blank {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--s-4);
+  color: var(--fg-soft);
+}
+
+/* ---------- The rest of the rule ---------- */
+
+.facts {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+  padding: var(--s-4);
+  border-top: 1px solid var(--line-strong);
+}
+
+.factsTitle {
+  font-size: 1rem;
+  font-variation-settings: "wdth" 100;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--fg-soft);
+}
+
+/* The name at the left, its value at the right, each as wide as its words.
+   The longest pair is 242 px of 286 on a 360 px phone (of 246 at 320), so
+   every row is one line: the list is the same height whichever rule is
+   picked, and nothing under it moves. (A fixed name column had no room to
+   spare.) */
+.factsList > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--s-2);
+  padding-block: 0.35rem;
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+}
+
+.factsList dt {
+  color: var(--fg-soft);
+}
+
+.factsList dd {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 30em) {
+  .rule,
+  .watch,
+  .facts {
+    padding: var(--s-5);
+  }
+
+  .feedHead {
+    padding: var(--s-5) var(--s-5) var(--s-3);
+  }
+
+  .value {
+    font-size: 2.5rem;
+  }
+
+  .plot {
+    height: 11rem;
+  }
+
+  .item,
+  .blank {
+    padding-inline: var(--s-5);
+  }
+}
+
+/* The rule beside the readings; the alerts list across the full width under both. */
+@media (min-width: 48em) {
+  .demo {
+    grid-template-columns: 20rem minmax(0, 1fr);
+  }
+
+  .rule {
+    gap: var(--s-4);
+  }
+
+  .ends {
+    margin-bottom: var(--s-3);
+  }
+
+  .watch {
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .feed,
+  .facts {
+    grid-column: 1 / -1;
+  }
+
+  .list > :nth-child(n + 4) {
+    display: grid;
+  }
+
+  .list > .blank:nth-child(n + 4) {
+    display: flex;
+  }
+
+  .list > :nth-child(3) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Wide rows: what happened and when on one line, the rest on the next. */
+  .list {
+    --row: 3.75rem;
+  }
+
+  .item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon what when"
+      "icon detail meta";
+  }
+
+  .meta {
+    font-size: 1rem;
+  }
+
+  /* The title, then three facts side by side, each name over its value: two
+     lines whichever rule is picked. A wrapping line would not do here, because
+     one rule's facts could fit on one line where another's need two. */
+  .facts {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--s-2) var(--s-6);
+    padding-block: var(--s-3);
+  }
+
+  .factsList {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    column-gap: var(--s-6);
+  }
+
+  .factsList > div {
+    display: block;
+    padding-block: 0;
+    border-top: 0;
+  }
+}
+
+@media (min-width: 64em) {
+  .demo {
+    grid-template-columns: 23rem minmax(0, 1fr);
+  }
+
+  /* The run's controls move up beside the truck. */
+  .watch {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head controls"
+      "reading reading"
+      "plot plot"
+      "status status";
+  }
+
+  .controls {
+    align-self: center;
+    flex-wrap: nowrap;
+  }
+
+  .words {
+    font-size: 1.375rem;
+  }
+
+  .limit {
+    font-size: 3.5rem;
+  }
+
+  .state {
+    margin-bottom: 0.3rem;
+  }
+
+  .plot {
+    height: 11.5rem;
+  }
+
+  /* Wide enough for every rule's facts on one line, name before value, like a line of small print. */
+  .factsList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-6);
+  }
+
+  .factsList > div {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: var(--s-2);
+  }
+}
+
+/* Three columns: the rule, the readings, the alerts. The whole demo fits
+   under the page's heading on a laptop screen. */
+@media (min-width: 84em) {
+  .demo {
+    grid-template-columns: 23rem minmax(0, 1fr) 24rem;
+  }
+
+  .feed {
+    grid-column: auto;
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .head .art {
+    display: none;
+  }
+
+  .watch {
+    grid-template-rows: auto auto minmax(11rem, 1fr) auto;
+  }
+
+  .plot {
+    height: auto;
+  }
+
+  .list {
+    --row: 4.875rem;
+  }
+
+  .item {
+    grid-template-areas:
+      "icon what when"
+      "icon detail detail"
+      "icon meta meta";
+  }
+
+  .meta {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 89em) {
+  .head .art {
+    display: block;
+  }
+}

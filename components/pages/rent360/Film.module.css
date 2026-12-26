@@ -1,0 +1,156 @@
+/* The film section: a few plain lines beside a poster with a play button. */
+
+/* The section takes focus when the link on the first screen jumps here. It is
+   not a control, so it shows no ring; the next Tab lands on the play button. */
+.film:focus,
+.film:focus-visible {
+  outline: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+}
+
+.head,
+.copy {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+}
+
+.copy p {
+  max-width: var(--measure);
+}
+
+.weight {
+  color: var(--fg-soft);
+}
+
+.threeD {
+  display: grid;
+  gap: var(--s-1);
+  margin-top: var(--s-2);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  color: var(--fg-soft);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--fg-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The poster and, after play, the player share this box, so nothing moves. */
+.player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+}
+
+.poster,
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video {
+  object-fit: contain;
+}
+
+/* The whole poster is the button. Its label sits on a solid plate in the
+   middle, clear of the title along the foot of the frame, so it reads on any
+   picture. */
+.play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-4);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The box clips at its edge, so both focus rings are drawn just inside it. */
+.play:focus-visible,
+.video:focus-visible {
+  outline-offset: -4px;
+}
+
+.playText {
+  display: grid;
+  min-height: 3.5rem;
+  align-content: center;
+  padding: var(--s-2) var(--s-5) var(--s-2) var(--s-4);
+  background: var(--white);
+  color: var(--surface-0);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.length {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--slate-600);
+}
+
+.playIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--brand-primary);
+  color: var(--on-accent);
+  border-radius: var(--radius) 0 0 var(--radius);
+  transition: background-color var(--fast) var(--ease);
+}
+
+.play:hover .playIcon {
+  background: var(--mist);
+}
+
+@media (min-width: 64em) {
+  .grid {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head player"
+      "copy player";
+    gap: var(--s-4) var(--s-8);
+  }
+
+  .head {
+    grid-area: head;
+    align-self: end;
+  }
+
+  .copy {
+    grid-area: copy;
+  }
+
+  .player {
+    grid-area: player;
+    align-self: center;
+  }
+}

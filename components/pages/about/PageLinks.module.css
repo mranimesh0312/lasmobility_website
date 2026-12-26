@@ -1,0 +1,66 @@
+/* Pages to read next: a ruled list, the name large, one line beside it. */
+
+.list {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name arrow"
+    "line arrow";
+  align-items: center;
+  gap: 0.15rem var(--s-5);
+  min-height: 4.75rem;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.name {
+  grid-area: name;
+  font-size: var(--step-h3);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: var(--fg-strong);
+}
+
+.line {
+  grid-area: line;
+  color: var(--fg-soft);
+  line-height: 1.45;
+}
+
+.arrow {
+  grid-area: arrow;
+  color: var(--accent);
+  transition: transform var(--med) var(--ease);
+}
+
+.link:hover .name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.link:hover .arrow {
+  transform: translateX(4px);
+}
+
+.link:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Room for the name and its line side by side. */
+@media (min-width: 48em) {
+  .link {
+    grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1fr) auto;
+    grid-template-areas: "name line arrow";
+    gap: var(--s-6);
+    min-height: 5.25rem;
+  }
+}

@@ -1,0 +1,622 @@
+/* The feature page frame. Every feature page has the same order (demo,
+   problem, how it works, hardware, related, questions), but each section is
+   set out in its own way: a masthead, a stage, a split, a line of stops, a
+   specification list, a short band of links, a list of questions. */
+
+/* ---------- 1. Top: breadcrumb, h1, lead ---------- */
+
+/* Compact on purpose: the demo below has to start on the first screen. */
+.top {
+  padding-block: var(--s-2) var(--s-5);
+}
+
+.topInner {
+  display: grid;
+  gap: var(--s-2);
+}
+
+/* A planned feature: the tag, with one plain sentence beside it. */
+.status {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--fg);
+}
+
+.status > :first-child {
+  flex: none;
+}
+
+.masthead {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.title {
+  max-width: 20ch;
+}
+
+.lead {
+  max-width: var(--measure);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  margin-top: var(--s-5);
+}
+
+/* ---------- 2. The demo stage ---------- */
+
+.stage {
+  /* A height a demo can take for its main area on wide screens, so the whole
+     demo fits under the header on a laptop. A demo may use it or ignore it. */
+  --demo-h: clamp(26rem, calc(100svh - var(--header-h) - 11rem), 40rem);
+  padding-bottom: calc(var(--section) * 0.6);
+}
+
+/* Phones: the title with the tag at its right, the hint under both. A tag too
+   long to sit beside the title drops to a line of its own. */
+.stageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-3);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.stageTitle {
+  flex: 1 1 11rem;
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.hint {
+  order: 2;
+  flex: 1 1 100%;
+  max-width: var(--measure);
+  color: var(--fg-soft);
+}
+
+.stageTag {
+  order: 1;
+  flex: none;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.demo {
+  min-width: 0;
+  margin-top: var(--s-5);
+}
+
+/* ---------- 3. The problem ---------- */
+
+.problemGrid {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.problemTitle {
+  max-width: 18ch;
+}
+
+.problemBody {
+  display: grid;
+  gap: var(--s-4);
+  max-width: var(--measure);
+  color: var(--fg-soft);
+}
+
+.problemBody p:first-child {
+  font-size: var(--step-lead);
+  line-height: 1.45;
+  color: var(--fg-strong);
+}
+
+.signs {
+  margin-top: var(--s-5);
+}
+
+.signs h3 {
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--fg-strong);
+  font-size: 1.125rem;
+  letter-spacing: -0.006em;
+}
+
+.signs li {
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--fg-strong);
+  text-wrap: pretty;
+}
+
+/* ---------- 4. How it works: stops along one line ---------- */
+
+.howTitle {
+  max-width: 22ch;
+  margin-bottom: var(--s-7);
+}
+
+/* Phones and tablets: the line runs down the left, from stop to stop. */
+.step {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+  max-width: 40rem;
+  padding: 0 0 var(--s-6) 2.5rem;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+/* The stop. */
+.step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+/* The line to the next stop. */
+.step::after {
+  content: "";
+  position: absolute;
+  left: calc(0.5rem - 1px);
+  top: calc(0.2rem + 1rem + 0.3rem);
+  bottom: 0.1rem;
+  width: 2px;
+  background: var(--line-strong);
+}
+
+.step:last-child::after {
+  display: none;
+}
+
+/* The last stop is where the line ends: filled. */
+.step:last-child::before {
+  background: var(--accent);
+}
+
+.step h3 {
+  font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+  line-height: 1.2;
+}
+
+.step p {
+  color: var(--fg-soft);
+}
+
+/* A reference under the steps (a list, a table), at the full width. */
+.howAfter {
+  margin-top: var(--s-8);
+}
+
+.note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-3);
+  max-width: 46rem;
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+  color: var(--fg-soft);
+}
+
+.note > svg {
+  margin-top: 0.12rem;
+  color: var(--accent);
+}
+
+/* Under the specification list the last row's rule already closes the list. */
+.hardware .note {
+  margin-top: var(--s-5);
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ---------- 5. Hardware: a specification list ---------- */
+
+.hwHead {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-6);
+}
+
+.hwHead h2 {
+  max-width: 18ch;
+}
+
+.hwList {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.hwRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--s-2) var(--s-4);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.hwName {
+  padding-top: 0.1rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.3;
+  color: var(--fg-strong);
+}
+
+.hwDetail {
+  grid-column: 1 / -1;
+  max-width: 44rem;
+  color: var(--fg-soft);
+}
+
+/* What a planned feature has not settled yet: words, not a tag. On phones
+   they take their own line, so a long answer cannot push the name aside. */
+.hwState {
+  grid-column: 1 / -1;
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+/* ---------- 6. Related features: a short band of links ---------- */
+
+.relGrid {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.relHead {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  align-content: start;
+}
+
+.relHead h2 {
+  font-size: var(--step-h3);
+  line-height: 1.12;
+}
+
+.relHead p {
+  max-width: 26rem;
+  color: var(--fg-soft);
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--fg-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+}
+
+.all:hover {
+  text-decoration-color: currentColor;
+}
+
+.all svg,
+.relArrow {
+  flex: none;
+  transition: transform var(--fast) var(--ease);
+}
+
+.all:hover svg {
+  transform: translateX(3px);
+}
+
+.relList {
+  display: grid;
+}
+
+.relLink {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: 0.2rem var(--s-4);
+  height: 100%;
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--line-strong);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.relName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  min-height: 2rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.2;
+  color: var(--fg-strong);
+}
+
+.relName :global(.tag) {
+  font-variation-settings: "wdth" 100;
+}
+
+.relArrow {
+  align-self: center;
+  color: var(--accent);
+}
+
+.relLine {
+  grid-column: 1 / -1;
+  line-height: 1.4;
+  color: var(--fg-soft);
+}
+
+.relLink:hover .relName {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.relLink:hover .relArrow {
+  transform: translateX(4px);
+}
+
+.relLink:focus-visible {
+  outline-offset: 4px;
+}
+
+/* ---------- 7. Questions ---------- */
+
+.qGrid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.qHead {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+  align-content: start;
+}
+
+.qHead h2 {
+  max-width: 16ch;
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 48em) {
+  .stageHead {
+    column-gap: var(--s-5);
+    padding-top: var(--s-6);
+  }
+
+  /* Title, hint and tag share one line when they fit. */
+  .stageTitle {
+    flex: 0 1 auto;
+  }
+
+  .hint {
+    order: 0;
+    flex: 1 1 18rem;
+    max-width: none;
+  }
+
+  .stageTag {
+    order: 0;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .hwRow {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--s-6);
+    padding-block: var(--s-5);
+  }
+
+  .hwName {
+    padding-top: 0;
+  }
+
+  .hwDetail {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hwNeed,
+  .hwState {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .hwState {
+    max-width: 15rem;
+    text-align: right;
+  }
+
+  .relList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
+
+  /* Names share one row and lines the next, so a name that wraps to two lines
+     does not push its own line below its neighbours'. */
+  @supports (grid-template-rows: subgrid) {
+    .relList > li,
+    .relLink {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+
+    .relLink {
+      height: auto;
+    }
+
+    .relName {
+      align-self: start;
+      align-content: flex-start;
+      min-height: 0;
+    }
+
+    .relArrow {
+      align-self: start;
+      margin-top: 0.1rem;
+    }
+  }
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-block: var(--s-5) var(--s-7);
+  }
+
+  /* The h1 at the left, the lead set against its last line at the right. */
+  .masthead {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: end;
+  }
+
+  .intro {
+    padding-bottom: 0.35rem;
+  }
+
+  .demo {
+    margin-top: var(--s-6);
+  }
+
+  /* The heading and the text under it at the left; the signs beside both. */
+  .problemGrid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: var(--s-9);
+    row-gap: var(--s-6);
+    align-items: start;
+  }
+
+  .problemTitle,
+  .problemBody {
+    grid-column: 1;
+  }
+
+  .signs {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0.6rem;
+  }
+
+  /* Nothing beside it: the heading takes the left, the text the right. */
+  .problemGrid:not([data-signs]) .problemBody {
+    grid-column: 2;
+    padding-top: 0.5rem;
+  }
+
+  /* The line turns to run across the page, a stop above each step. */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    row-gap: var(--s-8);
+  }
+
+  .step {
+    max-width: none;
+    padding: 2.5rem var(--s-6) 0 0;
+  }
+
+  .step:last-child {
+    padding-right: 0;
+  }
+
+  /* Titles share one row and texts the next, so a title that wraps in a
+     narrow column does not push its text out of line with its neighbours. */
+  @supports (grid-template-rows: subgrid) {
+    .step {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: var(--s-2);
+    }
+  }
+
+  .step::before {
+    top: 0;
+  }
+
+  .step::after {
+    left: calc(1rem + 0.4rem);
+    right: 0.4rem;
+    top: calc(0.5rem - 1px);
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+
+  .step p {
+    max-width: 24rem;
+  }
+
+  .hwHead {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+    margin-bottom: var(--s-7);
+  }
+
+  /* First line of the intro on the heading's first baseline. */
+  .hwIntro {
+    padding-top: 0.75rem;
+  }
+
+  .hwRow {
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr) auto;
+    gap: var(--s-8);
+  }
+
+  .relList[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .relList[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .qGrid {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+
+  .qHead {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+}
+
+@media (min-width: 76em) {
+  .relGrid {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+}

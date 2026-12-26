@@ -1,0 +1,248 @@
+/* One truck's day. The truck and its clock stay in view while the day's
+   events scroll past: a slim opaque bar on phones, a full panel on desktop.
+   Nothing here shows scroll progress. */
+
+.intro {
+  margin-bottom: var(--s-7);
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-5);
+}
+
+/* ---------- Phones: a slim bar under the header ---------- */
+
+.pin {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 3.75rem;
+  padding: var(--s-2) var(--gutter);
+  background: var(--bg-up);
+  border-block: 1px solid var(--line);
+}
+
+.barClock {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.02em;
+  color: var(--fg-strong);
+}
+
+.barTruck {
+  width: 5.25rem;
+  justify-self: center;
+}
+
+.barState {
+  font-weight: 600;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.board {
+  display: none;
+}
+
+/* ---------- The day ---------- */
+
+.steps {
+  display: grid;
+}
+
+.step {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.step:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.when > span:nth-child(2) {
+  color: var(--fg-soft);
+}
+
+.step h3 {
+  max-width: 26rem;
+}
+
+.text {
+  max-width: 34rem;
+  color: var(--fg-soft);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--tap);
+  justify-self: start;
+  font-weight: 600;
+  color: var(--fg-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.link svg {
+  transition: transform var(--fast) var(--ease);
+}
+
+.link:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Desktop: the panel beside the list ---------- */
+
+@media (min-width: 64em) {
+  .intro {
+    margin-bottom: var(--s-9);
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+
+  .pin {
+    top: calc(var(--header-h) + var(--s-6));
+    margin-inline: 0;
+  }
+
+  .bar {
+    display: none;
+  }
+
+  .board {
+    display: grid;
+    gap: var(--s-6);
+  }
+
+  .boardTop {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .clock {
+    font-size: clamp(4.5rem, 2rem + 6.4vw, 8rem);
+    font-weight: 700;
+    font-variation-settings: "wdth" var(--wide);
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: var(--fg-strong);
+  }
+
+  .place {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    font-size: var(--step-h3);
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .scene {
+    display: grid;
+  }
+
+  .flag {
+    display: flex;
+    align-items: flex-end;
+    min-height: 2.5rem;
+    padding-left: 34%;
+    margin-bottom: var(--s-2);
+  }
+
+  .truck {
+    width: min(27rem, 78%);
+    margin-left: 8%;
+  }
+
+  .readings {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: var(--s-5);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .readings dt {
+    color: var(--fg-soft);
+    font-size: 0.9375rem;
+  }
+
+  .readings dd {
+    font-weight: 600;
+    color: var(--fg-strong);
+    white-space: nowrap;
+  }
+
+  .steps {
+    padding-bottom: 12vh;
+  }
+
+  .step {
+    min-height: 40vh;
+    align-content: start;
+    padding-block: var(--s-6) var(--s-8);
+    padding-left: var(--s-6);
+    border-bottom: 0;
+    border-left: 3px solid var(--line);
+    transition: border-color var(--med) var(--ease);
+  }
+
+  .step:last-child {
+    min-height: 0;
+    padding-bottom: var(--s-6);
+  }
+
+  .step[data-active] {
+    border-left-color: var(--accent);
+  }
+
+  .step h3 {
+    font-size: clamp(1.625rem, 1rem + 1.4vw, 2.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 30rem;
+    color: var(--fg);
+    transition: color var(--med) var(--ease);
+  }
+
+  .step[data-active] h3 {
+    color: var(--fg-strong);
+  }
+
+  .text {
+    font-size: var(--step-lead);
+    line-height: 1.45;
+  }
+}

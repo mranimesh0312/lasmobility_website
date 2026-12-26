@@ -1,0 +1,243 @@
+/* Technology.
+   The first screen is the heading and the data path diagram (DataPath). A
+   photograph stands beside the heading on wide screens once it exists.
+   Below: sections split into a heading on the left and a ruled list of named
+   rows on the right, a pair of blocks on franchise branding and languages,
+   and questions. */
+
+/* ---------- 1. First screen ---------- */
+
+.top {
+  padding-block: var(--s-5) var(--section);
+}
+
+.head {
+  display: grid;
+  /* One column that may shrink: a photograph frame with a long brief must not widen the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  margin-block: var(--s-5) var(--s-7);
+}
+
+.headCopy {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+}
+
+.lead {
+  max-width: 40rem;
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-top: var(--s-6);
+  }
+
+  .head {
+    margin-block: var(--s-5) var(--s-7);
+  }
+
+  /* With the photograph: words on the left, picture on the right. */
+  .head:has(.photo) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: end;
+  }
+}
+
+/* ---------- Shared parts ---------- */
+
+.devNote:empty {
+  display: none;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.more:hover {
+  text-decoration-color: currentColor;
+}
+
+.more svg {
+  flex: none;
+  transition: transform var(--med) var(--ease);
+}
+
+.more:hover svg {
+  transform: translateX(3px);
+}
+
+/* A heading on the left, the matter on the right. */
+.split {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.splitCopy {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+}
+
+.splitCopy p:not([class]) {
+  max-width: 30rem;
+  line-height: 1.6;
+  color: var(--fg-soft);
+}
+
+/* Named rows under one heavy rule. */
+.rows {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.row {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.row dt {
+  font-size: var(--step-h3);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: var(--fg-strong);
+}
+
+.row dd {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+  line-height: 1.6;
+}
+
+.row dd p {
+  max-width: var(--measure);
+}
+
+@media (min-width: 40em) {
+  .row {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    column-gap: var(--s-6);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 64em) {
+  .split {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+
+  .row {
+    padding-block: var(--s-6);
+  }
+}
+
+/* ---------- 4. Branding and languages ---------- */
+
+.pair {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.brand,
+.languages {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+}
+
+.pairLead {
+  max-width: 32rem;
+  font-size: var(--step-lead);
+  line-height: 1.45;
+  color: var(--fg-soft);
+}
+
+.brandRows {
+  margin-top: var(--s-3);
+  border-top: 2px solid var(--fg-strong);
+}
+
+.brandRows > div {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 0.4fr) minmax(0, 1fr);
+  column-gap: var(--s-5);
+  align-items: baseline;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.brandRows dt {
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  color: var(--fg-strong);
+}
+
+.brandRows dd {
+  line-height: 1.5;
+}
+
+/* The language names, set large: the list is the picture. */
+.languageList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 0.9em;
+  margin-top: var(--s-3);
+  padding-top: var(--s-5);
+  border-top: 2px solid var(--fg-strong);
+  font-size: clamp(1.375rem, 1.15rem + 1.1vw, 2rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  color: var(--fg-strong);
+}
+
+@media (min-width: 64em) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-9);
+  }
+}
+
+/* ---------- 7. Keep reading ---------- */
+
+.next {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.nextTitle {
+  font-size: var(--step-h3);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+@media (min-width: 64em) {
+  .next {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+
+  .nextTitle {
+    padding-top: var(--s-5);
+  }
+}

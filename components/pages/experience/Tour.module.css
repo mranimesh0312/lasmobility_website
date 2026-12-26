@@ -1,0 +1,405 @@
+/* The two 3D tour pages: the light first screen, the few lines kept above a
+   running tour, and the way out after it. The tours themselves keep their own
+   styles (see runners/). */
+
+/* ---------- First screen ---------- */
+
+/* Three blocks, in reading order: the words and the button, the still, and
+   the small print. Phones stack them, so the still starts inside the first
+   screen; laptops put the still beside the other two. */
+.first {
+  position: relative;
+  padding-block: var(--s-5) var(--s-7);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+}
+
+.title {
+  max-width: 14ch;
+}
+
+.lead {
+  max-width: 34rem;
+}
+
+/* The button, and under it one block that holds either the size of the
+   download or the loading lines. The two share a grid cell, so the block is
+   as tall as the taller one and the still below does not move when the
+   button is pressed. The failure note is rare and takes its own room. */
+.start {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+  width: 100%;
+  max-width: 34rem;
+  margin-top: var(--s-2);
+}
+
+.status {
+  display: grid;
+  width: 100%;
+}
+
+.status > * {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.status > [data-on] {
+  visibility: visible;
+}
+
+.weight {
+  color: var(--fg-soft);
+}
+
+.progress {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+}
+
+.progress li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-2);
+}
+
+.progress span:first-child {
+  min-width: 8.5rem;
+  color: var(--fg-soft);
+}
+
+.progress span:last-child {
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+
+.fail {
+  color: var(--warn);
+}
+
+.fail:not([data-on]) {
+  display: none;
+}
+
+/* A link inside a sentence: kept in one piece, and given a finger-sized box
+   without moving the lines around it. */
+.fail a,
+.runLine a {
+  display: inline-block;
+  padding-block: 0.75rem;
+  margin-block: -0.75rem;
+}
+
+/* Shown only to a visitor whose device asks for less motion. */
+.calm {
+  display: none;
+  max-width: 34rem;
+  color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calm {
+    display: block;
+  }
+}
+
+/* The still picture. Phones: edge to edge. */
+.figure {
+  position: relative;
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.figure img {
+  width: 100%;
+  background: var(--bg-up);
+}
+
+.caption {
+  padding: var(--s-2) var(--gutter) 0;
+  font-size: var(--step-small);
+  color: var(--fg-soft);
+}
+
+/* The small print: which screens the tour suits, what its data is, and the
+   same content without 3D. */
+.more {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+}
+
+.notes {
+  display: grid;
+  gap: var(--s-2);
+  max-width: 34rem;
+  color: var(--fg-soft);
+}
+
+.alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-2);
+  color: var(--fg-soft);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--fg-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Laptops: the words and the small print in one column, the still beside
+   them in a frame. */
+@media (min-width: 64em) {
+  .first {
+    padding-block: var(--s-7) var(--s-8);
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    grid-template-areas:
+      "copy figure"
+      "more figure";
+    gap: var(--s-2) var(--s-8);
+  }
+
+  .copy {
+    grid-area: copy;
+    align-self: end;
+  }
+
+  .more {
+    grid-area: more;
+    align-self: start;
+    width: 100%;
+    max-width: 34rem;
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .figure {
+    grid-area: figure;
+    align-self: center;
+    margin-inline: 0;
+  }
+
+  .figure img {
+    border-radius: var(--radius-lg);
+  }
+
+  .caption {
+    padding-inline: 0;
+  }
+}
+
+/* The platform tour, on a wide screen: the still fills the first screen the
+   way the tour's own stage does, the vehicle at the right and the words at the
+   left, so pressing start changes the picture and not the layout. */
+@media (min-width: 76em) {
+  .first[data-layout="bleed"] {
+    display: grid;
+    align-items: center;
+    min-height: min(calc(100svh - var(--header-h) - 1px), 58rem);
+    padding-block: var(--s-7);
+  }
+
+  .first[data-layout="bleed"] .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "more";
+  }
+
+  .first[data-layout="bleed"] .copy,
+  .first[data-layout="bleed"] .more {
+    max-width: 31rem;
+  }
+
+  /* Out of the grid: the figure is the section's whole box. (align-self has
+     to go back to its default, or an absolutely placed box keeps its own
+     height and is centred instead of being stretched.) */
+  .first[data-layout="bleed"] .figure {
+    position: absolute;
+    inset: 0;
+    grid-area: auto;
+    align-self: auto;
+    overflow: hidden;
+  }
+
+  .first[data-layout="bleed"] .figure picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  .first[data-layout="bleed"] .figure img {
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 100% 50%;
+    border-radius: 0;
+  }
+
+  /* Darkens the picture behind the words; nothing decorative. */
+  .first[data-layout="bleed"] .figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(var(--surface-0-rgb) / 0.92) 0%, rgb(var(--surface-0-rgb) / 0.7) 28%, rgb(var(--surface-0-rgb) / 0) 56%);
+    pointer-events: none;
+  }
+
+  /* The caption sits in the picture's bottom corner, level with the chat
+     button that is fixed there and a clear step to its left. */
+  .first[data-layout="bleed"] .caption {
+    position: absolute;
+    z-index: 1;
+    right: max(4.75rem, calc((100% - var(--wrap)) / 2));
+    bottom: 2.1rem;
+    padding: 0;
+  }
+}
+
+/* ---------- Above a running tour (the rental journey has no heading of its own) ---------- */
+
+.runHead {
+  padding-block: var(--s-4) var(--s-5);
+  /* One step up from ink: the tone the old journey page is drawn on, so the
+     heading and the tour read as one surface. */
+  background: var(--bg-up);
+}
+
+.runInner {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+}
+
+.runTitle {
+  font-size: var(--step-h2);
+}
+
+.runLine {
+  max-width: 40rem;
+  color: var(--fg-soft);
+}
+
+.runLine a {
+  color: var(--fg-strong);
+  text-decoration-color: var(--line-strong);
+}
+
+.runLine a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- The way out, after a tour ---------- */
+
+.out {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.outHead {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+}
+
+.outTitle {
+  max-width: 22ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  margin-top: var(--s-2);
+}
+
+/* Where each part of the tour continues: a ruled list, two columns when
+   there is room. */
+.pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line-strong);
+}
+
+.pages a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--s-4);
+  min-height: 4.25rem;
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.pageName {
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  color: var(--fg-strong);
+}
+
+.pageLine {
+  grid-column: 1;
+  color: var(--fg-soft);
+}
+
+.pages svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--accent);
+  transition: transform var(--med) var(--ease);
+}
+
+.pages a:hover .pageName {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.pages a:hover svg {
+  transform: translateX(3px);
+}
+
+@media (min-width: 64em) {
+  .out {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--s-8);
+  }
+
+  .out[data-plain] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

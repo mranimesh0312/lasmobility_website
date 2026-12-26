@@ -1,0 +1,388 @@
+/* Four small charts for the AI bench. Shapes are sized in percent of a plot
+   whose height is fixed, so the space is held before anything is drawn and a
+   chart never changes the height of the page when the case changes. */
+
+.chart {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.plot {
+  position: relative;
+  height: 11rem;
+  /* Room for the scale's numbers. */
+  margin: 0.75rem 0 0 3.25rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* ---------- Scale ---------- */
+
+.scale {
+  position: absolute;
+  inset: 0;
+}
+
+.tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid var(--line);
+}
+
+.tickLabel {
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  top: 0;
+  transform: translateY(-50%);
+  font-size: var(--step-small);
+  line-height: 1;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+/* ---------- Bars ---------- */
+
+.cols {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+}
+
+.pair,
+.single {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  padding-inline: 14%;
+}
+
+.single {
+  padding-inline: 22%;
+}
+
+.expected,
+.measured {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.expected {
+  border: 1px solid var(--fg-soft);
+  border-bottom: 0;
+}
+
+.measured {
+  background: var(--accent);
+}
+
+/* The part of a day's fuel that is above what the model expected. */
+.over {
+  position: absolute;
+  inset: 0 0 auto;
+  min-height: 2px;
+  background: var(--warn);
+}
+
+.value {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.2rem);
+  transform: translateX(-50%);
+  font-size: var(--step-small);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--fg-strong);
+}
+
+/* A level drawn across the plot with its name at the right. */
+.mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid var(--fg-soft);
+}
+
+.mark span {
+  position: absolute;
+  right: 0;
+  bottom: 0.25rem;
+  padding-left: 0.4rem;
+  background: var(--bg);
+  font-size: var(--step-small);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--fg);
+}
+
+.mark[data-kind="flag"] {
+  border-top: 2px dashed var(--warn);
+}
+
+.mark[data-kind="flag"] span {
+  top: 0.35rem;
+  bottom: auto;
+  color: var(--warn);
+}
+
+/* The fleet line is the top edge of the plot: its name sits just above. */
+.mark[data-kind="top"] span {
+  bottom: 0.2rem;
+}
+
+.xAxis {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-left: 3.25rem;
+  font-size: var(--step-small);
+  color: var(--fg-soft);
+  text-align: center;
+}
+
+/* ---------- Line chart ---------- */
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.driven,
+.projected,
+.limit,
+.booked,
+.now {
+  fill: none;
+  stroke-width: 2px;
+}
+
+.driven {
+  stroke: var(--accent);
+  stroke-linejoin: round;
+}
+
+.projected {
+  stroke: var(--warn);
+  stroke-dasharray: 6 5;
+}
+
+.limit {
+  stroke: var(--fg-soft);
+  stroke-width: 1px;
+  stroke-dasharray: 2 4;
+}
+
+.now,
+.booked {
+  stroke: var(--line-strong);
+  stroke-width: 1px;
+}
+
+.booked {
+  stroke-dasharray: 4 4;
+}
+
+.dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.dot[data-kind="flag"] {
+  background: var(--warn);
+}
+
+.xMarks {
+  position: relative;
+  height: 1.4rem;
+  margin-left: 3.25rem;
+  font-size: var(--step-small);
+  color: var(--fg-soft);
+}
+
+.xMarks span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.xMarks span[data-at="start"] {
+  transform: none;
+}
+
+.xMarks span[data-at="end"] {
+  transform: translateX(-100%);
+  padding-right: 0;
+}
+
+.xMarks span[data-kind="flag"] {
+  font-weight: 600;
+  color: var(--warn);
+}
+
+/* ---------- One day of stops ---------- */
+
+.day {
+  position: relative;
+  margin-top: 0.75rem;
+  padding-bottom: 1.6rem;
+}
+
+.dayTrack {
+  position: relative;
+  height: 3rem;
+  border-block: 1px solid var(--line-strong);
+  background: var(--field-bg);
+}
+
+.stopBar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 4px;
+  background: var(--accent);
+}
+
+.stopBar[data-new] {
+  background: var(--warn);
+}
+
+.hours {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.3rem;
+  font-size: var(--step-small);
+  color: var(--fg-soft);
+}
+
+.hours span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  line-height: 1.3rem;
+}
+
+.hours span:first-child {
+  transform: none;
+}
+
+.hours span:last-child {
+  transform: translateX(-100%);
+}
+
+.stops {
+  width: 100%;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.stops th {
+  padding: 0.35rem 0.5rem 0.35rem 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-weight: 600;
+  color: var(--fg-soft);
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.stops td {
+  padding: 0.4rem 0.5rem 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.stops th:last-child,
+.stops td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.stops td:first-child {
+  white-space: nowrap;
+}
+
+.stops tr[data-new] td {
+  font-weight: 600;
+  color: var(--warn);
+}
+
+.flag {
+  display: inline-block;
+  margin: -0.15rem 0.35rem 0 0;
+  vertical-align: middle;
+}
+
+/* ---------- Under the chart ---------- */
+
+.caption {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+  color: var(--fg);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.key i {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.swMeasured {
+  background: var(--accent);
+}
+
+.swExpected {
+  border: 1px solid var(--fg-soft);
+}
+
+.swOver {
+  background: var(--warn);
+}
+
+.key .swFlagLine,
+.key .swLine,
+.key .swDash {
+  width: 1.4rem;
+  height: 0;
+}
+
+.swFlagLine {
+  border-top: 2px dashed var(--warn);
+}
+
+.swLine {
+  border-top: 2px solid var(--accent);
+}
+
+.swDash {
+  border-top: 2px dashed var(--warn);
+}

@@ -16,6 +16,9 @@
 
 $gutter: $spacing-4;
 $header: var(--site-header-h, 69px);
+// A bar fixed to the foot of the screen (the new site's phone bar). The
+// pinned screen stops above it. Nothing sets it on the old site: 0.
+$bar: var(--site-bar-h, 0px);
 // Scroll length of the pinned story in svh; mirrored by HERO_SPAN and
 // CHAPTER_SPAN in StoryStatic.tsx.
 $hero-span: 30;
@@ -291,7 +294,7 @@ $fade-in: 0.26s;
 @media (max-width: 991px) {
   .story {
     // The pinned screen itself, plus the scroll that drives it.
-    height: calc(100svh - #{$header} + #{$hero-span + $chapters * $chapter-span} * 1svh);
+    height: calc(100svh - #{$header} - #{$bar} + #{$hero-span + $chapters * $chapter-span} * 1svh);
   }
 
   .pin {
@@ -299,7 +302,7 @@ $fade-in: 0.26s;
     top: $header;
     display: flex;
     flex-direction: column;
-    height: calc(100svh - #{$header});
+    height: calc(100svh - #{$header} - #{$bar});
   }
 
   // The stage takes whatever the copy leaves. Its height never changes while

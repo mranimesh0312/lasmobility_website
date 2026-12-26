@@ -1,0 +1,163 @@
+/* Education: the school gate. A building, one bus inside the school's
+   geofence, and the list of buses the geofence logged in that morning. */
+
+.scene {
+  --unit: 0.52px;
+  --lane: 2rem;
+  display: grid;
+  gap: var(--s-4);
+  max-width: 38rem;
+  /* The clock is sized from the scene's own width: beside the words it is a narrow column. */
+  container-type: inline-size;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  color: var(--fg-soft);
+}
+
+/* ---------- The gate: fence, school, bus, road ---------- */
+
+.gate {
+  position: relative;
+  padding-top: var(--s-3);
+}
+
+/* The geofence stands on the kerb: three dashed sides, open to the road. */
+.fence {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  bottom: var(--lane);
+  left: var(--s-3);
+  border: 2px dashed var(--accent);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.fenceName {
+  position: absolute;
+  top: 0;
+  left: var(--s-3);
+  padding-inline: var(--s-2);
+  background: var(--bg);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent);
+  transform: translateY(-50%);
+}
+
+/* Two classes: the shared road sets its own height on the same element. */
+.gate .lane {
+  --road-h: var(--lane);
+}
+
+.ground {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: end;
+  min-width: 0;
+  padding: var(--s-6) var(--s-5) 0;
+}
+
+/* The building stands on the kerb. Only the bus is in the road. */
+.school {
+  width: 100%;
+  height: auto;
+  margin-bottom: calc(var(--lane) * 0.34);
+}
+
+.wall {
+  fill: var(--bg);
+  stroke: var(--fg-strong);
+  stroke-width: 2;
+}
+
+.pane {
+  fill: var(--mist);
+  stroke: var(--fg-strong);
+  stroke-width: 1.5;
+}
+
+.dark {
+  fill: var(--fg-strong);
+}
+
+.flag {
+  fill: var(--accent);
+}
+
+.line {
+  fill: none;
+  stroke: var(--fg-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrival {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+}
+
+.clock {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  font-size: clamp(2rem, 9cqw, 3.25rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--fg-strong);
+}
+
+.arrival .bus {
+  margin-top: var(--s-3);
+}
+
+/* ---------- The morning's arrivals ---------- */
+
+.logTitle {
+  padding-bottom: var(--s-2);
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+  gap: var(--s-3);
+  padding-block: var(--s-2);
+  border-top: 1px solid var(--line);
+  color: var(--fg-soft);
+}
+
+.log li[data-here] {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+@media (min-width: 30em) {
+  .scene {
+    --unit: 0.7px;
+    --lane: 2.25rem;
+  }
+}
+
+@media (min-width: 48em) {
+  .scene {
+    --unit: 0.88px;
+    --lane: 2.5rem;
+  }
+
+  .ground {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--s-5);
+    padding-inline: var(--s-6);
+  }
+}

@@ -1,0 +1,78 @@
+/* Rent360 on the home page: the pitch at the left, one example rental set
+   out as a ledger at the right. A ledger, not a row of cards. */
+
+.grid {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+  align-content: start;
+}
+
+.copy :global(.label) {
+  margin-bottom: 0;
+}
+
+.ledgerHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--fg-strong);
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.ledger li {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 0.15rem var(--s-4);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.when {
+  grid-row: span 2;
+  color: var(--fg-soft);
+}
+
+.step {
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  color: var(--fg-strong);
+}
+
+.kept {
+  color: var(--fg-soft);
+}
+
+@media (min-width: 48em) {
+  .ledger li {
+    grid-template-columns: 7rem 8.5rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .when {
+    grid-row: auto;
+  }
+}
+
+/* Side by side only when the table keeps a readable line length. */
+@media (min-width: 76em) {
+  .grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+
+  .copy {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+}

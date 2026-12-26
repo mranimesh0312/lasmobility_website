@@ -1,0 +1,189 @@
+/* The application form, set on the white sheet. Two fields to a line where
+   there is room, one to a line on a phone. */
+
+.form {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.fields {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.roleCell {
+  display: grid;
+  gap: 0.1rem;
+}
+
+/* Where the chosen role is based, and the way back to its description. */
+.back {
+  color: var(--fg-soft);
+  line-height: 1.4;
+}
+
+.back a {
+  display: inline-block;
+  padding-block: 0.7rem;
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+
+/* ---------- The resume ---------- */
+
+/* Three classes deep, so these win over the shared field in any state. */
+.file.file input[type="file"] {
+  padding: 0.45rem 0.6rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.file.file input[type="file"]:disabled {
+  cursor: not-allowed;
+}
+
+.file.file input[type="file"]::file-selector-button {
+  margin-right: 0.85rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-up);
+  color: var(--fg-strong);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.file.file input[type="file"]:hover:not(:disabled)::file-selector-button {
+  border-color: var(--fg-strong);
+}
+
+/* ---------- The cover letter ---------- */
+
+.cover {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.counter {
+  justify-self: end;
+  color: var(--fg-soft);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Send ---------- */
+
+.send {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* Two classes, so this wins over the shared button whatever order the files load in. */
+.send .sendButton {
+  width: 100%;
+}
+
+.note {
+  max-width: 30rem;
+  color: var(--fg-soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.note a {
+  color: var(--fg-strong);
+}
+
+/* ---------- When it fails ---------- */
+
+.fail {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 2px solid var(--crit);
+  border-radius: var(--radius);
+  color: var(--fg-strong);
+}
+
+.fail > svg {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--crit);
+}
+
+.failTitle {
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.fail a {
+  color: inherit;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- When it is sent ---------- */
+
+.done {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  align-content: start;
+  padding-block: var(--s-2);
+}
+
+.done:focus-visible {
+  outline-offset: 8px;
+}
+
+.doneMark {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.doneTitle {
+  font-size: var(--step-h3);
+  line-height: 1.15;
+}
+
+.done p {
+  max-width: 34rem;
+}
+
+.done strong {
+  color: var(--fg-strong);
+}
+
+.held {
+  line-height: 1.7;
+}
+
+@media (min-width: 40em) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  .send {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .send .sendButton {
+    width: auto;
+    min-width: 14rem;
+  }
+}

@@ -1,0 +1,381 @@
+/* The solutions hub: a question, five answers, then one section per answer.
+   The page's main visual is the picker itself (ProblemPicker). */
+
+/* ---------- First screen ---------- */
+
+.top {
+  padding-block: var(--s-6) var(--s-7);
+}
+
+.topHead {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-6);
+}
+
+.topHead h1 {
+  max-width: 16ch;
+}
+
+.topAside {
+  margin-top: var(--s-4);
+}
+
+.topAside a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: var(--tap);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+}
+
+.topAside a:hover {
+  text-decoration-color: currentColor;
+}
+
+.topAside svg {
+  flex: none;
+  color: var(--accent);
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-block: var(--s-7) var(--s-8);
+  }
+
+  .topHead {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--s-8);
+    align-items: end;
+  }
+
+  .topHead :global(.lead) {
+    padding-bottom: 0.3em;
+  }
+}
+
+/* ---------- One section per problem ---------- */
+
+/* The site menu jumps to these. The page keeps a little air above a jump
+   target; here the section's own coloured edge should meet the header. */
+.problem,
+.ops {
+  scroll-margin-top: -1rem;
+}
+
+/* A jump moves focus to the section so that the next Tab starts inside it.
+   The section is not a control, so it shows no ring of its own. */
+.problem:focus-visible,
+.ops:focus-visible {
+  outline: none;
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.head {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  align-content: start;
+}
+
+.head h2 {
+  max-width: 17ch;
+}
+
+/* The problem's name, and "Your pick" once the visitor has chosen it. The
+   height is held so the mark can appear without moving the heading. */
+.kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  min-height: 2rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.widget {
+  min-width: 0;
+}
+
+.facts {
+  border-top: 1px solid var(--line-strong);
+}
+
+.facts > div {
+  display: grid;
+  gap: var(--s-1);
+  align-content: start;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.facts dd {
+  max-width: var(--measure);
+}
+
+.links h3 {
+  margin-bottom: var(--s-3);
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: -0.006em;
+}
+
+.links ul {
+  border-top: 1px solid var(--line-strong);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--s-4);
+  align-items: center;
+  min-height: 4rem;
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.linkName {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--fast) var(--ease);
+}
+
+.linkLine {
+  grid-column: 1;
+  color: var(--fg-soft);
+}
+
+.link svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--accent);
+  transition: transform var(--fast) var(--ease);
+}
+
+.link:hover .linkName {
+  text-decoration-color: currentColor;
+}
+
+.link:hover svg {
+  transform: translateX(4px);
+}
+
+@media (min-width: 64em) {
+  .grid {
+    gap: var(--s-6) var(--s-8);
+  }
+
+  .head {
+    grid-area: head;
+  }
+
+  .widget {
+    grid-area: widget;
+  }
+
+  .facts {
+    grid-area: facts;
+  }
+
+  .links {
+    grid-area: links;
+  }
+
+  /* Widget to the right of the words, or to their left. It keeps to the top
+     of the screen while the words beside it are read. */
+  .problem[data-shape="right"] .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "head widget"
+      "facts widget"
+      "links widget";
+  }
+
+  .problem[data-shape="left"] .grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "widget head"
+      "widget facts"
+      "widget links";
+  }
+
+  .problem[data-shape="right"] .widget,
+  .problem[data-shape="left"] .widget {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-5));
+    align-self: start;
+  }
+
+  /* Widget across the page, under a heading that shares its line with the lead. */
+  .problem[data-shape="across"] .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "widget"
+      "facts"
+      "links";
+  }
+
+  /* Heading and lead start on one line, so the heading stays close under the problem's name. */
+  .problem[data-shape="across"] .head {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: var(--s-8);
+    align-items: start;
+    justify-items: stretch;
+  }
+
+  .problem[data-shape="across"] .kicker {
+    grid-column: 1 / -1;
+  }
+
+  .problem[data-shape="across"] .head h2 {
+    max-width: none;
+  }
+
+  .problem[data-shape="across"] .head :global(.lead) {
+    padding-top: 0.15em;
+  }
+
+  /* Words and widget side by side, then the links in a band under both. */
+  .problem[data-shape="band"] .grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "head widget"
+      "facts widget"
+      "links links";
+  }
+
+  .problem[data-shape="across"] .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--s-7);
+    border-top: 0;
+  }
+
+  .problem[data-shape="across"] .facts > div {
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 0;
+  }
+
+  .problem[data-shape="across"] .links ul,
+  .problem[data-shape="band"] .links ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--s-7);
+    border-top: 0;
+  }
+
+  .problem[data-shape="across"] .link,
+  .problem[data-shape="band"] .link {
+    height: 100%;
+    align-content: start;
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 0;
+  }
+}
+
+/* ---------- The six operations ---------- */
+
+.opsGrid {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.opsHead {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+.opsAside {
+  max-width: var(--measure);
+  color: var(--fg-soft);
+}
+
+.opsAside a {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.opsList {
+  border-top: 1px solid var(--line-strong);
+}
+
+.op {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name go"
+    "line go";
+  gap: 0.2rem var(--s-4);
+  align-items: center;
+  min-height: 5rem;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-strong);
+  text-decoration: none;
+}
+
+.opName {
+  grid-area: name;
+  font-size: var(--step-h3);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  transition: color var(--fast) var(--ease);
+}
+
+.opLine {
+  grid-area: line;
+  color: var(--fg-soft);
+}
+
+.op svg {
+  grid-area: go;
+  color: var(--accent);
+  transition: transform var(--fast) var(--ease);
+}
+
+.op:hover .opName {
+  color: var(--accent);
+}
+
+.op:hover svg {
+  transform: translateX(4px);
+}
+
+@media (min-width: 40em) {
+  .op {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas: "name line go";
+    column-gap: var(--s-6);
+  }
+}
+
+@media (min-width: 64em) {
+  .opsGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--s-8);
+    align-items: start;
+  }
+}

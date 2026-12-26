@@ -1,0 +1,306 @@
+/* Contact page.
+   Phones: heading, form, direct lines, what happens next, office.
+   Wide screens: the form stands at the right of the first screen, with the
+   heading, the direct lines and the next steps beside it. */
+
+.top {
+  padding-block: var(--s-7) var(--section);
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.head {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.card {
+  display: grid;
+  gap: var(--s-5);
+  padding: clamp(1.25rem, 0.7rem + 2.6vw, 2.5rem);
+  border-radius: var(--radius-lg);
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+.side {
+  display: grid;
+  gap: var(--s-7);
+  align-content: start;
+  margin-top: var(--s-5);
+}
+
+/* ---------- Direct lines: two ruled rows, each one whole link ---------- */
+
+.direct {
+  border-top: 1px solid var(--line-strong);
+}
+
+/* Narrow phones: the word above the number, so the email address keeps to one line. */
+.direct a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.1rem var(--s-4);
+  min-height: 4.25rem;
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.directLabel {
+  grid-column: 1;
+  color: var(--fg-soft);
+  line-height: 1.3;
+}
+
+.directValue {
+  grid-column: 1;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--fg-strong);
+  overflow-wrap: anywhere;
+}
+
+.direct svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--accent);
+}
+
+@media (min-width: 30em) {
+  .direct a {
+    grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+    gap: var(--s-4);
+  }
+
+  .directLabel,
+  .directValue,
+  .direct svg {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+.direct a:hover .directValue {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.direct a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- What happens next: three stops on one line of travel ---------- */
+
+.nextTitle {
+  font-size: var(--step-h3);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  margin-bottom: var(--s-5);
+}
+
+.next {
+  --dot: 0.75rem;
+  display: grid;
+  gap: var(--s-5);
+  padding-left: 1.75rem;
+}
+
+.next li {
+  position: relative;
+  line-height: 1.5;
+  color: var(--fg-soft);
+}
+
+.next li::before {
+  content: "";
+  position: absolute;
+  left: -1.75rem;
+  top: 0.4em;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* The line runs from each stop to the one after it, and no further. */
+.next li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem + var(--dot) / 2 - 1px);
+  top: calc(0.4em + var(--dot) + 4px);
+  bottom: calc(4px - 0.4em - var(--s-5));
+  width: 2px;
+  background: var(--line-strong);
+}
+
+.next strong {
+  display: block;
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+/* ---------- Office: the address on a road sign ---------- */
+
+.office {
+  /* The sign's posts run down to the edge of the section, where the road in
+     the footer begins. */
+  padding-block: var(--section) 0;
+}
+
+.officeGrid {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.officeCopy {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+  align-content: start;
+}
+
+.officeText {
+  font-size: var(--step-lead);
+  line-height: 1.45;
+  color: var(--fg-soft);
+  max-width: 30rem;
+  text-wrap: balance;
+}
+
+/* Holds a note for the business while developing; nothing for visitors. */
+.officeNeed:empty {
+  display: none;
+}
+
+.sign {
+  display: grid;
+  width: 100%;
+  max-width: 36rem;
+  /* The lettering is sized from the sign's own width (cqi), like paint on a plate. */
+  container-type: inline-size;
+}
+
+.plate {
+  padding: 0.5rem;
+  border-radius: var(--radius-lg);
+}
+
+.plateFace {
+  display: grid;
+  gap: 0.3rem;
+  padding: clamp(1.25rem, 0.7rem + 2.4vw, 2.25rem);
+  padding: clamp(1.25rem, 6cqi, 2.25rem);
+  border: 2px solid var(--fg-strong);
+  border-radius: var(--radius);
+  color: var(--fg-strong);
+}
+
+.plateName {
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+.plateBig {
+  margin-block: 0.35rem 0.25rem;
+  font-size: clamp(1.5rem, 1rem + 2.6vw, 3rem);
+  font-size: clamp(1.5rem, 8.4cqi, 3rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+}
+
+/* A word of the address is never split, so "Sector-70A" does not break at its hyphen. */
+.plateWord {
+  white-space: nowrap;
+}
+
+.plateLine {
+  font-size: var(--step-lead);
+  line-height: 1.4;
+}
+
+.posts {
+  display: flex;
+  justify-content: space-between;
+  height: clamp(2.5rem, 1.6rem + 4.4vw, 5rem);
+  padding-inline: 17%;
+}
+
+.posts span {
+  width: 0.625rem;
+  background: var(--fg-strong);
+}
+
+@media (min-width: 48em) {
+  .officeGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--s-8);
+    align-items: end;
+  }
+
+  .officeCopy {
+    align-self: start;
+    padding-bottom: var(--section);
+  }
+
+  .sign {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-top: var(--s-8);
+  }
+
+  /* The heading keeps the full width, so it stays on one line; the form
+     stands beside the direct lines and the next steps. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 28rem);
+    grid-template-areas:
+      "head head"
+      "side card";
+    column-gap: var(--s-8);
+    row-gap: var(--s-7);
+  }
+
+  .head {
+    grid-area: head;
+  }
+
+  .card {
+    grid-area: card;
+    align-self: start;
+  }
+
+  .side {
+    grid-area: side;
+    max-width: 36rem;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 80em) {
+  /* Room for the heading beside the form: the whole form is in the first screen. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 30rem);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "head card"
+      "side card";
+    column-gap: var(--s-9);
+  }
+}

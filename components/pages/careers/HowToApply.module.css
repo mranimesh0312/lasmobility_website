@@ -1,0 +1,104 @@
+/* How to apply: what happens, left to right, then the application form on a
+   white sheet the width of the page. */
+
+.head {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-7);
+}
+
+/* ---------- What happens to an application ---------- */
+
+.steps {
+  display: grid;
+  gap: var(--s-5);
+  margin-bottom: var(--s-8);
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line-strong);
+}
+
+.steps h3 {
+  font-size: 1.1875rem;
+}
+
+.steps p {
+  max-width: 28rem;
+  color: var(--fg-soft);
+}
+
+/* The arrow from one step to the next sits on the rule, in the gap between
+   them. Stacked on a phone, the order needs no arrow. */
+.next {
+  display: none;
+}
+
+/* ---------- The sheet ---------- */
+
+.sheet {
+  display: grid;
+  gap: var(--s-6);
+  padding: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+  border-radius: var(--radius-lg);
+}
+
+.side {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+}
+
+.side h3 {
+  font-size: 1.5rem;
+}
+
+.side p {
+  max-width: 26rem;
+  color: var(--fg-soft);
+}
+
+.open {
+  max-width: 46rem;
+  margin-top: var(--s-6);
+  color: var(--fg-soft);
+}
+
+.open a {
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+
+@media (min-width: 56em) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-7);
+  }
+
+  .next {
+    display: block;
+    position: absolute;
+    top: -10px;
+    right: calc(var(--s-7) / -2 - 10px);
+    color: var(--fg-soft);
+  }
+}
+
+@media (min-width: 68em) {
+  .sheet {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 2fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+
+  /* The note on what is needed stays beside the form while it is filled in. */
+  .side {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+}

@@ -1,0 +1,545 @@
+/* The industries hub. One road, eight vehicles to one scale, each a radio
+   button. The chosen vehicle stands on a lit bay; the bay runs down through
+   its name into the panel below. Phones: two vehicles a row, and the panel
+   opens under its own row. Tablets: four a row. From 64em: all eight in one
+   row. The layout needs no script. */
+
+.top {
+  padding-top: var(--s-7);
+}
+
+.head {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-4);
+}
+
+.head h1 {
+  max-width: 16ch;
+}
+
+/* ---------- The road ---------- */
+
+.band {
+  --road: var(--stage);
+  --road-h: clamp(2.25rem, 1.75rem + 2.2vw, 3.5rem);
+  --dash: var(--fg-low);
+  /* One cell of the road, and the size of one drawing unit (4 cm) in it. */
+  --cell: 50cqw;
+  --u: calc((var(--cell) - var(--gutter) - var(--s-4)) / var(--longest));
+  /* Tyres stand this far into the carriageway: the bodies stay clear of it. */
+  --sink: calc(16 * var(--u));
+  position: relative;
+  container-type: inline-size;
+  padding-bottom: var(--s-8);
+}
+
+.lane {
+  display: none;
+}
+
+.picker {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.unit {
+  display: contents;
+  --pad-l: var(--gutter);
+  --pad-r: var(--s-4);
+  --col: calc(var(--c2) - 1);
+}
+
+.unit:nth-child(even) {
+  --pad-l: var(--s-4);
+  --pad-r: var(--gutter);
+}
+
+.radio,
+.item {
+  grid-column: var(--c2);
+  grid-row: var(--r2);
+}
+
+/* The real control: a radio button laid over its vehicle, unseen. */
+.radio {
+  appearance: none;
+  -webkit-appearance: none;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.radio:checked {
+  cursor: default;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  padding-top: var(--s-5);
+  color: var(--fg);
+}
+
+.parked {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  padding-inline: var(--pad-l) var(--pad-r);
+}
+
+/* Two classes: this has to win over the drawing's own full-width rule. */
+.parked .vehicle {
+  width: calc(var(--vw) * var(--u));
+  flex: none;
+  margin-bottom: calc(var(--sink) * -1);
+}
+
+/* The strip of road under each vehicle. Strips join into one road; the
+   centre line is placed from the page edge so it runs through unbroken. */
+.kerb {
+  display: block;
+  height: var(--road-h);
+  border-top: 1px solid var(--line-strong);
+  background:
+    linear-gradient(90deg, var(--dash) 0 52%, transparent 52% 100%) calc(var(--col) * var(--cell) * -1) 50% / 3.25rem 2px repeat-x,
+    var(--road);
+}
+
+.plate {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--pad-r) var(--s-5) var(--pad-l);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.15;
+  color: var(--fg-strong);
+}
+
+/* A name wraps between its words only, never at a hyphen. */
+.word {
+  white-space: nowrap;
+}
+
+/* The radio button you can see: a ring, filled and ticked when chosen. */
+.mark {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.mark svg {
+  display: none;
+}
+
+.radio:hover + .item .mark {
+  border-color: var(--fg-strong);
+}
+
+.radio:hover + .item .plate {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Focus: a white ring with a dark one outside it, so it shows on the night
+   road and on the lit bay alike. */
+.radio:focus-visible + .item::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 3;
+  border: 2px solid var(--white);
+  outline: 2px solid var(--surface-0);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+/* Chosen: the bay under the vehicle is lit, and so is the name below it. */
+.radio:checked + .item .kerb {
+  border-top-color: var(--mist);
+  background: var(--mist);
+}
+
+.radio:checked + .item .plate {
+  background: var(--mist);
+  color: var(--surface-0);
+  text-decoration: none;
+}
+
+.radio:checked + .item .mark {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--white);
+}
+
+.radio:checked + .item .mark svg {
+  display: block;
+}
+
+/* ---------- The panel ---------- */
+
+.panel {
+  display: none;
+  grid-column: 1 / -1;
+  grid-row: calc(var(--r2) + 1);
+  /* Takes its width from the road, and gives none back to the columns. */
+  width: 0;
+  min-width: 100%;
+}
+
+.radio:checked + .item + .panel {
+  display: block;
+}
+
+.panelInner {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-2) var(--gutter) var(--s-7);
+}
+
+.about {
+  display: contents;
+}
+
+/* Below 64em the name is already on the tab the panel hangs from. */
+.about h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.aboutLine {
+  font-size: var(--step-lead);
+  line-height: 1.35;
+  color: var(--fg-soft);
+}
+
+/* The link to the industry's own page closes the list, on every screen. */
+.panelInner .follow {
+  justify-self: start;
+  margin-top: var(--s-2);
+}
+
+.cols,
+.close {
+  display: none;
+}
+
+.problems li {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.problems li:first-child {
+  border-top-color: var(--line-strong);
+}
+
+.problems li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.problem {
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--fg-strong);
+}
+
+.answer {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+
+.answer p {
+  line-height: 1.5;
+  color: var(--fg-soft);
+}
+
+.feature {
+  display: inline-block;
+  padding-block: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.feature:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Tablets: four to a row ---------- */
+
+@media (min-width: 48em) {
+  .head {
+    margin-bottom: var(--s-5);
+  }
+
+  .band {
+    --cell: 25cqw;
+  }
+
+  .picker {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .unit,
+  .unit:nth-child(even) {
+    --pad-l: var(--s-4);
+    --pad-r: var(--s-4);
+    --col: calc(var(--c4) - 1);
+  }
+
+  .unit:nth-child(4n + 1) {
+    --pad-l: var(--gutter);
+  }
+
+  .unit:nth-child(4n) {
+    --pad-r: var(--gutter);
+  }
+
+  .radio,
+  .item {
+    grid-column: var(--c4);
+    grid-row: var(--r4);
+  }
+
+  .panel {
+    grid-row: calc(var(--r4) + 1);
+  }
+
+  .panelInner {
+    gap: var(--s-6);
+    padding-block: var(--s-4) var(--s-7);
+  }
+
+  .problems li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--s-6);
+    padding-block: var(--s-5);
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--s-6);
+    padding-bottom: var(--s-3);
+    font-weight: 600;
+    color: var(--fg-soft);
+  }
+
+  /* The link keeps its 44px tap height. The margins take the extra back, so
+     its words stay level with the problem beside them. */
+  .feature {
+    margin-block: -0.75rem -0.25rem;
+  }
+}
+
+/* ---------- From 64em: the whole road in one row ---------- */
+
+@media (min-width: 64em) {
+  .top {
+    padding-top: var(--s-8);
+  }
+
+  .head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: end;
+    margin-bottom: var(--s-8);
+  }
+
+  .head :global(.lead) {
+    padding-bottom: 0.35em;
+  }
+
+  .band {
+    --gap: clamp(1rem, -0.6rem + 2.6vw, 1.75rem);
+    /* How far the lit bay reaches past its vehicle on each side. */
+    --reach: 0.75rem;
+    /* Room given up to the short vehicles, whose names are wider than they are. */
+    --slack: 6rem;
+    --row: calc(min(100cqw - 2 * var(--gutter), var(--wrap)) - 2 * var(--reach));
+    --u: calc((var(--row) - 7 * var(--gap) - var(--slack)) / var(--total));
+    padding-bottom: var(--s-9);
+  }
+
+  /* The carriageway runs the full width of the page behind the row. */
+  .lane {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(114 * var(--u) - var(--sink));
+    display: block;
+    height: var(--road-h);
+    border-top: 1px solid var(--line-strong);
+    background:
+      linear-gradient(90deg, var(--dash) 0 52%, transparent 52% 100%) 0 50% / 4.5rem 2px repeat-x,
+      var(--road);
+  }
+
+  .picker {
+    grid-template-columns: repeat(8, auto);
+    justify-content: space-between;
+    column-gap: var(--gap);
+    width: min(100% - 2 * var(--gutter), var(--wrap));
+    margin-inline: auto;
+    padding-inline: var(--reach);
+  }
+
+  .unit,
+  .unit:nth-child(even),
+  .unit:nth-child(4n + 1),
+  .unit:nth-child(4n) {
+    --pad-l: 0px;
+    --pad-r: 0px;
+  }
+
+  .radio,
+  .item {
+    grid-column: var(--c8);
+    grid-row: 1;
+  }
+
+  .panel {
+    grid-row: 2;
+    min-width: calc(100% + 2 * var(--reach));
+    margin-inline: calc(var(--reach) * -1);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+
+  .item {
+    padding-top: 0;
+  }
+
+  /* The band draws the road here; each strip only keeps its place. */
+  .kerb {
+    border-top-color: transparent;
+    background: none;
+  }
+
+  .radio:checked + .item .kerb {
+    margin-inline: calc(var(--reach) * -1);
+  }
+
+  /* A name may wrap, but never mid-word: the slot is as wide as the vehicle
+     or the longest word, whichever is more. */
+  .plate {
+    position: relative;
+    isolation: isolate;
+    width: min-content;
+    min-width: 100%;
+    padding: var(--s-3) 0 var(--s-5);
+    font-size: clamp(0.9375rem, 0.55rem + 0.6vw, 1.0625rem);
+  }
+
+  .radio:checked + .item .plate {
+    background: none;
+  }
+
+  .radio:checked + .item .plate::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--reach) * -1);
+    z-index: -1;
+    background: var(--mist);
+  }
+
+  .radio:focus-visible + .item::after {
+    inset: -8px calc(3px - var(--reach)) 3px;
+  }
+
+  .panelInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+    gap: var(--s-6) var(--s-7);
+    padding: var(--s-7) var(--s-7) var(--s-7);
+  }
+
+  .about {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-4);
+  }
+
+  .panelInner .follow {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  /* The chosen vehicle again, close up, standing on the list's last rule. */
+  .close {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding-top: var(--s-6);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .close .big {
+    width: calc(var(--vw) / var(--longest) * 100%);
+    transform: translateY(3.5%);
+  }
+
+  .about h2 {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font-size: clamp(1.5rem, 0.9rem + 1.1vw, 2.125rem);
+    line-height: 1.08;
+  }
+
+  .problems li:first-child {
+    padding-top: var(--s-4);
+  }
+}
+
+/* Where the row is tightest the names are set at normal width, so each
+   still fits under its vehicle in two lines. */
+@media (min-width: 64em) and (max-width: 74.99em) {
+  .plate {
+    font-variation-settings: "wdth" 100;
+  }
+}
+
+/* Browsers without container units size the road from the window. */
+@supports not (width: 1cqw) {
+  .band {
+    --cell: 50vw;
+  }
+
+  @media (min-width: 48em) {
+    .band {
+      --cell: 25vw;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .band {
+      --row: calc(min(100vw - 2 * var(--gutter), var(--wrap)) - 2 * var(--reach));
+    }
+  }
+}

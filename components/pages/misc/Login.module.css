@@ -1,0 +1,131 @@
+/* Log in. A short hand-over to the app: the words and the link, a key beside
+   them, and three plain answers underneath. */
+
+.page {
+  padding-block: var(--s-7) var(--section);
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-7);
+  align-items: center;
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.go {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  margin-top: var(--s-2);
+}
+
+.goNote {
+  color: var(--fg-soft);
+  line-height: 1.5;
+}
+
+/* The address moves to the next line whole. Only one longer than a full line breaks inside. */
+.host {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- The key ---------- */
+
+.key {
+  width: min(100%, 15rem);
+  height: auto;
+}
+
+.metal {
+  fill: var(--fg);
+}
+
+.bow {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 22;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+
+.tagEdge {
+  fill: none;
+  stroke: var(--fg-strong);
+  stroke-width: 2;
+}
+
+/* ---------- Three plain answers ---------- */
+
+.facts {
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+}
+
+.facts > div {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--fg-strong);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.facts dd {
+  max-width: var(--measure);
+  line-height: 1.6;
+  color: var(--fg-soft);
+}
+
+.demo {
+  display: block;
+  margin-top: var(--s-4);
+}
+
+@media (min-width: 48em) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--s-8);
+  }
+
+  .key {
+    width: clamp(15rem, 28vw, 23rem);
+  }
+
+  .facts {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64em) {
+  .page {
+    padding-top: var(--s-8);
+  }
+
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--s-7);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts > div {
+    border-bottom: 0;
+  }
+}

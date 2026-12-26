@@ -1,0 +1,15 @@
+/* The wordmark's lettering follows the surface it sits on: white on a dark
+   surface, the brand navy on a light one. A deep band and the accent band are
+   dark on a light page too. The slash keeps the brand teal everywhere. */
+.art {
+  color: var(--white);
+}
+
+:global([data-theme="light"]) .art {
+  color: #03153d;
+}
+
+:global([data-theme="light"] [data-tone="ink"]) .art,
+:global([data-theme="light"] [data-tone="teal"]) .art {
+  color: var(--white);
+}

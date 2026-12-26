@@ -1,0 +1,595 @@
+/* The truck drawing and its five parts. All of the choosing is done here, from
+   the state of five radio buttons: no script is needed to pick a part. */
+
+.cut {
+  position: relative;
+}
+
+/* ---------- The drawing ---------- */
+
+/* Phones: only the truck, edge to edge. The drawing is larger than this box
+   and is placed so the bands that hold the names on wider screens fall
+   outside it. */
+.art {
+  position: relative;
+  aspect-ratio: 1094 / 426;
+  overflow: hidden;
+}
+
+.truck {
+  position: absolute;
+  left: -3.29%;
+  top: -31.92%;
+  display: block;
+  width: 112.43%;
+  max-width: none;
+  height: auto;
+}
+
+.ground {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.frame {
+  fill: var(--fg-low);
+  fill-opacity: 0.5;
+}
+
+.inside {
+  fill: var(--bg-up);
+}
+
+/* Panels that were cut through: roof, floor, front wall. */
+.shell {
+  fill: var(--fg);
+}
+
+.skin {
+  fill: var(--fg-soft);
+}
+
+.rib {
+  fill: none;
+  stroke: var(--bg);
+  stroke-opacity: 0.22;
+  stroke-width: 2.5;
+}
+
+.stripe {
+  fill: var(--accent-strong);
+}
+
+.cutEdge {
+  fill: none;
+  stroke: var(--fg-strong);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Things inside that are not parts to pick: the load, the seat, the dashboard. */
+.fixture {
+  fill: var(--bg-up-2);
+  stroke: var(--fg-low);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+.strap {
+  fill: none;
+  stroke: var(--fg-low);
+  stroke-opacity: 0.6;
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+.cab {
+  fill: var(--bg-up);
+  stroke: var(--fg);
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+
+/* The windscreen: the shell's line is taken out and a thinner one drawn. */
+.glassGap {
+  fill: none;
+  stroke: var(--bg-up);
+  stroke-width: 10;
+}
+
+.glass {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.wheelRim,
+.column {
+  fill: none;
+  stroke: var(--fg-low);
+  stroke-linecap: round;
+}
+
+.wheelRim {
+  stroke-width: 8;
+}
+
+.column {
+  stroke-width: 5;
+}
+
+.lamp {
+  fill: var(--fg-strong);
+}
+
+.wire {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0.65;
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.tankBody {
+  fill: var(--bg-up-2);
+  stroke: var(--fg-low);
+  stroke-width: 2;
+}
+
+.fuel {
+  fill: var(--accent-strong);
+}
+
+.tyre {
+  fill: var(--bg-up-2);
+}
+
+.rim {
+  fill: var(--fg-soft);
+}
+
+/* ---------- The five parts ---------- */
+
+/* Each part reads its colours from these, so one rule can light it up. */
+.hot {
+  --p-line: var(--accent);
+  --p-fill: var(--bg);
+  --p-figure: var(--fg-soft);
+  --p-ring: var(--accent);
+  --p-on: 0;
+}
+
+.device {
+  fill: var(--p-fill);
+  stroke: var(--p-line);
+  stroke-width: 2.5;
+}
+
+.deviceDot {
+  fill: var(--p-line);
+}
+
+.partLine {
+  fill: none;
+  stroke: var(--p-line);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.dashed {
+  stroke-dasharray: 5 4;
+}
+
+.figure {
+  fill: none;
+  stroke: var(--p-figure);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.figureHead {
+  fill: var(--p-figure);
+}
+
+/* An outline round the whole load space or tank, seen only when it is chosen. */
+.glow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  opacity: var(--p-on);
+}
+
+/* On a phone every part carries a faint ring, as there are no names on the drawing. */
+.ring {
+  fill: none;
+  stroke: var(--p-ring);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  opacity: calc(0.45 + 0.55 * var(--p-on));
+}
+
+.device,
+.deviceDot,
+.partLine,
+.figure,
+.figureHead,
+.glow,
+.ring {
+  transition:
+    fill var(--fast) var(--ease),
+    stroke var(--fast) var(--ease),
+    opacity var(--fast) var(--ease);
+}
+
+.leaders {
+  display: none;
+}
+
+.leaders path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The chosen part: filled, edged in white, ringed. */
+.cut:has(.radio[value="tracker"]:checked) .hot[data-part="tracker"],
+.cut:has(.radio[value="tank"]:checked) .hot[data-part="tank"],
+.cut:has(.radio[value="cargo"]:checked) .hot[data-part="cargo"],
+.cut:has(.radio[value="camera"]:checked) .hot[data-part="camera"],
+.cut:has(.radio[value="driver"]:checked) .hot[data-part="driver"] {
+  --p-line: var(--fg-strong);
+  --p-fill: var(--accent);
+  --p-figure: var(--accent);
+  --p-ring: var(--fg-strong);
+  --p-on: 1;
+}
+
+.cut:has(.radio[value="tracker"]:checked) .leaders [data-part="tracker"],
+.cut:has(.radio[value="tank"]:checked) .leaders [data-part="tank"],
+.cut:has(.radio[value="cargo"]:checked) .leaders [data-part="cargo"],
+.cut:has(.radio[value="camera"]:checked) .leaders [data-part="camera"],
+.cut:has(.radio[value="driver"]:checked) .leaders [data-part="driver"] {
+  stroke: var(--fg-strong);
+}
+
+/* Areas of the drawing that pick a part when clicked. Wider screens only. */
+.spot {
+  display: none;
+}
+
+/* ---------- The names: a list on phones ---------- */
+
+.parts {
+  margin-top: var(--s-3);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* The margins keep a row clear of the header and of the bar at the foot of a phone. */
+.part {
+  border-top: 1px solid var(--line-strong);
+  scroll-margin-top: calc(var(--header-h) + var(--s-3));
+  scroll-margin-bottom: calc(var(--bar-h, 0px) + var(--s-3));
+}
+
+.part:has(.radio:checked) {
+  background: var(--bg-up);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 4.5rem;
+  padding: var(--s-3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.radio:focus-visible + .pick {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+  border-radius: var(--radius);
+}
+
+.pickDot {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.radio:checked + .pick .pickDot {
+  border-color: var(--fg-strong);
+  background: var(--accent);
+}
+
+.pickText {
+  display: grid;
+  line-height: 1.3;
+}
+
+.pickName {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  color: var(--fg-strong);
+}
+
+.pickWhere {
+  color: var(--fg-soft);
+}
+
+/* The tag and the mark keep their own columns, so the marks line up whether a row has a tag or not. */
+.pickTag {
+  grid-column: 3;
+}
+
+.pickMark {
+  grid-column: 4;
+  color: var(--fg-soft);
+  transition: transform var(--fast) var(--ease);
+}
+
+.radio:checked + .pick .pickMark {
+  transform: rotate(180deg);
+}
+
+/* ---------- The panel for a part ---------- */
+
+.panel {
+  display: none;
+  padding: 0 var(--s-3) var(--s-5) calc(var(--s-3) + 0.875rem + var(--s-3));
+}
+
+.radio:checked ~ .panel {
+  display: block;
+}
+
+/* On a phone the row above already carries the name and the place. */
+.panelWhere,
+.panelName {
+  display: none;
+}
+
+.reads {
+  border-top: 1px solid var(--line);
+}
+
+.reads li {
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.links {
+  margin-top: var(--s-2);
+}
+
+.links li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Tablets and up: the names sit on the drawing ---------- */
+
+@media (min-width: 48em) {
+  .art {
+    aspect-ratio: 1230 / 680;
+    overflow: visible;
+  }
+
+  .truck {
+    position: static;
+    width: 100%;
+  }
+
+  .leaders {
+    display: block;
+  }
+
+  .ring {
+    opacity: var(--p-on);
+  }
+
+  .spot {
+    position: absolute;
+    display: block;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  /* Kept at the drawing's corner, so a click on the drawing never scrolls the page. */
+  .radio {
+    left: 0;
+    top: 0;
+  }
+
+  .parts {
+    margin-top: var(--s-5);
+    border-bottom: 0;
+  }
+
+  .part,
+  .part:has(.radio:checked) {
+    border-top: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* A name: placed by the point where its line starts. `--x` and `--y` are
+     both shares of the drawing's width; `--art` is the drawing's share of the
+     whole block. A top margin in percent is measured on the width too, which
+     is what lets the name follow the drawing as it scales. */
+  .pick {
+    position: absolute;
+    left: calc(var(--x) * var(--art, 1) * 1%);
+    top: 0;
+    display: grid;
+    grid-template-columns: auto;
+    justify-items: center;
+    gap: 0.2rem;
+    min-height: var(--tap);
+    margin-top: calc(var(--y) * var(--art, 1) * 1%);
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg);
+    white-space: nowrap;
+    transform: translate(-50%, -100%);
+    transition:
+      background-color var(--fast) var(--ease),
+      border-color var(--fast) var(--ease);
+  }
+
+  .pick[data-side="bottom"] {
+    transform: translate(-50%, 0);
+  }
+
+  .pick:hover {
+    border-color: var(--fg-strong);
+  }
+
+  .pickDot,
+  .pickWhere,
+  .pickMark {
+    display: none;
+  }
+
+  .pickTag {
+    grid-column: auto;
+  }
+
+  .pickName {
+    font-size: 1rem;
+    font-weight: 600;
+    font-variation-settings: "wdth" 100;
+    line-height: 1.2;
+  }
+
+  .radio:focus-visible + .pick {
+    outline-offset: 3px;
+  }
+
+  .radio:checked + .pick,
+  .cut:not(:has(.radio:checked)) .part[data-part="tracker"] .pick {
+    border-color: var(--fg-strong);
+    background: var(--fg-strong);
+  }
+
+  .radio:checked + .pick .pickName,
+  .radio:checked + .pick .pickTag,
+  .cut:not(:has(.radio:checked)) .part[data-part="tracker"] .pick .pickName {
+    border-color: currentColor;
+    color: var(--accent-fg);
+  }
+
+  /* Nothing picked yet: the tracker is shown. */
+  .cut:not(:has(.radio:checked)) .hot[data-part="tracker"] {
+    --p-line: var(--fg-strong);
+    --p-fill: var(--accent);
+    --p-figure: var(--accent);
+    --p-ring: var(--fg-strong);
+    --p-on: 1;
+  }
+
+  .cut:not(:has(.radio:checked)) .leaders [data-part="tracker"] {
+    stroke: var(--fg-strong);
+  }
+
+  .cut:not(:has(.radio:checked)) .part[data-part="tracker"] .panel {
+    display: grid;
+  }
+
+  /* The panel under the drawing: name and readings at the left, features at the right. */
+  .panel,
+  .radio:checked ~ .panel {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    column-gap: var(--s-7);
+    align-content: start;
+    padding: var(--s-5) 0 0;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .radio:checked ~ .panel {
+    display: grid;
+  }
+
+  .panelWhere {
+    display: block;
+    grid-column: 1;
+    color: var(--fg-soft);
+  }
+
+  .panelName {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-3);
+    grid-column: 1;
+    margin-top: 0.1rem;
+    font-size: clamp(1.625rem, 1.3rem + 0.9vw, 2.125rem);
+    line-height: 1.1;
+  }
+
+  .panelName :global(.tag) {
+    font-variation-settings: "wdth" 100;
+    letter-spacing: 0;
+  }
+
+  .reads {
+    grid-column: 1;
+    margin-top: var(--s-4);
+  }
+
+  .links {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin-top: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ---------- Desktop: the panel beside the drawing ---------- */
+
+@media (min-width: 64em) {
+  .cut {
+    --art: 0.64;
+    display: grid;
+    grid-template-columns: 64% minmax(0, 1fr);
+    align-items: start;
+  }
+
+  /* The panel keeps its place when another part is picked: its top is fixed,
+     level with the names above the truck. */
+  .parts {
+    margin-top: 0;
+    padding: var(--s-6) 0 0 var(--s-6);
+  }
+
+  .panel,
+  .radio:checked ~ .panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .links {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: var(--s-4);
+    border-top: 0;
+  }
+}
+
+@media (min-width: 80em) {
+  .parts {
+    padding: var(--s-7) 0 0 var(--s-8);
+  }
+}

@@ -1,0 +1,83 @@
+.form {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.trap {
+  position: absolute;
+  left: -200vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.note {
+  color: var(--fg-soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.note a {
+  color: var(--fg-strong);
+}
+
+.fail {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 2px solid var(--crit);
+  border-radius: var(--radius);
+  color: var(--fg-strong);
+}
+
+.fail > svg {
+  flex: none;
+  color: var(--crit);
+  margin-top: 0.1rem;
+}
+
+.failTitle {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.fail a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* A phone number is read as one thing: it moves to the next line whole. */
+.fail a[href^="tel:"],
+.done a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+.done {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  padding-block: var(--s-5);
+}
+
+.done:focus-visible {
+  outline-offset: 8px;
+}
+
+.doneMark {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.done h3 {
+  font-size: var(--step-h3);
+}
+
+.done a {
+  color: var(--fg-strong);
+  font-weight: 600;
+}

@@ -1,0 +1,715 @@
+/* One driver's last 100 km as a strip of road seen from above, with its tally
+   at the side. Nothing moves by itself: a mark appears when a button is
+   pressed, and the pointer on the scale slides to the new score.
+
+   Phones: the road first, the score under it, the three steppers last, so a
+   thumb on a button never covers what it changes. Wide screens: each stepper
+   sits at the left of its own lane of the road. */
+
+.demo {
+  --pad: var(--s-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+  overflow: hidden;
+}
+
+/* ---------- Whose road this is ---------- */
+
+.head {
+  order: 1;
+  display: grid;
+  gap: 0.1rem;
+  padding: var(--s-4) var(--pad) var(--s-3);
+}
+
+.title {
+  font-size: 1.125rem;
+  letter-spacing: -0.006em;
+}
+
+.sub {
+  color: var(--fg-soft);
+}
+
+/* ---------- The road ---------- */
+
+/* Kilometres along the top. The road and the ruler are inset by the same
+   amount, so a percentage means the same place on both. */
+.ruler {
+  order: 2;
+  position: relative;
+  height: 1.5rem;
+  margin-inline: var(--pad);
+}
+
+.ruler span {
+  position: absolute;
+  bottom: 0.3rem;
+  font-size: 0.875rem;
+  line-height: 1;
+  color: var(--fg-soft);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.ruler span:first-child {
+  transform: none;
+}
+
+.ruler span:last-child {
+  transform: translateX(-100%);
+}
+
+/* A size container: the road says how long a stretch was only where the
+   stretch is wide enough to hold the words. */
+.track {
+  position: relative;
+  margin-inline: var(--pad);
+  container-type: inline-size;
+}
+
+/* The verges: a faint line every 20 km, down from the ruler. */
+.track[data-lane="brake"],
+.track[data-lane="accel"] {
+  height: 2.75rem;
+  border-right: 1px solid var(--line);
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: 20% 100%;
+}
+
+.track[data-lane="brake"] {
+  order: 3;
+}
+
+.track[data-lane="accel"] {
+  order: 5;
+  margin-bottom: var(--s-4);
+}
+
+/* The carriageway: darker than the panel, with a kerb line at each side. */
+.track[data-lane="speed"] {
+  order: 4;
+  height: 3.25rem;
+  border-block: 2px solid var(--line-strong);
+  background: var(--bg);
+}
+
+.centre {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(to right, var(--fg-low) 0 0.875rem, transparent 0.875rem 1.75rem);
+  opacity: 0.5;
+}
+
+/* A stretch driven over the limit: painted across the road, kerb to kerb. */
+.over {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  border-block: 2px solid var(--warn);
+  /* The first hatching is for browsers that cannot mix colours. */
+  background: repeating-linear-gradient(-55deg, var(--warn) 0 2px, transparent 2px 9px);
+  background: repeating-linear-gradient(
+    -55deg,
+    color-mix(in srgb, var(--warn) 62%, transparent) 0 3px,
+    color-mix(in srgb, var(--warn) 10%, transparent) 3px 9px
+  );
+  transform-origin: left center;
+  animation: paint var(--med) var(--ease);
+}
+
+/* Too narrow for words on a phone; the stepper says how long each stretch is. */
+.overLabel {
+  display: none;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--warn);
+  white-space: nowrap;
+}
+
+@container (min-width: 38rem) {
+  .overLabel {
+    display: block;
+  }
+}
+
+/* A harsh event: a mark on the verge, tied to the kerb by a short stem.
+   Braking sits above the road and points back; acceleration sits below and
+   points forward. Shape and place tell them apart, not colour. */
+.mark {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 1.5rem;
+  margin-left: -0.75rem;
+  color: var(--warn);
+  animation: arrive var(--med) var(--ease);
+}
+
+.track[data-lane="brake"] .mark {
+  bottom: 0;
+  transform-origin: center bottom;
+}
+
+.track[data-lane="accel"] .mark {
+  top: 0;
+  flex-direction: column-reverse;
+  transform-origin: center top;
+}
+
+.stem {
+  width: 2px;
+  height: 0.5rem;
+  background: currentColor;
+}
+
+.glyph {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  color: var(--warn);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes paint {
+  from {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+}
+
+/* ---------- The score ---------- */
+
+.score {
+  order: 6;
+  display: grid;
+  align-content: center;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--pad) 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.scoreLabel {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.lower {
+  margin-left: 0.5rem;
+  font-weight: 400;
+  color: var(--fg-soft);
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+/* Always three figures wide (9.2 at most), so the band beside it stays put. */
+.scoreNum {
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--fg-strong);
+}
+
+/* The band is a word in a frame; its colour repeats what the word says. */
+.band {
+  min-width: 5.25rem;
+  padding: 0.3rem 0.8rem;
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.band[data-band="green"],
+.zone[data-band="green"] {
+  color: var(--accent);
+}
+
+.band[data-band="amber"],
+.zone[data-band="amber"] {
+  color: var(--warn);
+}
+
+.band[data-band="red"],
+.zone[data-band="red"] {
+  color: var(--crit);
+}
+
+/* The scale: the three bands side by side, each wide enough for its name. The
+   pointer stands in the score's band, as far through it as the score is. */
+.scale {
+  order: 7;
+  display: grid;
+  align-content: center;
+  padding: var(--s-3) var(--pad) var(--s-4);
+}
+
+.zones {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 4fr);
+  padding-top: 0.875rem;
+}
+
+.zone {
+  display: grid;
+  align-content: start;
+  gap: 0.1rem;
+  line-height: 1.3;
+}
+
+/* A break in the bar where one band ends and the next begins. */
+.zone + .zone {
+  box-shadow: -2px 0 0 var(--bg-up);
+}
+
+.bar {
+  height: 0.625rem;
+  margin-bottom: 0.5rem;
+  background: currentColor;
+  opacity: 0.3;
+}
+
+.zone[data-on] .bar {
+  opacity: 1;
+}
+
+.zoneName {
+  padding-left: 0.1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.zoneRange {
+  padding-left: 0.1rem;
+  font-size: 0.875rem;
+  color: var(--fg-soft);
+}
+
+/* Where the score falls: a head above the bar and a line through it. */
+.pointer {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(var(--at, 0) * 100%);
+  width: 0;
+  height: 1.75rem;
+  transition: left var(--med) var(--ease);
+}
+
+.pointer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -0.5rem;
+  border-inline: 0.5rem solid transparent;
+  border-top: 0.625rem solid var(--fg-strong);
+}
+
+.pointer::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0;
+  left: -1.5px;
+  width: 3px;
+  background: var(--fg-strong);
+  box-shadow: 0 0 0 2px var(--bg-up);
+}
+
+/* ---------- The steppers ---------- */
+
+/* Tall enough for a name on two lines, so the three rows match on a narrow phone. */
+.ctl {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  justify-items: start;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 4.75rem;
+  padding: var(--s-2) var(--pad);
+  border-top: 1px solid var(--line);
+}
+
+.ctl[data-lane="brake"] {
+  order: 8;
+  border-top-color: var(--line-strong);
+}
+
+.ctl[data-lane="speed"] {
+  order: 9;
+}
+
+.ctl[data-lane="accel"] {
+  order: 10;
+}
+
+/* The speeding stretch in small: the same hatching as on the road. */
+.swatch {
+  width: 1.5rem;
+  height: 1.125rem;
+  border-block: 2px solid var(--warn);
+  background: repeating-linear-gradient(-55deg, var(--warn) 0 2px, transparent 2px 9px);
+  background: repeating-linear-gradient(
+    -55deg,
+    color-mix(in srgb, var(--warn) 62%, transparent) 0 3px,
+    color-mix(in srgb, var(--warn) 10%, transparent) 3px 9px
+  );
+}
+
+.what {
+  display: grid;
+  line-height: 1.25;
+}
+
+.name {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.tally {
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: var(--tap) 2rem var(--tap);
+  align-items: center;
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--fg-strong);
+  /* Tabbed to on a phone, a button must clear the header and the fixed bar. */
+  scroll-margin-block: 5.5rem;
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+
+.step:hover:not([aria-disabled="true"]) {
+  border-color: var(--fg-strong);
+  background: var(--field-bg);
+}
+
+.step:active:not([aria-disabled="true"]) {
+  background: var(--bg-up-2);
+}
+
+/* At an end the button is drawn faint, not faded: its focus ring stays at full strength. */
+.step[aria-disabled="true"] {
+  border-color: var(--line);
+  color: var(--fg-low);
+  cursor: not-allowed;
+}
+
+.step[aria-disabled="true"] svg {
+  opacity: 0.6;
+}
+
+.count {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--fg-strong);
+}
+
+/* ---------- How it adds up, and the way back to an empty road ---------- */
+
+.foot {
+  order: 11;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-6);
+  padding: var(--s-3) var(--pad);
+  border-top: 1px solid var(--line-strong);
+}
+
+.note {
+  flex: 1 1 18rem;
+  max-width: 44rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--fg-soft);
+}
+
+.foot button {
+  flex: none;
+  scroll-margin-block: 5.5rem;
+}
+
+/* ---------- From large phones up: room for words on the road ---------- */
+
+@media (min-width: 40em) {
+  .demo {
+    --pad: var(--s-5);
+  }
+
+  .track[data-lane="brake"],
+  .track[data-lane="accel"] {
+    height: 3.25rem;
+  }
+
+  .track[data-lane="speed"] {
+    height: 4rem;
+  }
+}
+
+/* ---------- Tablets: the score beside its scale, the steppers side by side ---------- */
+
+@media (min-width: 40em) and (max-width: 63.99em) {
+  .demo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .head,
+  .ruler,
+  .track,
+  .foot {
+    grid-column: 1 / -1;
+  }
+
+  .score {
+    padding-bottom: var(--s-4);
+  }
+
+  .scale {
+    grid-column: span 2;
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  /* The name may take two lines in one cell and one in the next: the steppers
+     stand on the cells' common bottom line. */
+  .ctl {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: start;
+    row-gap: var(--s-3);
+    padding-block: var(--s-4);
+    border-top-color: var(--line-strong);
+  }
+
+  .ctl + .track + .ctl {
+    border-left: 1px solid var(--line);
+  }
+
+  .stepper {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Wide screens: each stepper at the left of its own lane ---------- */
+
+@media (min-width: 64em) {
+  .demo {
+    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+  }
+
+  .head,
+  .ruler,
+  .track,
+  .ctl,
+  .score,
+  .scale,
+  .foot {
+    order: 0;
+  }
+
+  .head,
+  .ctl,
+  .score {
+    grid-column: 1;
+    border-right: 1px solid var(--line-strong);
+  }
+
+  .ruler,
+  .track,
+  .scale {
+    grid-column: 2;
+  }
+
+  .head,
+  .ruler {
+    grid-row: 1;
+  }
+
+  .ruler {
+    align-self: end;
+  }
+
+  .ctl[data-lane="brake"],
+  .track[data-lane="brake"] {
+    grid-row: 2;
+  }
+
+  .ctl[data-lane="speed"],
+  .track[data-lane="speed"] {
+    grid-row: 3;
+  }
+
+  .ctl[data-lane="accel"],
+  .track[data-lane="accel"] {
+    grid-row: 4;
+  }
+
+  .score,
+  .scale {
+    grid-row: 5;
+  }
+
+  .foot {
+    grid-column: 1 / -1;
+    grid-row: 6;
+  }
+
+  /* A lane is as tall as the stepper beside it. */
+  .track[data-lane] {
+    height: auto;
+    margin-bottom: 0;
+  }
+
+  .ctl {
+    min-height: 4.75rem;
+  }
+
+  .ctl[data-lane="brake"] {
+    border-top-color: var(--line);
+  }
+
+  .glyph {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .mark {
+    width: 1.75rem;
+    margin-left: -0.875rem;
+  }
+
+  .stem {
+    height: 0.875rem;
+  }
+
+  .score {
+    padding-block: var(--s-4);
+  }
+
+  /* The rule over the score runs on across the scale. */
+  .scale {
+    padding-block: var(--s-4);
+    border-top: 1px solid var(--line-strong);
+  }
+}
+
+/* ---------- Tabbed to: a stepper brings its lane and the score into view ----------
+   A browser scrolls the button it focuses to the middle of the window. On a
+   phone that leaves the road above the header; on a short wide window it
+   leaves the score below the edge. So each stepper asks for the room up to
+   its own lane of the road, or down to the foot of the score, as part of
+   itself.
+
+   Only where the window is tall enough to hold both. In a shorter one the
+   button alone comes into view, which is what it did before. The lengths are
+   the measured distances from a stepper to its lane or to the score in each
+   layout. */
+
+/* Phones: the road and the score are above the steppers. */
+@media (max-width: 39.99em) and (min-height: 42em) {
+  .step {
+    scroll-margin-bottom: 1rem;
+  }
+
+  .ctl[data-lane="brake"] .step {
+    scroll-margin-top: 25.25rem;
+  }
+
+  .ctl[data-lane="speed"] .step {
+    scroll-margin-top: 25.75rem;
+  }
+
+  .ctl[data-lane="accel"] .step {
+    scroll-margin-top: 27.25rem;
+  }
+}
+
+/* The button that empties the road is the furthest from the score it sets to nothing. */
+@media (max-width: 39.99em) and (min-height: 48em) {
+  .foot button {
+    scroll-margin-top: 33.75rem;
+    scroll-margin-bottom: 1rem;
+  }
+}
+
+/* Tablets: the three steppers in one row, under the road and the score. */
+@media (min-width: 40em) and (max-width: 63.99em) and (min-height: 42em) {
+  .step {
+    scroll-margin-top: 26.5rem;
+    scroll-margin-bottom: 1rem;
+  }
+
+  .foot button {
+    scroll-margin-top: 18.5rem;
+    scroll-margin-bottom: 1rem;
+  }
+}
+
+/* Wide screens: the score is under the three lanes, and over the last button. */
+@media (min-width: 64em) and (min-height: 34em) {
+  .ctl[data-lane="brake"] .step {
+    scroll-margin-bottom: 18.5rem;
+  }
+
+  .ctl[data-lane="speed"] .step {
+    scroll-margin-bottom: 13.75rem;
+  }
+
+  .ctl[data-lane="accel"] .step {
+    scroll-margin-bottom: 9rem;
+  }
+
+  .foot button {
+    scroll-margin-top: 9rem;
+  }
+}

@@ -1,0 +1,135 @@
+.bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 90;
+  display: none;
+  gap: 0.5rem;
+  height: var(--bar-h);
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  /* The theme's bar colour is a little see-through; over the page's own
+     surface it is solid, so the page does not show through the bar. */
+  background:
+    linear-gradient(var(--nav-bg), var(--nav-bg)),
+    var(--bg);
+  border-top: 1px solid var(--line-strong);
+}
+
+.demo,
+.call,
+.ask {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+
+.demo {
+  flex: 1.5;
+  background: var(--brand-primary);
+  color: var(--on-accent);
+}
+
+.demo:active {
+  background: var(--brand-primary-hover);
+}
+
+.call {
+  flex: 1;
+  border: 1px solid var(--line-strong);
+  color: var(--fg-strong);
+}
+
+.ask {
+  flex: none;
+  width: 3.25rem;
+  border: 1px solid var(--line-strong);
+  color: var(--fg-strong);
+}
+
+.corner {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0 1.1rem;
+  background: var(--surface-0);
+  color: var(--white);
+  border: 1px solid rgb(var(--mist-rgb) / 0.45);
+  border-radius: var(--radius);
+  font-weight: 600;
+  box-shadow: 0 12px 28px -12px rgb(var(--black-rgb) / 0.7);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+
+.corner:hover {
+  background: var(--accent-strong);
+  border-color: var(--white);
+}
+
+.corner:focus-visible {
+  outline-color: var(--white);
+  box-shadow: 0 0 0 5px var(--surface-0);
+}
+
+@media (max-width: 47.99em) {
+  .bar {
+    display: flex;
+  }
+}
+
+@media (min-width: 48em) {
+  .corner {
+    display: inline-flex;
+    justify-content: center;
+    width: 3.25rem;
+    min-height: 3.25rem;
+    padding: 0;
+  }
+
+  /* Until there is room beside the page, the button is the icon alone; its
+     name is still read out. */
+  .cornerLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* From here the page has a margin about as wide as the button: the button
+   stands in it, clear of the content, instead of over its last column. */
+@media (min-width: 90em) {
+  .corner {
+    right: clamp(0.125rem, calc((100% - var(--wrap)) / 4 - 1.625rem), 1.25rem);
+  }
+}
+
+/* And from here the margin holds the button with its name. */
+@media (min-width: 108em) {
+  .corner {
+    right: 1.25rem;
+    width: auto;
+    padding: 0 1.1rem;
+  }
+
+  .cornerLabel {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}

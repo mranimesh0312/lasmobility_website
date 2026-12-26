@@ -1,0 +1,327 @@
+/* One run, as recorded. Phones and tablets: the road, then each stage as a
+   block of words. Wide screens: stages become columns, lanes become rows and
+   the stretches are drawn. Colours come from the tone; amber only on alerts. */
+
+.run {
+  min-width: 0;
+}
+
+.cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding-bottom: var(--s-4);
+}
+
+.capNames {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-3);
+}
+
+.capTitle {
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  color: var(--fg-strong);
+}
+
+.capContext {
+  color: var(--fg-soft);
+}
+
+.strip {
+  /* The vehicle's scale, and the width kept for lane names (none on phones). */
+  --unit: 0.62px;
+  --lw: 0px;
+}
+
+.road {
+  --road-h: 2.25rem;
+}
+
+/* The vehicle stands in the middle of its stage, kept inside the strip. */
+.parked {
+  display: block;
+  flex: none;
+  margin-left: clamp(
+    0px,
+    calc(var(--lw) + (100% - var(--lw)) * var(--at) - var(--units) * var(--unit) / 2),
+    calc(100% - var(--units) * var(--unit))
+  );
+}
+
+.laneNames {
+  display: none;
+}
+
+.stage {
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.stage:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.stageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-3);
+}
+
+.time,
+.stageName {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--fg-strong);
+}
+
+.time {
+  color: var(--accent);
+}
+
+.stageNote {
+  flex-basis: 100%;
+  color: var(--fg-soft);
+}
+
+.cells {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+/* A record's first line sits on the line of its lane's name, however many lines either runs to. */
+.cell {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  column-gap: var(--s-3);
+  align-items: baseline;
+  line-height: 1.4;
+}
+
+/* A lane with nothing in this stage is left out of the phone's list. */
+.cell[data-empty] {
+  display: none;
+}
+
+.cell dt {
+  color: var(--fg-soft);
+}
+
+.cell dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  min-width: 0;
+}
+
+.track,
+.level {
+  display: none;
+}
+
+.foot {
+  max-width: 52rem;
+  margin-top: var(--s-5);
+  color: var(--fg-soft);
+}
+
+@media (min-width: 40em) and (max-width: 63.99em) {
+  .strip {
+    --unit: 0.8px;
+  }
+
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-2) var(--s-6);
+  }
+}
+
+/* ---------- Wide screens: the strip ---------- */
+
+@media (min-width: 64em) {
+  @supports (grid-template-rows: subgrid) {
+    .strip {
+      --unit: clamp(0.7px, 0.069vw, 1px);
+      --lw: 8.75rem;
+      --pad: var(--s-3);
+      display: grid;
+      grid-template-columns: var(--lw) repeat(var(--n), minmax(0, 1fr));
+      grid-template-rows: auto auto repeat(var(--lanes), auto);
+    }
+
+    .road {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .laneNames {
+      display: grid;
+      grid-column: 1;
+      grid-row: 3 / -1;
+      grid-template-rows: subgrid;
+    }
+
+    .laneNames li {
+      padding: var(--s-4) var(--s-4) var(--s-4) 0;
+      border-bottom: 1px solid var(--line);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--fg-strong);
+    }
+
+    .stages {
+      display: grid;
+      grid-column: 2 / -1;
+      grid-row: 1 / -1;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+    }
+
+    .stage {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    /* Heads start on one line, so the times read across even when a note wraps. */
+    .stageHead {
+      grid-row: 1;
+      display: grid;
+      align-content: start;
+      gap: 0.1rem;
+      padding: 0 var(--pad) var(--s-4);
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .stageNote {
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+
+    .cells {
+      grid-row: 3 / -1;
+      grid-template-columns: none;
+      grid-template-rows: subgrid;
+      gap: 0;
+      margin: 0;
+    }
+
+    .cell,
+    .cell[data-empty] {
+      display: block;
+      padding-block: var(--s-4);
+      border-bottom: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    /* The lane's name is in the left margin; each cell keeps it for screen readers. */
+    .cell dt {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .cell dd {
+      display: grid;
+      gap: var(--s-2);
+      justify-items: start;
+      align-content: start;
+    }
+
+    .cell dd > * {
+      margin-inline: var(--pad);
+    }
+
+    /* A stretch runs the whole width of its stage, so it joins the next one. */
+    .cell dd > .track,
+    .cell dd > .level {
+      display: block;
+      position: relative;
+      justify-self: stretch;
+      margin-inline: 0;
+    }
+
+    .track {
+      height: 0.75rem;
+      background: linear-gradient(var(--line-strong), var(--line-strong)) 0 50% / 100% 1px no-repeat;
+    }
+
+    .bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--from) * 100%);
+      width: calc((var(--to) - var(--from)) * 100%);
+      background: var(--accent);
+    }
+
+    .mark {
+      position: absolute;
+      top: 50%;
+      left: calc(var(--at) * 100%);
+      width: 0.75rem;
+      height: 0.75rem;
+      margin: -0.375rem 0 0 -0.375rem;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* On a stretch, a mark needs an edge to be seen. */
+    .bar ~ .mark {
+      border-color: var(--bg);
+    }
+
+    .mark[data-kind="missed"] {
+      border-color: var(--warn);
+      background: var(--bg);
+    }
+
+    .level {
+      height: 3rem;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .level::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: calc(var(--h) * 100%);
+      background: var(--accent);
+    }
+
+    .cellText {
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
+
+    .foot {
+      margin-top: var(--s-6);
+    }
+  }
+}
+
+@media (min-width: 80em) {
+  @supports (grid-template-rows: subgrid) {
+    .strip {
+      --pad: var(--s-4);
+    }
+  }
+}

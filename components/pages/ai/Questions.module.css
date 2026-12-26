@@ -1,0 +1,75 @@
+/* Questions, with the links to where the readings come from beside them. */
+
+.grid {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: var(--s-7);
+  min-width: 0;
+}
+
+.sources h3 {
+  padding-bottom: var(--s-3);
+  font-size: 1.125rem;
+  color: var(--fg-soft);
+}
+
+.source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem var(--s-4);
+  padding-block: var(--s-3);
+  border-top: 1px solid var(--line-strong);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.sources li:last-child .source {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.sourceName {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.arrow {
+  align-self: center;
+  color: var(--fg-strong);
+  transition: transform var(--med) var(--ease);
+}
+
+.sourceLine {
+  grid-column: 1 / -1;
+  color: var(--fg-soft);
+}
+
+.source:hover .sourceName {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.source:hover .arrow {
+  transform: translateX(4px);
+}
+
+.source:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (min-width: 64em) {
+  .grid {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+
+  .side {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+}

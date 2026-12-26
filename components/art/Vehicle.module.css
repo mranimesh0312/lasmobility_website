@@ -1,0 +1,142 @@
+/* The drawing has two palettes, one per kind of surface.
+
+   On a dark surface the body is pale and the running gear sits a step off the
+   surface. On a light surface the body is white with a dark edge and dark
+   running gear. Which one applies follows the surface, not only the mode: a
+   deep band and the accent band stay dark on a light page. */
+.v {
+  --v-body: var(--mist);
+  --v-box: var(--white);
+  --v-mid: var(--slate-400);
+  --v-glass: var(--bg);
+  --v-accent: var(--brand-primary);
+  --v-frame: var(--slate-600);
+  --v-tyre: var(--bg-up-2);
+  --v-rim: var(--slate-400);
+  --v-well: var(--surface-0);
+  --v-edge: transparent;
+  --v-seam: var(--surface-1);
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.v[data-scaled] {
+  width: calc(var(--vw) * var(--unit, 1px));
+  flex: none;
+}
+
+:global([data-theme="light"]) .v {
+  --v-body: var(--white);
+  --v-box: var(--white);
+  --v-mid: var(--slate-200);
+  --v-glass: var(--surface-1);
+  --v-accent: var(--accent);
+  --v-frame: var(--surface-1);
+  --v-tyre: var(--surface-1);
+  --v-rim: var(--slate-200);
+  --v-well: var(--surface-1);
+  --v-edge: var(--surface-1);
+}
+
+:global([data-theme="light"] [data-tone="ink"]) .v,
+:global([data-theme="light"] [data-tone="teal"]) .v {
+  --v-body: var(--mist);
+  --v-box: var(--white);
+  --v-mid: var(--slate-400);
+  --v-glass: var(--bg);
+  --v-accent: var(--brand-primary);
+  --v-frame: var(--slate-600);
+  --v-tyre: var(--bg-up-2);
+  --v-rim: var(--slate-400);
+  --v-well: var(--surface-0);
+  --v-edge: transparent;
+}
+
+.body,
+.box,
+.mid,
+.tank {
+  stroke: var(--v-edge);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.body {
+  fill: var(--v-body);
+}
+
+.box {
+  fill: var(--v-box);
+}
+
+.mid {
+  fill: var(--v-mid);
+}
+
+.tank {
+  fill: var(--v-mid);
+}
+
+.glass {
+  fill: var(--v-glass);
+}
+
+.accent {
+  fill: var(--v-accent);
+}
+
+.frame {
+  fill: var(--v-frame);
+}
+
+.frameLine {
+  fill: none;
+  stroke: var(--v-frame);
+  stroke-width: 2.5;
+  stroke-linecap: square;
+}
+
+.lamp {
+  fill: var(--white);
+  stroke: var(--v-edge);
+  stroke-width: 1;
+}
+
+.tyre {
+  fill: var(--v-tyre);
+}
+
+.rim {
+  fill: var(--v-rim);
+}
+
+.well {
+  fill: var(--v-well);
+}
+
+.seam {
+  fill: none;
+  stroke: var(--v-seam);
+  stroke-opacity: 0.4;
+  stroke-width: 1.1;
+}
+
+.rib {
+  fill: none;
+  stroke: var(--v-seam);
+  stroke-opacity: 0.2;
+  stroke-width: 2;
+}
+
+.pillar {
+  fill: none;
+  stroke: var(--v-body);
+  stroke-width: 3;
+}
+
+.rail {
+  fill: none;
+  stroke: var(--v-body);
+  stroke-width: 1.4;
+}

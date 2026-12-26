@@ -1,0 +1,257 @@
+@use "../../../styles/las/variables" as *;
+@use "../../../styles/las/mixins" as *;
+@use "../../../styles/site/motion" as *;
+@use "../../../styles/site/type" as *;
+
+// Contact page. Phones: heading, two quick actions, the form, then the
+// details. Desktop: heading and details hold the left column while the form
+// scrolls on the right.
+
+$gutter: $spacing-4;
+$line: color-mix(in srgb, var(--text-primary) 16%, transparent);
+
+.page {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  padding: $spacing-10 0 calc(#{$spacing-16} + env(safe-area-inset-bottom));
+
+  @include respond-up("lg") {
+    padding: $spacing-16 0 112px;
+  }
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "intro" "form" "details";
+  gap: $spacing-10;
+  max-width: $page-max;
+  margin: 0 auto;
+  padding-left: max(#{$gutter}, env(safe-area-inset-left));
+  padding-right: max(#{$gutter}, env(safe-area-inset-right));
+
+  @include respond-up("sm") {
+    padding-left: $spacing-6;
+    padding-right: $spacing-6;
+  }
+
+  @include respond-up("lg") {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "intro form" "details form";
+    gap: $spacing-12 $spacing-16;
+    padding-left: $spacing-8;
+    padding-right: $spacing-8;
+  }
+
+  @include respond-up("xl") {
+    gap: $spacing-12 112px;
+  }
+}
+
+.intro {
+  grid-area: intro;
+  min-width: 0;
+}
+
+.kicker {
+  @include mono-label;
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  margin: 0;
+  color: var(--text-secondary);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 28px;
+    height: 2px;
+    background: var(--accent);
+  }
+}
+
+.h1 {
+  @include display(86);
+  margin: $spacing-4 0 0;
+  font-size: clamp(2.75rem, 13vw, 3.75rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--text-primary);
+
+  @include respond-up("md") {
+    font-size: clamp(4rem, 6.2vw, 6.4rem);
+  }
+}
+
+.lead {
+  margin: $spacing-5 0 0;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+// Phones only: call or email in one tap, before the form.
+.quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-3;
+  margin-top: $spacing-6;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-2;
+    min-height: 52px;
+    border: 1px solid $line;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: $font-weight-semibold;
+    color: var(--text-primary);
+
+    svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent-text);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+
+  @include respond-up("lg") {
+    display: none;
+  }
+}
+
+// The form: flat on phones (full width for the fields), a panel from tablet.
+.form {
+  grid-area: form;
+  min-width: 0;
+  padding-top: $spacing-8;
+  border-top: 1px solid var(--border);
+
+  @include respond-up("md") {
+    padding: $spacing-10;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--bg-card);
+  }
+
+  @include respond-up("xl") {
+    padding: $spacing-12;
+  }
+}
+
+// The page heading already says it on phones; the panel needs its own title.
+.formHead {
+  display: none;
+  margin: 0 0 $spacing-8;
+
+  @include respond-up("md") {
+    display: block;
+  }
+
+  h2 {
+    @include display(88);
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.05;
+    color: var(--text-primary);
+
+    @include respond-up("md") {
+      font-size: 2rem;
+    }
+  }
+
+  p {
+    margin: $spacing-2 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+}
+
+.details {
+  grid-area: details;
+  min-width: 0;
+  align-self: start;
+  margin: 0;
+
+  @include respond-up("lg") {
+    max-width: 34rem;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: $spacing-3;
+  align-items: baseline;
+  padding: $spacing-4 0;
+  border-top: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  dt {
+    @include mono-label;
+    color: var(--text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    // Taller than the text so the tap target clears 44px with the row padding.
+    margin: -10px 0;
+    padding: 10px 0;
+    font-weight: $font-weight-medium;
+
+    svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      transition: transform $motion-ui $ease-out-expo, color $motion-micro;
+    }
+
+    &:hover {
+      color: var(--accent-text);
+
+      svg {
+        color: var(--accent-text);
+        transform: translate3d(2px, -2px, 0);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  span {
+    display: block;
+    color: var(--text-secondary);
+  }
+}

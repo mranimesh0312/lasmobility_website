@@ -449,7 +449,7 @@ export function VehicleDetailScreen() {
             >
               {immobilized ? <Unlock size={15} /> : <Lock size={15} />} {immobilized ? "Mobilize" : "Immobilize"}
             </button>
-            {offline && <p className={s.muted} style={{ margin: "8px 0 0", fontSize: 12 }}>Blocked while the device is offline.</p>}
+            {offline && <p className={s.muted} style={{ margin: "8px 0 0", fontSize: 12 }}>This demo vehicle is offline. In the product a command waits for the device and expires after 10 minutes.</p>}
             {cmd !== "idle" && (
               <ol className={s.list} style={{ marginTop: 12 }}>
                 {(["queued", "sent", "ack"] as const).map((step, i) => {

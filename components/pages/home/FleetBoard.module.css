@@ -1,0 +1,114 @@
+/* Hosts the existing dashboard demo. The demo keeps its own look (it copies
+   the product), so the variables it expects from the old site are supplied
+   here and nowhere else. */
+
+.head {
+  display: grid;
+  gap: var(--s-5);
+  margin-bottom: var(--s-6);
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--fg-soft);
+}
+
+.host {
+  width: min(100% - 2 * var(--gutter), 100rem);
+  margin-inline: auto;
+}
+
+/* Same height as the demo, so nothing below it moves when it arrives. */
+.waiting {
+  display: grid;
+  place-items: center;
+  height: calc(min(820px, 100svh - 120px) + 40px);
+  min-height: 640px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+  color: var(--fg-soft);
+}
+
+.legacy {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* The app frame. It carries its own data-theme (graphite unless the visitor
+   presses the app's own switch), so the standard theme variables reach it from
+   the theme file in either mode. These are the few names the demo reads that
+   the new site spells differently or does not use. */
+.legacy > [data-theme] {
+  --slate-900: var(--surface-1);
+  --slate-900-rgb: var(--surface-1-rgb);
+  --accent: var(--brand-primary);
+  --accent-hover: var(--brand-primary-hover);
+  --border-subtle: rgb(var(--mist-rgb) / 0.08);
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+/* The demo's shortcut buttons, restyled to the site's own controls. They sit
+   on the page, outside the app frame, so they take the page's colours. */
+.legacy [aria-label="Jump to a screen"] {
+  gap: var(--s-2);
+  /* Lines up with the heading above; the app frame below may run wider. */
+  width: min(100%, var(--wrap));
+  margin-inline: auto;
+}
+
+.legacy [aria-label="Jump to a screen"] button {
+  min-height: var(--tap);
+  padding: 0 1rem;
+  border-radius: var(--radius);
+  border-color: var(--line-strong);
+  color: var(--fg-strong);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.legacy [aria-label="Jump to a screen"] button:hover {
+  border-color: var(--fg-strong);
+  background: rgb(var(--accent-rgb) / 0.12);
+}
+
+.legacy [aria-label="Jump to a screen"] button[aria-pressed="true"] {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--on-accent);
+}
+
+.legacy [aria-label="Jump to a screen"] button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Phones: the six shortcuts above are the way around the demo. Its own row
+   of chips scrolls sideways, so it is left out here. */
+@media (max-width: 47.99em) {
+  .legacy nav[aria-label="App screens"] {
+    display: none;
+  }
+
+  .legacy [aria-label="Jump to a screen"] button {
+    padding: 0 0.85rem;
+  }
+}
+
+@media (min-width: 64em) {
+  .head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+/* The copy sits in a plain frame, with no mock browser bar: its three
+   coloured dots were decoration, and the address it printed does not exist. */
+.legacy [class*="Replica_chrome"] {
+  display: none;
+}

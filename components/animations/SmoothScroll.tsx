@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "./gsap";
@@ -30,7 +30,11 @@ export default function SmoothScroll() {
   const pathname = usePathname();
   const { isOpen } = useBookDemo();
 
-  useEffect(() => {
+  // A layout effect, so Lenis is shut down in the same step that takes this
+  // component off the page. As a plain effect it was shut down a moment
+  // later, and where this component leaves with its page (the 3D tour pages
+  // of the new site) a scroll still easing could move the page that came next.
+  useLayoutEffect(() => {
     if (reduced) return;
     const lenis = new Lenis({
       lerp: 0.1,

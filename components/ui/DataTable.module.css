@@ -1,0 +1,150 @@
+.box {
+  min-width: 0;
+}
+
+.table {
+  width: 100%;
+  text-align: left;
+}
+
+.table caption {
+  padding-bottom: var(--s-3);
+  text-align: left;
+}
+
+.captionText {
+  margin-right: var(--s-4);
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.table th,
+.table td {
+  padding: 0.85rem 1.75rem 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+.table thead th {
+  border-bottom-color: var(--line-strong);
+  font-weight: 600;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+.table td {
+  color: var(--fg);
+}
+
+.table td:first-child {
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+
+.table [data-numeric] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table tbody tr {
+  transition: background-color var(--fast) var(--ease);
+}
+
+.table tbody tr:hover {
+  background: var(--field-bg);
+}
+
+.skeleton span {
+  display: block;
+  height: 0.9rem;
+  margin-block: 0.25rem;
+  border-radius: 2px;
+  background: var(--line);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-6) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-soft);
+}
+
+.message svg {
+  flex: none;
+}
+
+.message[data-kind="error"] {
+  color: var(--fg-strong);
+}
+
+.message[data-kind="error"] > svg {
+  color: var(--crit);
+}
+
+/* Phones: one block per row, each value beside its column name. */
+@media (max-width: 39.99em) {
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table caption {
+    display: block;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tr {
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-5);
+    padding: 0.3rem 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--fg-soft);
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .table [data-numeric] {
+    padding-left: 0;
+  }
+
+  .table tbody tr:hover {
+    background: none;
+  }
+}

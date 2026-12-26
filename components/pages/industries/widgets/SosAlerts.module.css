@@ -1,0 +1,87 @@
+.counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin: 0;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.counts div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.15rem;
+}
+
+.counts dt {
+  color: var(--fg-soft);
+}
+
+.counts dd {
+  font-size: 2rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--fg-strong);
+}
+
+.alerts li {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+/* A pending alert carries a bar down its side as well as its red tag. */
+.alerts li[data-pending] {
+  padding-left: var(--s-4);
+  border-left: 3px solid var(--crit);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+.plate {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.detail {
+  color: var(--fg);
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--fg-soft);
+}
+
+.state svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.alerts .act {
+  margin-top: var(--s-1);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  min-height: 3.25rem;
+  padding-top: var(--s-3);
+}
+
+.status {
+  color: var(--fg-soft);
+}

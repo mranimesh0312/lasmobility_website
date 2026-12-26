@@ -1,0 +1,412 @@
+/* Charts: one data colour (the surface's accent), a quiet dashed line for
+   comparisons, amber and red for alerts only. Identity never rests on colour:
+   every series is named, every alert has a shape and a label. */
+
+.figure {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+
+.title {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-5);
+  color: var(--fg-soft);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.key {
+  flex: none;
+  width: 1.25rem;
+  height: 0;
+  border-top: 2px solid var(--accent);
+}
+
+.key[data-kind="compare"] {
+  border-top: 2px dashed var(--fg-soft);
+}
+
+/* A line chart is a size container, so its plot can be shorter when the
+   chart itself is narrow (a phone, or a narrow column on a desktop). */
+.sized {
+  container-type: inline-size;
+}
+
+.plot {
+  position: relative;
+  width: 100%;
+  height: var(--chart-h, 300px);
+  touch-action: pan-y;
+  cursor: crosshair;
+  border-radius: var(--radius);
+}
+
+@container (max-width: 479px) {
+  .plot {
+    height: min(var(--chart-h, 300px), 250px);
+  }
+}
+
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--fg-soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line[data-kind="compare"] {
+  stroke: var(--fg-soft);
+  stroke-dasharray: 2 5;
+}
+
+.area {
+  fill: var(--accent);
+  opacity: 0.1;
+}
+
+.band {
+  fill: var(--accent);
+  opacity: 0.1;
+}
+
+.bandLabel,
+.limitLabel {
+  fill: var(--fg-soft);
+  font-size: 0.875rem;
+}
+
+.limit {
+  stroke: var(--fg-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.event {
+  stroke: var(--bg);
+  stroke-width: 2;
+  fill: var(--fg-strong);
+}
+
+.event[data-kind="warn"] {
+  fill: var(--warn);
+}
+
+.event[data-kind="crit"] {
+  fill: var(--crit);
+}
+
+.eventLabel {
+  fill: var(--fg-strong);
+  font-size: 0.875rem;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.cross {
+  stroke: var(--fg-soft);
+  stroke-width: 1;
+}
+
+.dot {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.dot[data-kind="compare"] {
+  fill: var(--fg-soft);
+}
+
+.tip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 8.5rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--bg-up);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--fg);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  transform: translate(-50%, -10%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tipX {
+  color: var(--fg-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.tipRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tipRow strong {
+  color: var(--fg-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.asTable summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--fg-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.asTable summary:hover {
+  color: var(--fg-strong);
+}
+
+.tableScroll {
+  max-height: 18rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.asTable table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.asTable th,
+.asTable td {
+  padding: 0.5rem 0.9rem;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.asTable th:first-child {
+  text-align: left;
+}
+
+.asTable thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-up);
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+
+.asTable tbody th {
+  font-weight: 400;
+}
+
+.eventList {
+  margin-top: var(--s-3);
+  color: var(--fg-soft);
+}
+
+/* ---------- Figures: number, meter, ranked bars, trend ---------- */
+
+.stat {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+}
+
+.statValue {
+  font-size: clamp(2.75rem, 2rem + 3.4vw, 5rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  color: var(--fg-strong);
+}
+
+.statValue small {
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-left: 0.15em;
+}
+
+.statLabel {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.statNote {
+  color: var(--fg-soft);
+  line-height: 1.45;
+  max-width: 22rem;
+}
+
+.meter {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.meterTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.meterLabel {
+  color: var(--fg-soft);
+}
+
+.meterValue {
+  font-weight: 700;
+  color: var(--fg-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width var(--slow) var(--ease);
+}
+
+.meter[data-state="warn"] .track {
+  background: color-mix(in srgb, var(--warn) 26%, transparent);
+}
+
+.meter[data-state="warn"] .fill {
+  background: var(--warn);
+}
+
+.meter[data-state="crit"] .track {
+  background: color-mix(in srgb, var(--crit) 26%, transparent);
+}
+
+.meter[data-state="crit"] .fill {
+  background: var(--crit);
+}
+
+.bars {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem var(--s-4);
+  align-items: baseline;
+}
+
+.barLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  color: var(--fg-strong);
+  font-weight: 600;
+}
+
+.barValue {
+  color: var(--fg-strong);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.barValue small {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--fg-soft);
+}
+
+.barTrack {
+  grid-column: 1 / -1;
+  height: 10px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.barFill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
+}
+
+.barRow[data-state="warn"] .barFill {
+  background: var(--warn);
+}
+
+.barRow[data-state="crit"] .barFill {
+  background: var(--crit);
+}
+
+.spark {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sparkLine {
+  fill: none;
+  stroke: var(--fg-low);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.sparkEnd {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 2;
+}

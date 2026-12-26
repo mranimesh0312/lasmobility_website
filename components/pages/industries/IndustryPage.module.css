@@ -1,0 +1,429 @@
+/* The shape shared by the eight industry pages. Each page's scene and screen
+   bring their own styles; this file sets the words around them. */
+
+/* ---------- Top: where the page sits, the h1, the main visual ---------- */
+
+.head {
+  padding-block: var(--s-6) var(--s-8);
+  overflow-x: clip;
+}
+
+.headInner {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.words {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+}
+
+.words h1 {
+  max-width: 20ch;
+}
+
+.sceneWide {
+  margin-top: var(--s-7);
+}
+
+.sceneSide {
+  min-width: 0;
+}
+
+@media (min-width: 64em) {
+  .head {
+    padding-block: var(--s-7) var(--s-9);
+  }
+
+  .sceneWide {
+    margin-top: var(--s-7);
+  }
+
+  /* On a narrow desktop the words need the wider column, or the h1 runs to five lines. */
+  .head[data-layout="side"] .headInner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--s-7);
+    align-items: center;
+  }
+}
+
+@media (min-width: 80em) {
+  .head[data-layout="side"] .headInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: var(--s-8);
+  }
+}
+
+/* A wide scene needs the height: on wide screens the lead moves up beside the h1. */
+@media (min-width: 80em) {
+  .head[data-layout="wide"] .words {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: var(--s-8);
+    align-items: end;
+  }
+
+  .head[data-layout="wide"] .words nav {
+    grid-column: 1 / -1;
+  }
+
+  .head[data-layout="wide"] .words h1 {
+    max-width: none;
+  }
+
+  .head[data-layout="wide"] .words :global(.lead) {
+    padding-bottom: 0.3em;
+  }
+}
+
+/* ---------- The day: a ledger of moments ---------- */
+
+.dayCols {
+  display: none;
+}
+
+.day {
+  margin-top: var(--s-7);
+  border-top: 1px solid var(--line-strong);
+}
+
+.day > li {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+}
+
+.clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-3);
+}
+
+.time {
+  font-size: var(--step-h3);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.012em;
+  line-height: 1.15;
+  color: var(--fg-strong);
+}
+
+.place {
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+.problem {
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fg-strong);
+}
+
+.answer {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+
+.answer p {
+  max-width: var(--measure);
+  color: var(--fg-soft);
+}
+
+.feature {
+  display: inline-block;
+  min-height: var(--tap);
+  padding-block: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.feature:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 48em) {
+  .day > li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--s-3) var(--s-7);
+    padding-block: var(--s-6);
+  }
+
+  .when {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  /* The link keeps its 44px tap height. The margins take the extra back, so
+     its words stay level with the problem beside them. */
+  .feature {
+    margin-block: -0.75rem -0.25rem;
+  }
+}
+
+@media (min-width: 64em) {
+  .dayCols,
+  .day > li {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.1fr);
+    column-gap: var(--s-7);
+  }
+
+  .dayCols {
+    margin-top: var(--s-7);
+    padding-bottom: var(--s-3);
+    font-weight: 600;
+    color: var(--fg-soft);
+  }
+
+  .day {
+    margin-top: 0;
+  }
+
+  .when {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-3);
+  }
+
+  .clock {
+    flex-direction: column;
+    gap: var(--s-1);
+  }
+
+  .time {
+    font-size: clamp(1.75rem, 1.2rem + 0.9vw, 2.25rem);
+    line-height: 1;
+  }
+}
+
+/* ---------- The screen: words beside one product widget ---------- */
+
+.screen {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.screenCopy {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.points {
+  display: grid;
+  gap: var(--s-3);
+  max-width: var(--measure);
+}
+
+.points li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+.points svg {
+  margin-top: 0.2em;
+  color: var(--accent);
+}
+
+.widget {
+  min-width: 0;
+}
+
+@media (min-width: 64em) {
+  .screen {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+}
+
+/* ---------- Questions ---------- */
+
+.questions {
+  display: grid;
+  gap: var(--s-6);
+}
+
+@media (min-width: 64em) {
+  .questions {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+
+  .questions h2 {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+}
+
+/* ---------- Where to go next ---------- */
+
+.next {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.onward {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+  justify-items: start;
+}
+
+/* A one-line title is shorter than a tap target on phones: the padding makes
+   up the difference and the margin gives the space back. */
+.onwardLink {
+  --pad: max(0px, calc((var(--tap) - 1.06em) / 2));
+  box-sizing: border-box;
+  min-height: var(--tap);
+  padding-block: var(--pad);
+  margin-block: calc(-1 * var(--pad));
+  font-size: var(--step-h2);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  color: var(--fg-strong);
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.onwardLink:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+.onwardLink svg {
+  color: var(--accent);
+}
+
+.beside {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+  justify-items: start;
+}
+
+.besideLabel {
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+/* Two vehicles on one stretch of road. Every drawing is the same height at
+   one scale, so the road's place under them is known. */
+.others {
+  --unit: 0.45px;
+  --lane: 1.75rem;
+  --sink: calc(var(--lane) * 0.34);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+
+.others > li {
+  grid-row: 1;
+}
+
+.others > li:nth-child(1) {
+  grid-column: 1;
+}
+
+.others > li:nth-child(2) {
+  grid-column: 2;
+}
+
+.other {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  height: 100%;
+  padding-bottom: var(--s-2);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.other .parked {
+  margin-bottom: calc(var(--lane) - var(--sink) + var(--s-3));
+}
+
+.others .road {
+  grid-column: 1 / -1;
+  align-self: start;
+  margin-top: calc(114 * var(--unit) - var(--sink));
+}
+
+/* Two classes: the shared road sets its own height on the same element. */
+.road .lane {
+  --road-h: var(--lane);
+}
+
+.otherName {
+  padding-right: var(--s-4);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.2;
+  color: var(--fg-strong);
+}
+
+.otherLine {
+  padding: var(--s-1) var(--s-4) 0 0;
+  color: var(--fg-soft);
+  line-height: 1.4;
+}
+
+.other:hover .otherName {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.other:focus-visible {
+  outline-offset: 6px;
+}
+
+.all {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.all:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 48em) {
+  .others {
+    --unit: 0.6px;
+  }
+}
+
+@media (min-width: 64em) {
+  .next {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+}

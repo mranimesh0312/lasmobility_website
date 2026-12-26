@@ -50,7 +50,7 @@ export default function HeroCards() {
           <MapPin size={15} />
         </span>
         <div>
-          <small>Geofence · ETA 18 min</small>
+          <small>Geofence alert</small>
           <b className={styles.heroCardText}>Entered Whitefield depot</b>
         </div>
       </div>

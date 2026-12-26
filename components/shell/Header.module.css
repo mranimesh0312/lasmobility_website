@@ -1,0 +1,542 @@
+/* The site's chrome, in the standard theme: the bar takes --nav-bg (graphite in
+   dark mode, white in light), and each menu opens as a card that floats under
+   its own button. Every colour is a role of the tone the header carries, so
+   the bar and the card work in both modes and over the home picture. */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* The theme's bar colour is a little see-through; laid over the page's own
+     surface it is solid, so nothing scrolling under the bar shows in it. */
+  background:
+    linear-gradient(var(--nav-bg), var(--nav-bg)),
+    var(--bg);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--med) var(--ease),
+    border-color var(--med) var(--ease);
+}
+
+.header[data-scrolled] {
+  border-bottom-color: var(--line);
+}
+
+/* A page whose first section runs under the header: clear until scrolled. */
+:global(body:has([data-under-header])) .header:not([data-scrolled]) {
+  background: transparent;
+}
+
+/* Over the home picture the bar carries the deep tone for its lettering only:
+   the tone's own fill is left off, so the picture shows through. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  height: var(--header-h);
+  background: none;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: var(--tap);
+  border-radius: var(--radius);
+}
+
+.logoArt {
+  height: 1.875rem;
+  width: auto;
+}
+
+.nav {
+  display: none;
+  margin-inline-start: var(--s-5);
+}
+
+.nav ul {
+  display: flex;
+  align-items: center;
+}
+
+.item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: var(--tap);
+  padding-inline: 0.7rem;
+  border-radius: var(--radius);
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--fast) var(--ease);
+}
+
+/* The marker sits on the bar's lower edge, the way a tab's does. */
+.item::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.7rem;
+  bottom: calc((var(--tap) - var(--header-h)) / 2 - 1px);
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--med) var(--ease);
+}
+
+.item:hover,
+.item[aria-expanded="true"],
+.item[aria-current="page"],
+.item[data-active] {
+  color: var(--fg-strong);
+}
+
+.item:hover::after,
+.item[aria-expanded="true"]::after,
+.item[aria-current="page"]::after,
+.item[data-active]::after {
+  transform: scaleX(1);
+}
+
+.chev {
+  color: var(--fg-soft);
+  transition: transform var(--med) var(--ease);
+}
+
+.item[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-3);
+  margin-inline-start: auto;
+}
+
+/* Phones have the colour mode in the menu and "Book a demo" in the bar at the
+   bottom, so the header leaves both out. Two classes: these have to win over
+   each control's own display rule. */
+.actions .theme,
+.actions .demo {
+  display: none;
+}
+
+.actions .demo {
+  white-space: nowrap;
+}
+
+.login {
+  display: none;
+  align-items: center;
+  height: var(--tap);
+  padding-inline: 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-weight: 600;
+  color: var(--fg-strong);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.login:hover {
+  border-color: var(--fg-strong);
+  background: rgb(var(--accent-rgb) / 0.12);
+}
+
+.menuBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: var(--tap);
+  padding-inline: 0.9rem 0.75rem;
+  margin-inline-end: -0.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.menuBtn:hover {
+  border-color: var(--fg-strong);
+}
+
+/* ---------- The menu card ----------
+   One card for the four menus. The script gives it the open menu's size and a
+   place under that menu's button (--pop-w, --pop-h, --pop-x); moving from one
+   menu to the next, the card slides and resizes instead of blinking. It is a
+   raised surface of the page's own tone: graphite in dark mode, white in
+   light, with the theme's line round it and a shadow under it. */
+
+.pop {
+  --pop-shadow: 0 2px 6px rgb(var(--black-rgb) / 0.3), 0 28px 56px -20px rgb(var(--black-rgb) / 0.75);
+  position: absolute;
+  top: calc(100% + var(--s-2));
+  left: 0;
+  width: var(--pop-w, auto);
+  height: var(--pop-h, auto);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--pop-shadow);
+  transform: translateX(var(--pop-x, 0));
+  transition:
+    transform var(--med) var(--ease),
+    width var(--med) var(--ease),
+    height var(--med) var(--ease);
+  animation: popIn var(--med) var(--ease);
+}
+
+:global([data-theme="light"]) .pop {
+  --pop-shadow: 0 2px 6px rgb(var(--ink-rgb) / 0.08), 0 28px 56px -20px rgb(var(--ink-rgb) / 0.32);
+}
+
+.pop[hidden],
+.panel[hidden] {
+  display: none;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+/* The gap between the bar and the card still counts as the menu, so the
+   pointer can cross it without the card closing. */
+.header[data-open]::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--s-2);
+}
+
+/* Each menu is laid out at its own natural size (the card is then given that
+   size), so a menu never reflows while the card is moving. */
+.panel {
+  --col: 19rem;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--gutter));
+  animation: panelIn var(--med) var(--ease);
+}
+
+.panel[data-menu="solutions"] {
+  --col: 19rem;
+}
+
+.panel[data-menu="industries"] {
+  --col: 23rem;
+}
+
+.panel[data-menu="company"] {
+  --col: 18rem;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.links {
+  --cols: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--col));
+  align-content: start;
+  gap: 2px var(--s-1);
+  padding: var(--s-3);
+}
+
+.links[data-cols="2"] {
+  --cols: 2;
+}
+
+.links[data-cols="3"] {
+  --cols: 3;
+}
+
+.link {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  min-height: 3.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background-color var(--fast) var(--ease);
+}
+
+/* A row without a drawing sits in the middle of its own height. */
+.link:not([data-art]) {
+  align-items: center;
+}
+
+.link:hover,
+.link:focus-visible {
+  background: rgb(var(--accent-rgb) / 0.12);
+}
+
+/* The page being read. */
+.link[aria-current="page"] {
+  background: rgb(var(--accent-rgb) / 0.08);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+/* A feature's drawing, on a tile of the accent's tint. Pointed at, the tile
+   fills with the accent. */
+.glyph {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  background: rgb(var(--accent-rgb) / 0.14);
+  color: var(--accent);
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.link:hover .glyph,
+.link:focus-visible .glyph,
+.link[aria-current="page"] .glyph {
+  background: var(--brand-primary);
+  color: var(--on-accent);
+}
+
+.linkName {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fg-strong);
+}
+
+.linkLine {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--fg-soft);
+  /* Two even lines, not one long line and a word left over. */
+  text-wrap: balance;
+}
+
+/* An industry's vehicle, standing on the row's lower edge. */
+.linkArt {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  align-self: center;
+  flex: none;
+  width: 5.5rem;
+  height: 2.25rem;
+}
+
+.linkArt svg {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
+/* Solutions: two lists side by side, each under its own heading. */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+}
+
+.group + .group {
+  border-left: 1px solid var(--line);
+}
+
+.groupTitle {
+  padding: var(--s-4) calc(var(--s-3) + 0.75rem) 0;
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+.group .links {
+  padding-top: var(--s-2);
+}
+
+/* The strip along the foot of every menu, on the page's own surface: the way
+   to the whole section on the left, one other way on at the right. */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+  min-height: 3.5rem;
+  padding: var(--s-1) calc(var(--s-3) + 0.75rem);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.footMain,
+.footLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footMain {
+  color: var(--accent);
+}
+
+.footMain svg {
+  transition: transform var(--med) var(--ease);
+}
+
+.footMain:hover {
+  color: var(--fg-strong);
+}
+
+.footMain:hover svg {
+  transform: translateX(3px);
+}
+
+.footLink {
+  color: var(--fg-strong);
+}
+
+.footLink svg {
+  color: var(--accent);
+}
+
+.footLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.footSmall {
+  display: flex;
+  gap: var(--s-4);
+}
+
+.footSmall a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--fg-soft);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footSmall a:hover,
+.footSmall a[aria-current="page"] {
+  color: var(--fg-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@media (min-width: 48em) {
+  .logoArt {
+    height: 2rem;
+  }
+
+  .actions .theme {
+    display: inline-grid;
+  }
+
+  .actions .demo {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 70em) {
+  .nav {
+    display: block;
+  }
+
+  .login {
+    display: inline-flex;
+  }
+
+  .menuBtn {
+    display: none;
+  }
+}
+
+/* The first desktop widths: everything in the bar a little closer, so the
+   whole bar stays on one line. */
+@media (min-width: 70em) and (max-width: 74.99em) {
+  .bar {
+    gap: var(--s-3);
+  }
+
+  .logoArt {
+    height: 1.875rem;
+  }
+
+  .nav {
+    margin-inline-start: var(--s-3);
+  }
+
+  .item {
+    padding-inline: 0.45rem;
+  }
+
+  .item::after {
+    inset-inline: 0.45rem;
+  }
+
+  .actions {
+    gap: var(--s-2);
+  }
+}
+
+@media (min-width: 75em) and (max-width: 79.99em) {
+  .nav {
+    margin-inline-start: var(--s-4);
+  }
+}
+
+@media (min-width: 80em) {
+  .logoArt {
+    height: 2.25rem;
+  }
+
+  .item {
+    padding-inline: 0.8rem;
+  }
+
+  .item::after {
+    inset-inline: 0.8rem;
+  }
+}
+
+/* A short, wide window (a laptop zoomed in): the card stops above the foot of
+   the window and scrolls inside. */
+@media (max-height: 36rem) {
+  .pop {
+    max-height: calc(100dvh - var(--header-h) - var(--s-5));
+    overflow-y: auto;
+  }
+}
+
+/* Below this width the header has the "Menu" button instead. */
+@media (max-width: 69.99em) {
+  .pop,
+  .header[data-open]::after {
+    display: none;
+  }
+}

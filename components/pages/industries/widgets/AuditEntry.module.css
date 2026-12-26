@@ -1,0 +1,126 @@
+.log li {
+  border-bottom: 1px solid var(--line);
+}
+
+.log li:last-child {
+  border-bottom: 0;
+}
+
+.entry summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--s-1) var(--s-3);
+  align-items: center;
+  min-height: var(--tap);
+  padding-block: var(--s-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.entry summary::-webkit-details-marker {
+  display: none;
+}
+
+.entry summary:focus-visible {
+  outline-offset: 2px;
+}
+
+.time {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.what {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.module {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.record {
+  color: var(--fg-soft);
+}
+
+.entry summary :global(.tag) {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.chevron {
+  grid-column: 3;
+  grid-row: 1;
+  color: var(--fg-soft);
+  transition: transform var(--fast) var(--ease);
+}
+
+.entry[open] .chevron {
+  transform: rotate(180deg);
+}
+
+/* The fields that changed, before and after. */
+.changes {
+  width: 100%;
+  margin-bottom: var(--s-4);
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+.changes th,
+.changes td {
+  padding: 0.5rem var(--s-3) 0.5rem 0;
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+.changes thead th {
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+.changes tbody th {
+  font-weight: 400;
+  color: var(--fg);
+}
+
+.changes td:last-child {
+  padding-right: 0;
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.changes td:nth-child(2) {
+  color: var(--fg-soft);
+}
+
+@media (min-width: 36em) {
+  .entry summary {
+    grid-template-columns: 3.75rem minmax(0, 1fr) auto auto;
+    gap: var(--s-4);
+  }
+
+  .what {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .entry summary :global(.tag),
+  .chevron {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .changes {
+    width: calc(100% - 3.75rem - var(--s-4));
+    margin-left: calc(3.75rem + var(--s-4));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}

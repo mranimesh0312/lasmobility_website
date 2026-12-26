@@ -1,0 +1,392 @@
+/* What the two 3D tours need from the old site's global stylesheet, and
+   nothing else. The tours were built on Tailwind's reset, the old dark
+   colour variables and three old typefaces; the new site has none of them.
+
+   Everything here is scoped under .scope (the box the tour runs in) and sits
+   in a cascade layer of its own: above the new site's "site" layer, so the
+   new headings, links and tones stay out of the tour, and below every
+   component's own module styles, exactly where the old global sheet stood.
+   Nothing outside .scope is touched, and the file is only fetched with the
+   tour, after the start button. */
+
+@layer site, compat;
+
+@layer compat {
+  .scope {
+    /* ---- The old dark variables the tours read (values copied from
+       app/(legacy)/globals.css and styles/las/_theme-properties.scss; only
+       the names used by the 3D components and what those refer to). ---- */
+    --white: #ffffff;
+    --white-rgb: 255 255 255;
+    --black-rgb: 0 0 0;
+    --surface-0: #191c21;
+    --surface-0-rgb: 25 28 33;
+    --surface-1: #1f2329;
+    --surface-2: #2b3038;
+    --surface-2-rgb: 43 48 56;
+    --surface-3: #363c45;
+    --surface-input: #1b1f24;
+    --stage: #15181c;
+    --stage-rgb: 21 24 28;
+    --mist: #e9ecf1;
+    --mist-rgb: 233 236 241;
+    --slate-50: #f5f7fa;
+    --slate-200: #dce1e7;
+    --slate-400: #939ba7;
+    --slate-500: #7a828e;
+    --slate-600: #5b636e;
+    --slate-700: #3c434c;
+    --slate-900: #1f2329;
+    --slate-900-rgb: 31 35 41;
+    --accent: #6cabae;
+    --accent-rgb: 108 171 174;
+    --accent-hover: #81c0c2;
+    --accent-text: #92d2d5;
+    --accent-text-rgb: 146 210 213;
+    --accent-mid: #4f9497;
+    --accent-strong: #39787c;
+    --on-accent: #031012;
+    --success: #69ae8e;
+    --success-rgb: 105 174 142;
+    --success-light: #7bc1a1;
+    --warning: #c79b68;
+    --warning-rgb: 199 155 104;
+    --warning-light: #d9b98f;
+    --danger: #b97771;
+    --violet: #887db5;
+    --info: #6988bb;
+    --bg-base: var(--surface-1);
+    --bg-deep: var(--surface-0);
+    --bg-card: var(--surface-2);
+    --text-primary: #e9ecf1;
+    --text-secondary: #bac1cc;
+    --text-muted: #939ba7;
+    --border: rgb(var(--mist-rgb) / 0.09);
+    --accent-glow: rgb(var(--accent-rgb) / 0.12);
+    --shadow-card: 0 1px 0 rgb(var(--white-rgb) / 0.035), 0 8px 20px rgb(var(--black-rgb) / 0.34);
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    --motion-micro: 150ms;
+    --motion-ui: 240ms;
+    --motion-panel: 360ms;
+    --motion-camera: 750ms;
+    --motion-scene: 1100ms;
+    --font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-scale: 1;
+    --spacing-scale: 1;
+    --line-height-scale: 1;
+    --font-weight-base: 400;
+    --radius-scale: 1;
+    --color-danger: #b97771;
+    --color-warning: #c79b68;
+    --color-success: #69ae8e;
+    --palette-navy-ink: #0f172a;
+    --palette-slate-400: #94a3b8;
+    --brand-primary: #6cabae;
+    --brand-primary-hover: #81c0c2;
+    --brand-primary-soft: rgba(108, 171, 174, 0.14);
+    --brand-primary-strong: #39787c;
+    --partner-accent-color: #6cabae;
+    --bg-page: #1f2329;
+    --bg-card-elevated: #363c45;
+    --bg-input: #1b1f24;
+    --bg-hover: rgba(233, 236, 241, 0.06);
+    --header-bg: rgba(25, 28, 33, 0.95);
+    --sidebar-bg: #191c21;
+    --sidebar-border: rgba(233, 236, 241, 0.09);
+    --sidebar-text: rgba(233, 236, 241, 0.7);
+    --sidebar-icon: #8fc3c6;
+    --sidebar-hover: rgba(233, 236, 241, 0.07);
+    --sidebar-hover-text: #f5f7fa;
+    --sidebar-active: rgba(108, 171, 174, 0.14);
+    --sidebar-active-text: #92d2d5;
+    --border-color: rgba(233, 236, 241, 0.17);
+    --border-subtle: rgba(233, 236, 241, 0.08);
+    --border-medium: rgba(233, 236, 241, 0.13);
+    --text-tertiary: #939ba7;
+    --text-inverse: #ffffff;
+    --scrollbar-thumb: rgba(233, 236, 241, 0.18);
+    --scrollbar-thumb-hover: rgba(233, 236, 241, 0.32);
+    --banner-gradient: #262a31;
+    --banner-text: #ffffff;
+    --banner-text-muted: rgba(255, 255, 255, 0.78);
+    --banner-border: rgba(255, 255, 255, 0.12);
+    --banner-control-bg: var(--brand-primary-strong);
+    --banner-control-text: #ffffff;
+    --banner-control-border: var(--brand-primary);
+    --banner-secondary-bg: var(--brand-primary-soft);
+    --banner-secondary-text: var(--brand-primary-hover);
+    --banner-secondary-border: rgba(108, 171, 174, 0.34);
+
+    /* ---- The new shell, in the terms the tours measure by. The old header
+       wrote its height here; the new one is its bar plus a 1px rule. The
+       phone bar is new: the pinned screens stop above it. ---- */
+    --site-header-h: calc(var(--header-h) + 1px);
+    --site-bar-h: var(--bar-h);
+
+    /* ---- What the old <body> gave everything inside it. ---- */
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
+    font-variation-settings: normal;
+    font-feature-settings: normal;
+    text-rendering: auto;
+    tab-size: 4;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+
+  /* ---- Tailwind's reset (preflight), as the old pages had it. ---- */
+  .scope *,
+  .scope ::before,
+  .scope ::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: #e5e7eb;
+  }
+
+  .scope h1,
+  .scope h2,
+  .scope h3,
+  .scope h4,
+  .scope h5,
+  .scope h6 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    font-variation-settings: normal;
+    color: inherit;
+    text-wrap: wrap;
+  }
+
+  .scope p,
+  .scope blockquote,
+  .scope dl,
+  .scope dd,
+  .scope hr,
+  .scope figure,
+  .scope pre,
+  .scope fieldset {
+    margin: 0;
+  }
+
+  .scope p {
+    text-wrap: wrap;
+  }
+
+  .scope ol,
+  .scope ul,
+  .scope menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .scope fieldset,
+  .scope legend {
+    padding: 0;
+  }
+
+  .scope hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+
+  .scope b,
+  .scope strong {
+    font-weight: bolder;
+  }
+
+  .scope small {
+    font-size: 80%;
+  }
+
+  .scope code,
+  .scope kbd,
+  .scope samp,
+  .scope pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 1em;
+  }
+
+  .scope table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+
+  .scope button,
+  .scope input,
+  .scope optgroup,
+  .scope select,
+  .scope textarea {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: 100%;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    color: inherit;
+  }
+
+  .scope button,
+  .scope select {
+    text-transform: none;
+  }
+
+  .scope button,
+  .scope [type="button"],
+  .scope [type="reset"],
+  .scope [type="submit"] {
+    -webkit-appearance: button;
+    appearance: button;
+    background-color: transparent;
+    background-image: none;
+  }
+
+  .scope button,
+  .scope [role="button"] {
+    cursor: pointer;
+  }
+
+  .scope :disabled {
+    cursor: default;
+  }
+
+  .scope textarea {
+    resize: vertical;
+  }
+
+  .scope input::placeholder,
+  .scope textarea::placeholder {
+    opacity: 1;
+    color: #9ca3af;
+  }
+
+  .scope img,
+  .scope svg,
+  .scope video,
+  .scope canvas,
+  .scope audio,
+  .scope iframe,
+  .scope embed,
+  .scope object {
+    display: block;
+    vertical-align: middle;
+  }
+
+  .scope img,
+  .scope video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* The new site caps these two as well; the old one did not. */
+  .scope svg,
+  .scope canvas {
+    max-width: none;
+  }
+
+  .scope [hidden]:where(:not([hidden="until-found"])) {
+    display: none;
+  }
+
+  /* ---- The old global rules. ---- */
+  .scope a {
+    color: inherit;
+    text-decoration: none;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+  }
+
+  /* Headlines: Bricolage Grotesque, slightly condensed. */
+  .scope h1,
+  .scope h2 {
+    font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+    font-variation-settings: "wdth" 90, "opsz" 30;
+  }
+
+  /* Colours and opacity eased everywhere. Several scroll-driven fades in
+     the tours lean on this. */
+  .scope *,
+  .scope *::before,
+  .scope *::after {
+    transition-property: background-color, border-color, color, fill, stroke, opacity;
+    transition-duration: 300ms;
+    transition-timing-function: ease;
+  }
+
+  .scope ::selection {
+    background: rgb(var(--accent-rgb) / 0.25);
+    color: var(--text-primary);
+  }
+
+  .scope ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scope ::-webkit-scrollbar-track {
+    background: var(--bg-deep);
+  }
+
+  .scope ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+  }
+
+  .scope ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-strong);
+  }
+
+  /* ---- Rules of the new site that must not reach into the tour. ---- */
+
+  /* A few old rows carry data-tone="warn" or "good" for their own purposes;
+     the new site paints every [data-tone] as a section surface. */
+  .scope [data-tone] {
+    background: none;
+    color: inherit;
+  }
+
+  /* The old pages had no focus rule of their own: controls without one in
+     their module showed the browser's ring. They still do. */
+  .scope :focus-visible {
+    outline: revert;
+    outline-offset: revert;
+    border-radius: revert;
+  }
+}
+
+/* ---- Outside the layer: the box itself, which is this site's own. ---- */
+
+/* The tour takes the keyboard when it starts; a box is not a control. */
+.scope:focus,
+.scope:focus-visible {
+  outline: none;
+}
+
+/* An old bottom sheet covers the whole screen. The new header and phone bar
+   sit on higher layers than the sheets were given, so while one is open the
+   tour is lifted over them. */
+.scope:has([role="dialog"][aria-modal="true"]) {
+  position: relative;
+  z-index: 110;
+}
+
+/* Where "Skip intro" lands: the end of the story, one header-height early,
+   so what follows starts below the header and not under it. */
+.end {
+  position: relative;
+  top: calc(-1 * var(--site-header-h));
+  height: 0;
+  pointer-events: none;
+}

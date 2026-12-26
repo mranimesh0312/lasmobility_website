@@ -1,0 +1,83 @@
+.grid {
+  display: grid;
+  gap: var(--s-8);
+  align-items: start;
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.text {
+  font-size: var(--step-lead);
+  line-height: 1.45;
+  max-width: 34rem;
+}
+
+.nextTitle {
+  margin-top: var(--s-5);
+  font-size: 1.125rem;
+  letter-spacing: -0.006em;
+}
+
+/* Three steps on one line of travel: a rule with a stop at each step. */
+.next {
+  display: grid;
+  gap: var(--s-5);
+  max-width: 34rem;
+  padding-left: 1.75rem;
+  border-left: 2px solid rgb(var(--white-rgb) / 0.35);
+}
+
+.next li {
+  position: relative;
+  line-height: 1.5;
+}
+
+.next li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 7px);
+  top: 0.4em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.next strong {
+  display: block;
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.direct {
+  margin-top: var(--s-4);
+  line-height: 1.6;
+}
+
+.direct a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.card {
+  display: grid;
+  gap: var(--s-5);
+  padding: clamp(1.25rem, 0.7rem + 2.6vw, 2.5rem);
+  border-radius: var(--radius-lg);
+}
+
+.card h3 {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 64em) {
+  .grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(22rem, 28rem);
+    gap: var(--s-9);
+  }
+}

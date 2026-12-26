@@ -1,0 +1,265 @@
+/* Two calm drawings in one frame. Nothing here moves or can be operated:
+   dash cam is planned, and the drawing must not look like a working screen. */
+
+.plan {
+  display: grid;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+  overflow: hidden;
+}
+
+.cell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+
+.cell + .cell {
+  border-top: 1px solid var(--line-strong);
+}
+
+.art {
+  position: relative;
+  background: var(--bg);
+}
+
+/* Two classes: the page's own rule for drawings caps their width. */
+.art .svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  display: grid;
+  gap: var(--s-1);
+  align-content: start;
+  padding: var(--s-4);
+  border-top: 1px solid var(--line-strong);
+}
+
+.caption h3 {
+  font-size: 1.1875rem;
+  line-height: 1.25;
+}
+
+.caption p {
+  max-width: 30rem;
+  color: var(--fg-soft);
+}
+
+/* ---------- Words on the drawings ---------- */
+
+.label {
+  position: absolute;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--fg-strong);
+  transform: translate(-50%, -50%);
+}
+
+.label[data-anchor="start"] {
+  transform: translate(0, -50%);
+}
+
+.label[data-anchor="end"] {
+  transform: translate(-100%, -50%);
+}
+
+.soft {
+  font-weight: 400;
+  color: var(--fg-soft);
+}
+
+/* ---------- The cab ---------- */
+
+.frame {
+  fill: var(--fg-low);
+  fill-opacity: 0.5;
+}
+
+.inside {
+  fill: var(--bg-up);
+}
+
+.shell {
+  fill: var(--fg);
+}
+
+.cab {
+  fill: var(--bg-up);
+  stroke: var(--fg);
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+
+.glassGap {
+  fill: none;
+  stroke: var(--bg-up);
+  stroke-width: 10;
+}
+
+.glass {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.fixture {
+  fill: var(--bg-up-2);
+  stroke: var(--fg-low);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+.wheelRim,
+.column {
+  fill: none;
+  stroke: var(--fg-low);
+  stroke-linecap: round;
+}
+
+.wheelRim {
+  stroke-width: 8;
+}
+
+.column {
+  stroke-width: 5;
+}
+
+.figure {
+  fill: none;
+  stroke: var(--fg-low);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.figureHead {
+  fill: var(--fg-low);
+}
+
+.lamp {
+  fill: var(--fg-strong);
+}
+
+.tyre {
+  fill: var(--bg-up-2);
+}
+
+.rim {
+  fill: var(--fg-soft);
+}
+
+/* ---------- The planned parts: dashed ---------- */
+
+.view {
+  fill: var(--accent);
+  fill-opacity: 0.09;
+}
+
+.viewEdge,
+.joint {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+  stroke-dasharray: 6 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.mount {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.camera {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--fg-strong);
+  stroke-width: 2px;
+  stroke-dasharray: 5 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.leader {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.clip {
+  fill: var(--bg-up);
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-dasharray: 7 6;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- The trip ---------- */
+
+.trip {
+  fill: none;
+  stroke: var(--fg-low);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.span {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.end,
+.stop {
+  fill: var(--bg);
+  stroke: var(--fg-soft);
+  stroke-width: 2.5;
+}
+
+.endFill {
+  fill: var(--fg-soft);
+}
+
+.moment {
+  fill: var(--bg);
+  stroke: var(--fg-strong);
+  stroke-width: 2.5;
+}
+
+.momentDot {
+  fill: var(--accent);
+}
+
+/* ---------- Wider screens: side by side ---------- */
+
+@media (min-width: 48em) {
+  .plan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cell + .cell {
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .caption {
+    padding: var(--s-5);
+  }
+
+  .label {
+    font-size: 1rem;
+  }
+}

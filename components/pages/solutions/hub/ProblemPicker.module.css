@@ -1,0 +1,93 @@
+/* Five ruled rows of large type. Each is one link; the whole row is the target. */
+
+.rows {
+  border-top: 1px solid var(--line-strong);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "said go"
+    "name go";
+  align-items: center;
+  gap: var(--s-1) var(--s-4);
+  min-height: 5.75rem;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-strong);
+  text-decoration: none;
+  transition: border-color var(--fast) var(--ease);
+}
+
+.said {
+  grid-area: said;
+  font-size: clamp(1.375rem, 1.06rem + 1.35vw, 2.125rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.14;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.name {
+  grid-area: name;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-3);
+  color: var(--fg-soft);
+  transition: color var(--fast) var(--ease);
+}
+
+.mine {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.go {
+  grid-area: go;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  color: var(--accent);
+  transition: transform var(--fast) var(--ease);
+}
+
+.row:hover,
+.row[aria-current] {
+  border-bottom-color: var(--line-strong);
+}
+
+.row:hover .name {
+  color: var(--fg);
+}
+
+.row:hover .go {
+  transform: translateY(4px);
+}
+
+.row[aria-current] .go {
+  transform: none;
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (min-width: 64em) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 13rem auto;
+    grid-template-areas: "said name go";
+    gap: var(--s-6);
+    min-height: 6rem;
+    padding-block: var(--s-5);
+  }
+
+  .name {
+    flex-direction: column;
+    gap: 0;
+    line-height: 1.35;
+  }
+}

@@ -1,0 +1,535 @@
+/* A live map and its vehicle list in one frame. The town is a flat drawing in
+   the stage's own colours; the only things that move are the five markers. */
+
+.demo {
+  display: grid;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+  overflow: hidden;
+}
+
+/* ---------- The map ---------- */
+
+.map {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* The drawing is 3:2 with the town in its middle, and is centred on the map.
+   On a square phone map it is one and a half times as wide as the map, so the
+   town fills it; on wider maps more of the country around the town shows.
+   Its width is always worked out from the map's width, never its height, so
+   everything on it can be placed in percentages. */
+.world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 3 / 2;
+  transform: translate(-50%, -50%);
+}
+
+/* The roads, river and rail run on past the top and bottom of the drawing, to
+   fill a map that is taller than the drawing. The map clips the rest. */
+.town {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.water {
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 46;
+  opacity: 0.8;
+}
+
+.blocks {
+  fill: var(--fg);
+  opacity: 0.06;
+}
+
+/* Drawn solid and faded as one group, so crossings do not show as lighter patches. */
+.roads {
+  fill: none;
+  stroke: var(--fg);
+  opacity: 0.17;
+}
+
+.main {
+  stroke-width: 30;
+}
+
+.street {
+  stroke-width: 26;
+}
+
+.lane {
+  stroke-width: 20;
+}
+
+.spur {
+  stroke-width: 14;
+}
+
+.centre {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 1.8;
+  stroke-dasharray: 13 13;
+}
+
+.sleepers {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 16;
+  stroke-dasharray: 2.5 9;
+  opacity: 0.2;
+}
+
+.rails {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.6;
+  opacity: 0.3;
+}
+
+/* The places that have a name: outlined, so they read as landmarks. */
+.named {
+  fill: var(--bg-up-2);
+  stroke: var(--fg-soft);
+  stroke-width: 1.5;
+}
+
+.fence {
+  fill: var(--accent);
+  fill-opacity: 0.1;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 9 7;
+  stroke-linejoin: round;
+}
+
+/* Names are set in page pixels, not drawing units, so they stay readable on a
+   phone. The minor ones are left off a phone map. */
+.placeName,
+.roadName,
+.fenceName {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.placeName {
+  font-weight: 600;
+  color: var(--fg);
+  text-shadow:
+    0 0 3px var(--bg),
+    0 0 3px var(--bg),
+    0 0 6px var(--bg);
+}
+
+.roadName {
+  color: var(--fg-soft);
+}
+
+.fenceName {
+  font-weight: 600;
+  color: var(--accent);
+  text-shadow:
+    0 0 3px var(--bg),
+    0 0 3px var(--bg);
+}
+
+/* ---------- Vehicles on the map ---------- */
+
+/* A 44 px target around a small mark. It is moved by transform only. */
+.marker {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin: calc(var(--tap) / -2) 0 0 calc(var(--tap) / -2);
+  border-radius: 50%;
+  cursor: pointer;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.marker[data-on] {
+  z-index: 3;
+}
+
+.marker[data-on]::before {
+  content: "";
+  position: absolute;
+  inset: 0.2rem;
+  border: 2px solid var(--fg-strong);
+  border-radius: 50%;
+}
+
+.marker:hover:not([data-on])::before {
+  content: "";
+  position: absolute;
+  inset: 0.2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.turn {
+  display: grid;
+}
+
+/* Status as a shape and a colour: arrow, ring with a dot, square, broken ring. */
+.glyph {
+  display: block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.halo {
+  fill: var(--bg);
+}
+
+.fill {
+  fill: var(--accent);
+}
+
+.ringShape {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+
+.glyph[data-status="stopped"] .fill {
+  fill: var(--fg-soft);
+}
+
+.glyph[data-status="offline"] .ringShape {
+  stroke: var(--fg-soft);
+}
+
+/* The chosen vehicle's plate, printed beside it. It opens towards the middle
+   of the map, so it never runs off an edge. */
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 0.15rem);
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius);
+  background: var(--fg-strong);
+  color: var(--accent-fg);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tip[data-side="l"] {
+  left: 0.35rem;
+  transform: none;
+}
+
+.tip[data-side="r"] {
+  left: auto;
+  right: 0.35rem;
+  transform: none;
+}
+
+.tip[data-below] {
+  top: calc(100% - 0.15rem);
+  bottom: auto;
+}
+
+.tipSpeed {
+  font-weight: 600;
+}
+
+/* ---------- Under the map: the geofence line and the pause control ---------- */
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  min-height: 3.75rem;
+  padding: var(--s-2) var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+/* Two short lines, whatever they say: the strip keeps its height when a
+   vehicle crosses the geofence, so nothing under it moves. */
+.event {
+  flex: 1 1 9rem;
+  display: grid;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.eventKey {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.still {
+  flex: 1 1 14rem;
+  color: var(--fg-soft);
+}
+
+/* Two classes: these have to win over the shared button's own rules. On a
+   small phone the control is the pause mark alone; its name is still read out. */
+.strip .pause {
+  flex: none;
+  min-width: var(--tap);
+  padding-inline: 0;
+  gap: 0;
+}
+
+.pauseWord {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- The vehicle list ---------- */
+
+.side {
+  min-width: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.sideTitle {
+  padding: var(--s-4) var(--s-4) var(--s-3);
+  font-size: 1.125rem;
+  letter-spacing: -0.006em;
+}
+
+.item {
+  border-top: 1px solid var(--line);
+}
+
+.item[data-on] {
+  background: var(--bg-up-2);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 3.75rem;
+  padding: var(--s-2) var(--s-4);
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--field-bg);
+}
+
+.row:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+  border-radius: var(--radius);
+}
+
+/* In the list the marks sit on a panel, not on the map: no backing disc. */
+.row .halo {
+  fill: none;
+}
+
+.row .ringShape {
+  fill: none;
+}
+
+.who {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.plate {
+  font-weight: 700;
+  color: var(--fg-strong);
+  white-space: nowrap;
+}
+
+.kind {
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+/* Two classes: this has to win over the drawing's own full-width rule. */
+.row .art {
+  display: none;
+  width: 3.25rem;
+}
+
+.now {
+  display: grid;
+  justify-items: end;
+  min-width: 4.75rem;
+  line-height: 1.3;
+}
+
+.state {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.speed {
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+/* The chosen vehicle's readings open under its row. */
+.detail {
+  padding: 0 var(--s-4) var(--s-3);
+}
+
+.detail > div {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: var(--s-3);
+  padding-block: 0.4rem;
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+}
+
+.detail dt {
+  color: var(--fg-soft);
+}
+
+.detail dd {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+/* Where the vehicle is can run to two lines. The room is always kept, so the
+   list does not change height as the vehicle moves. */
+.detail > div:last-child dd {
+  min-height: 2.8em;
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (max-width: 47.99em) {
+  .placeName[data-phone="hide"],
+  .roadName,
+  .fenceName {
+    display: none;
+  }
+}
+
+/* On the small square map the plate alone is printed; the speed is in the list. */
+@media (max-width: 39.99em) {
+  .tipSpeed {
+    display: none;
+  }
+}
+
+/* Here the readings have a wide column: where the vehicle is fits one line. */
+@media (min-width: 36em) and (max-width: 63.99em) {
+  .detail > div:last-child dd {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 30em) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .row .art {
+    display: block;
+  }
+
+  .detail {
+    padding-left: calc(var(--s-4) + 1.5rem + var(--s-3));
+  }
+
+  .strip .pause {
+    padding-inline: 1.1rem;
+    gap: 0.6rem;
+  }
+
+  .pauseWord {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+@media (min-width: 40em) {
+  .map {
+    aspect-ratio: 3 / 2;
+  }
+
+  .still {
+    flex: 0 1 auto;
+  }
+
+  .world {
+    width: 100%;
+  }
+}
+
+/* The map at the left with the geofence line under it; the list down the right. */
+@media (min-width: 64em) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .map {
+    grid-column: 1;
+    grid-row: 1;
+    aspect-ratio: auto;
+    min-height: calc(var(--demo-h, 36rem) - 3.75rem);
+  }
+
+  /* Wide enough to cover the map at its usual height, but never so wide that
+     the ring road runs off the sides, and never narrower than the map. */
+  .world {
+    width: clamp(100%, calc((var(--demo-h, 36rem) - 3.75rem) * 1.5), 145%);
+  }
+
+  .strip {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .side {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .row {
+    min-height: 4.5rem;
+  }
+}

@@ -1,0 +1,206 @@
+/* The assistant: what it can and cannot do beside one short conversation. */
+
+.grid {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.copy {
+  display: grid;
+  align-content: start;
+  gap: var(--s-5);
+  min-width: 0;
+}
+
+.lists {
+  display: grid;
+  gap: var(--s-6);
+  margin-top: var(--s-3);
+}
+
+.lists h3 {
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--fg-strong);
+  font-size: 1.25rem;
+}
+
+.lists li {
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.how {
+  max-width: 44rem;
+  color: var(--fg-soft);
+}
+
+/* ---------- The conversation ---------- */
+
+.panel {
+  display: grid;
+  align-content: start;
+  gap: var(--s-5);
+  min-width: 0;
+  padding: clamp(1rem, 0.6rem + 2vw, 2rem);
+  background: var(--bg-up);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.panelName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.012em;
+  color: var(--fg-strong);
+}
+
+.panelNote {
+  color: var(--fg-soft);
+}
+
+.talk {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.talk li {
+  max-width: 92%;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-lg);
+  line-height: 1.45;
+}
+
+.asked {
+  justify-self: end;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.answer {
+  display: grid;
+  gap: var(--s-2);
+  justify-self: start;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--fg-strong);
+}
+
+.based {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+/* ---------- The draft ticket ---------- */
+
+/* Holds the card's height, so the page does not move when the card is answered. */
+.draftSlot {
+  display: grid;
+  align-content: start;
+  min-height: 22rem;
+}
+
+.draft,
+.result {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+.draft:focus-visible,
+.result:focus-visible {
+  outline-offset: 2px;
+}
+
+.draftTitle {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.draftFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--s-4);
+  margin: 0;
+}
+
+.draftFields div {
+  display: grid;
+  gap: 0.1rem;
+  padding-block: var(--s-2);
+  border-top: 1px solid var(--line);
+}
+
+.draftFields div:first-child,
+.draftFields div:last-child {
+  grid-column: 1 / -1;
+}
+
+.draftFields dt {
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+.draftFields dd {
+  margin: 0;
+  color: var(--fg-strong);
+}
+
+.draftActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-3);
+}
+
+.draftActions button {
+  scroll-margin-block: 6rem;
+}
+
+.result {
+  justify-items: start;
+  border-left: 3px solid var(--accent);
+}
+
+.result strong {
+  display: block;
+  color: var(--fg-strong);
+}
+
+@media (min-width: 40em) {
+  .lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+
+  .draftSlot {
+    min-height: 19rem;
+  }
+}
+
+@media (min-width: 68em) {
+  .grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--s-9);
+    align-items: start;
+  }
+}

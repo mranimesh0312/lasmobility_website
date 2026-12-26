@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { mailHold, mailHoldWarning } from "@/lib/mailGate";
 import { PALETTE } from "@/lib/palette";
 
 const rlMap = new Map<string, { count: number; windowStart: number }>();
@@ -384,6 +385,18 @@ export async function POST(req: NextRequest) {
     resumeType: file.type || "application/octet-stream",
     resumeSize: formatBytes(file.size),
   };
+
+  // Email leaves only from the live site (lib/mailGate.ts). A development
+  // server or a preview deployment accepts the application and sends nothing.
+  const hold = mailHold();
+  if (hold) {
+    console.info(`[apply] ${hold} server: application accepted, nothing sent`);
+    return NextResponse.json({
+      success: true,
+      message: "Thank you for applying. We have received your application and will get back to you shortly.",
+      warning: mailHoldWarning(hold),
+    });
+  }
 
   try {
     const token = await getGraphAccessToken();

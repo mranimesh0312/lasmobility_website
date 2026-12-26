@@ -1,0 +1,345 @@
+/* LAS Mobility design tokens.
+
+   Colour comes from the standard LAS theme and nowhere else. The names and
+   values in part 1 are the old site's (app/(legacy)/_retired/globals.css),
+   which mirror the product app's styles/_themes.scss: graphite surfaces, the
+   muted teal accent, and the same two modes, dark (default) and light, chosen
+   with data-theme on <html> and remembered under the same "las-theme" key.
+
+   Components do not type a colour. They read the role variables in part 2
+   (--bg, --fg, --line, --accent ...), which every surface tone fills in from
+   the theme, so a component works on any surface and in both modes. A
+   translucent step is written the old way: rgb(var(--mist-rgb) / 0.16). */
+
+/* All of it sits in the "site" cascade layer (as does base.css). A component's
+   own styles are outside any layer, so they win over these whatever order the
+   build puts the files in. */
+@layer site {
+/* ---------- 1. The standard theme ---------- */
+
+/* Inks and the graphite surface ladder: the same in both modes. */
+:root {
+  --white: #FFFFFF;
+  --white-rgb: 255 255 255;
+  --black-rgb: 0 0 0;
+  --surface-0: #191C21;
+  --surface-0-rgb: 25 28 33;
+  --surface-1: #1F2329;
+  --surface-1-rgb: 31 35 41;
+  --surface-2: #2B3038;
+  --surface-3: #363C45;
+  --surface-input: #1B1F24;
+  --stage: #15181C;
+  --ink-rgb: var(--surface-1-rgb);
+  --mist: #E9ECF1;
+  --mist-rgb: 233 236 241;
+  --slate-50: #F5F7FA;
+  --slate-200: #DCE1E7;
+  --slate-400: #939BA7;
+  --slate-500: #7A828E;
+  --slate-600: #5B636E;
+  --slate-700: #3C434C;
+
+  /* Type */
+  --font: "Archivo", "Archivo Rupee", "Archivo Fallback", "Segoe UI", Roboto, Arial, sans-serif;
+  --wide: 116; /* heading width, percent of normal */
+  --step-display: clamp(2.5rem, 1.45rem + 4.9vw, 5.75rem);
+  --step-h1: clamp(2.25rem, 1.55rem + 3.2vw, 4.25rem);
+  --step-h2: clamp(1.75rem, 1.35rem + 1.9vw, 3rem);
+  --step-h3: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);
+  --step-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --step-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-small: 0.875rem;
+
+  /* Space: a 4px base, used in these steps only. */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section: clamp(4rem, 2.6rem + 6.2vw, 8.5rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3.4vw, 3.5rem);
+  --wrap: 82rem;
+  --measure: 38rem;
+
+  /* Shape and motion */
+  --radius: 3px;
+  --radius-lg: 6px;
+  --hairline: 1px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 140ms;
+  --med: 240ms;
+  --slow: 480ms;
+
+  /* Chrome sizes, read by sticky offsets and the mobile bar spacer. */
+  --header-h: 4rem;
+  --bar-h: 0px;
+  --tap: 2.75rem; /* 44px */
+  --control-h: 3.25rem; /* 52px */
+}
+
+@media (min-width: 64em) {
+  :root {
+    --header-h: 4.5rem;
+  }
+}
+
+/* Dark: the graphite set, and the default. A deep band (data-tone="ink": the
+   footer, the stages a product screen sits on, the header while it lies over
+   the home picture) takes this set from its own element, so it stays dark on
+   a light page, the way the app's sign-in pages do.
+
+   --brand-primary and --brand-primary-hover hold the old --accent and
+   --accent-hover, under the app's names for them: the new site fills in
+   --accent per surface (part 2), so that name cannot also be the constant. */
+:root,
+[data-theme="dark"],
+[data-tone="ink"] {
+  --brand-primary: #6CABAE;
+  --brand-primary-hover: #81C0C2;
+  --accent-rgb: 108 171 174;
+  --accent-text: #92D2D5;
+  --accent-mid: #4F9497;
+  --accent-strong: #39787C;
+  --on-accent: #031012;
+  --success: #69AE8E;
+  --warning: #C79B68;
+  --warning-light: #D9B98F;
+  --danger: #B97771;
+  --danger-light: #C68A84;
+  --color-danger-light: #DB9592;
+  --bg-base: var(--surface-1);
+  --bg-deep: var(--surface-0);
+  --bg-card: var(--surface-2);
+  --bg-card-hover: var(--surface-3);
+  --text-primary: #E9ECF1;
+  --text-secondary: #BAC1CC;
+  --text-muted: #939BA7;
+  --nav-bg: rgb(var(--surface-0-rgb) / 0.95);
+}
+
+/* Light: the old site's light set. */
+[data-theme="light"] {
+  --brand-primary: #0EA5A8;
+  --brand-primary-hover: #0B8F92;
+  --accent-rgb: 14 165 168;
+  --accent-text: #087F83;
+  --accent-mid: #0B8F92;
+  --accent-strong: #087F83;
+  --on-accent: #071422;
+  --success: #2F8F6B;
+  --warning: #B07A3A;
+  --warning-light: #C08C4E;
+  --danger: #B4554E;
+  --danger-light: #C2665F;
+  --color-danger-light: #F87171;
+  --bg-base: #F0F6FF;
+  --bg-deep: #E4EEF8;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F7FBFF;
+  --text-primary: #0B1628;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --nav-bg: rgb(var(--white-rgb) / 0.92);
+}
+
+/* ---------- 2. Surface tones ----------
+   Set data-tone on a section; everything inside follows. A tone is a step of
+   the theme's surface ladder, so the page keeps its rhythm in both modes:
+
+              dark                   light
+   night      page      #1F2329      page      #F0F6FF
+   mist       card      #2B3038      deep      #E4EEF8
+   white      raised    #363C45      card      #FFFFFF
+   ink        deep      #191C21      the same: a dark band in both modes
+   teal       the strong accent, with white type, in both modes
+
+   Each text and line value below is the theme step that keeps 4.5:1 (text)
+   or 3:1 (lines) on that surface and on the panels raised from it.
+
+   The second selector of each dark rule covers a tone nested inside a dark
+   part of a light page (a deep band, or a product screen pinned to dark with
+   data-theme="dark"); it outranks the light rules further down. A part pinned
+   to dark is itself a page surface, so it takes the first rule too: without
+   that its headings would keep the light page's ink. */
+
+:root,
+[data-theme="dark"],
+[data-tone="night"],
+[data-theme] :is([data-tone="ink"], [data-theme="dark"]) [data-tone="night"] {
+  --bg: var(--bg-base);
+  --bg-up: var(--bg-card);
+  --bg-up-2: var(--bg-card-hover);
+  --fg: var(--text-primary);
+  --fg-strong: var(--white);
+  --fg-soft: var(--text-secondary);
+  --fg-low: var(--text-muted);
+  --line: rgb(var(--mist-rgb) / 0.16);
+  --line-strong: rgb(var(--mist-rgb) / 0.45);
+  --accent: var(--brand-primary);
+  --accent-fg: var(--on-accent);
+  --focus: var(--white);
+  --warn: var(--warning);
+  --crit: var(--danger-light);
+  --field-bg: var(--surface-input);
+  color-scheme: dark;
+}
+
+[data-tone="ink"] {
+  --bg: var(--bg-deep);
+  --bg-up: var(--bg-base);
+  --bg-up-2: var(--bg-card);
+  --fg: var(--text-primary);
+  --fg-strong: var(--white);
+  --fg-soft: var(--text-secondary);
+  --fg-low: var(--text-muted);
+  --line: rgb(var(--mist-rgb) / 0.14);
+  --line-strong: rgb(var(--mist-rgb) / 0.45);
+  --accent: var(--brand-primary);
+  --accent-fg: var(--on-accent);
+  --focus: var(--white);
+  --warn: var(--warning);
+  --crit: var(--danger-light);
+  --field-bg: var(--surface-input);
+  color-scheme: dark;
+}
+
+/* White type only: the lighter inks fall under 4.5:1 on the strong accent. */
+[data-tone="teal"] {
+  --bg: var(--accent-strong);
+  --bg-up: rgb(var(--black-rgb) / 0.16);
+  --bg-up-2: rgb(var(--black-rgb) / 0.26);
+  --fg: var(--white);
+  --fg-strong: var(--white);
+  --fg-soft: var(--white);
+  --fg-low: var(--white);
+  --line: rgb(var(--white-rgb) / 0.26);
+  --line-strong: rgb(var(--white-rgb) / 0.65);
+  --accent: var(--white);
+  --accent-fg: var(--accent-strong);
+  --focus: var(--white);
+  --warn: var(--white);
+  --crit: var(--white);
+  --field-bg: rgb(var(--white-rgb) / 0.1);
+  color-scheme: dark;
+}
+
+[data-tone="mist"],
+[data-theme] :is([data-tone="ink"], [data-theme="dark"]) [data-tone="mist"] {
+  --bg: var(--bg-card);
+  --bg-up: var(--bg-card-hover);
+  --bg-up-2: var(--slate-700);
+  --fg: var(--text-primary);
+  --fg-strong: var(--white);
+  --fg-soft: var(--text-secondary);
+  --fg-low: var(--text-secondary);
+  --line: rgb(var(--mist-rgb) / 0.16);
+  --line-strong: rgb(var(--mist-rgb) / 0.45);
+  --accent: var(--brand-primary-hover);
+  --accent-fg: var(--on-accent);
+  --focus: var(--white);
+  --warn: var(--warning-light);
+  --crit: var(--color-danger-light);
+  --field-bg: var(--surface-input);
+  color-scheme: dark;
+}
+
+[data-tone="white"],
+[data-theme] :is([data-tone="ink"], [data-theme="dark"]) [data-tone="white"] {
+  --bg: var(--bg-card-hover);
+  --bg-up: var(--bg-card);
+  --bg-up-2: var(--bg-base);
+  --fg: var(--text-primary);
+  --fg-strong: var(--white);
+  --fg-soft: var(--text-secondary);
+  --fg-low: var(--text-secondary);
+  --line: rgb(var(--mist-rgb) / 0.18);
+  --line-strong: rgb(var(--mist-rgb) / 0.5);
+  --accent: var(--brand-primary-hover);
+  --accent-fg: var(--on-accent);
+  --focus: var(--white);
+  --warn: var(--warning-light);
+  --crit: var(--color-danger-light);
+  --field-bg: var(--surface-input);
+  color-scheme: dark;
+}
+
+/* ----- The same tones in light mode ----- */
+
+[data-theme="light"],
+[data-theme="light"] [data-tone="night"] {
+  --bg: var(--bg-base);
+  --bg-up: var(--bg-card);
+  --bg-up-2: var(--bg-card-hover);
+  --fg: var(--text-primary);
+  --fg-strong: var(--text-primary);
+  --fg-soft: var(--text-secondary);
+  --fg-low: var(--slate-600);
+  --line: rgb(var(--ink-rgb) / 0.14);
+  --line-strong: rgb(var(--ink-rgb) / 0.55);
+  --accent: var(--accent-strong);
+  --accent-fg: var(--white);
+  --focus: var(--accent-strong);
+  --warn: var(--warning);
+  --crit: var(--danger);
+  --field-bg: var(--white);
+  color-scheme: light;
+}
+
+[data-theme="light"] [data-tone="mist"] {
+  --bg: var(--bg-deep);
+  --bg-up: var(--bg-card);
+  --bg-up-2: var(--bg-card-hover);
+  --fg: var(--text-primary);
+  --fg-strong: var(--text-primary);
+  --fg-soft: var(--text-secondary);
+  --fg-low: var(--slate-600);
+  --line: rgb(var(--ink-rgb) / 0.16);
+  --line-strong: rgb(var(--ink-rgb) / 0.55);
+  --accent: var(--accent-strong);
+  --accent-fg: var(--white);
+  --focus: var(--accent-strong);
+  --warn: var(--warning);
+  --crit: var(--danger);
+  --field-bg: var(--white);
+  color-scheme: light;
+}
+
+[data-theme="light"] [data-tone="white"] {
+  --bg: var(--bg-card);
+  --bg-up: var(--bg-base);
+  --bg-up-2: var(--bg-deep);
+  --fg: var(--text-primary);
+  --fg-strong: var(--text-primary);
+  --fg-soft: var(--text-secondary);
+  --fg-low: var(--slate-600);
+  --line: rgb(var(--ink-rgb) / 0.14);
+  --line-strong: rgb(var(--ink-rgb) / 0.55);
+  --accent: var(--accent-strong);
+  --accent-fg: var(--white);
+  --focus: var(--accent-strong);
+  --warn: var(--warning);
+  --crit: var(--danger);
+  --field-bg: var(--white);
+  color-scheme: light;
+}
+
+/* On the tinted light surfaces the theme's teal, amber and red sit a little
+   under 4.5:1 as small type (4.1 to 4.4). The same three, taken a step
+   towards black, clear it everywhere: 5.0, 5.6 and 5.8 at the lowest. */
+@supports (color: color-mix(in srgb, red, blue)) {
+  [data-theme="light"],
+  [data-theme="light"] [data-tone="night"],
+  [data-theme="light"] [data-tone="mist"],
+  [data-theme="light"] [data-tone="white"] {
+    --accent: color-mix(in srgb, var(--accent-strong) 88%, rgb(var(--black-rgb)));
+    --warn: color-mix(in srgb, var(--warning) 70%, rgb(var(--black-rgb)));
+    --crit: color-mix(in srgb, var(--danger) 80%, rgb(var(--black-rgb)));
+  }
+}
+}

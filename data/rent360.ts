@@ -70,8 +70,8 @@ export const JOURNEY: JourneyStep[] = [
   {
     label: "Rental agreement",
     title: "Digital rental agreements in minutes.",
-    body: "The agreement is generated from the booking: rental period, base rate, insurance, included mileage, excess distance and return terms, ready to sign.",
-    points: ["Terms pulled from the booking", "Electronic customer signature", "PDF generated and ready to download"],
+    body: "The agreement is generated from the booking: rental period, base rate, insurance, included mileage, excess distance and return terms, ready as a PDF.",
+    points: ["Terms pulled from the booking", "Created at hand-over", "PDF generated and ready to download"],
     screen: "agreement",
     focus: 0,
   },
@@ -94,8 +94,8 @@ export const JOURNEY: JourneyStep[] = [
   {
     label: "Live GPS tracking",
     title: "Stay connected to every vehicle.",
-    body: "Once the car leaves the branch it stays on the map: real-time GPS tracking, trip insights and intelligent security alerts, on the same telematics LAS Mobility fleets run on.",
-    points: ["Live speed and trip distance", "Geofences around your zones", "Overspeed alerts", "Unauthorised movement outside permitted hours"],
+    body: "Once the car leaves the branch it stays on the map: live GPS tracking, trips and alerts, on the same telematics LAS Mobility fleets run on.",
+    points: ["Live speed and trip distance", "Geofences around your zones", "Overspeed alerts", "Ignition and tow alerts"],
     screen: "tracking",
     focus: 0,
   },
@@ -118,8 +118,8 @@ export const JOURNEY: JourneyStep[] = [
   {
     label: "Payment & settlement",
     title: "Collect, settle, close.",
-    body: "Advance and part payments are applied, the balance is collected and the security deposit is tracked until release. Outstanding balances never leave the dashboard.",
-    points: ["Advance and partial payments applied", "Balance due collected", "Security deposit held and released", "Print, download or share"],
+    body: "Advance and part payments are applied, the balance is recorded when the desk takes it, and the security deposit is tracked until release. Outstanding balances never leave the dashboard.",
+    points: ["Advance and partial payments applied", "Balance payments recorded", "Security deposit held and released", "Print, download or share"],
     screen: "invoice",
     focus: 1,
   },

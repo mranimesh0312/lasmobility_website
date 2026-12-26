@@ -1,0 +1,83 @@
+/* The five screens as an index: set like a contents page, two columns of
+   entries between rules, with a sixth entry for what they have in common. */
+
+.title {
+  margin-bottom: var(--s-7);
+}
+
+.index {
+  display: grid;
+  border-top: 2px solid var(--fg-strong);
+}
+
+.index li {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding-block: var(--s-5) var(--s-6);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.index h3 {
+  margin-bottom: var(--s-1);
+}
+
+.shows {
+  color: var(--fg-strong);
+}
+
+.how {
+  color: var(--fg-soft);
+}
+
+/* The headings of the screen's own list, as they read across it. */
+.columns {
+  margin-top: var(--s-1);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--fg);
+}
+
+.columns span {
+  display: block;
+  color: var(--fg-soft);
+}
+
+.common h3 {
+  color: var(--accent);
+}
+
+@media (min-width: 56em) {
+  .index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-8);
+  }
+
+  .index li {
+    padding-block: var(--s-6) var(--s-7);
+  }
+
+  /* The last row of two closes the index: no rule doubled against the section's edge. */
+  .index li:nth-last-child(-n + 2) {
+    border-bottom-color: var(--line);
+  }
+}
+
+@media (min-width: 76em) {
+  .index {
+    column-gap: var(--s-9);
+  }
+
+  .index li {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    column-gap: var(--s-6);
+  }
+
+  .index h3 {
+    grid-row: 1 / span 3;
+  }
+
+  .index li > p {
+    grid-column: 2;
+  }
+}

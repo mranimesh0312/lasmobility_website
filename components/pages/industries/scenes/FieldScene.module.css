@@ -1,0 +1,163 @@
+/* Field service: four halts joined by three trips. A column with a dashed
+   rail on phones; from 48em a row, each trip an arc from one halt to the next. */
+
+.scene {
+  --unit: 0.7px;
+  --mark: 1.25rem;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-5);
+  color: var(--fg-soft);
+}
+
+.hops {
+  display: grid;
+}
+
+.hops li {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  padding: 0 0 var(--s-5) calc(var(--mark) + var(--s-4));
+}
+
+.hops li:last-child {
+  padding-bottom: 0;
+}
+
+/* On phones the trip is the dashed rail down to the next halt. */
+.hops li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--mark) + 0.5rem);
+  bottom: 0.25rem;
+  left: calc(var(--mark) / 2 - 1px);
+  border-left: 2px dashed var(--accent);
+}
+
+.mark {
+  position: absolute;
+  top: 0.15rem;
+  left: 0;
+  z-index: 1;
+  width: var(--mark);
+  height: var(--mark);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+/* Where the pickup is now: a filled mark. The words beside it say so too. */
+.hops li[data-here] .mark {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--bg);
+}
+
+.place {
+  font-size: var(--step-h3);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.2;
+  color: var(--fg-strong);
+}
+
+.halt {
+  color: var(--fg-soft);
+}
+
+.arc {
+  display: none;
+}
+
+.tripText {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* The pickup stands on a short ground line of its own. */
+.hops li[data-here]::after {
+  content: "";
+  width: calc(138 * var(--unit) + var(--s-6));
+  margin-top: calc(-4 * var(--unit) - var(--s-2));
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (min-width: 48em) {
+  .scene {
+    --unit: clamp(0.7px, 0.3px + 0.045vw, 0.95px);
+    --arc-h: clamp(3.75rem, 1.5rem + 5vw, 6.25rem);
+    --label: 2.25rem;
+  }
+
+  .hops {
+    position: relative;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: calc(var(--arc-h) + var(--label));
+  }
+
+  /* One ground line through all four marks. */
+  .hops::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--arc-h) + var(--label) + var(--mark) / 2);
+    right: 0;
+    left: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .hops li {
+    padding: calc(var(--mark) + var(--s-3)) var(--s-5) 0 0;
+  }
+
+  .hops li:not(:last-child)::before,
+  .hops li[data-here]::after {
+    display: none;
+  }
+
+  .mark {
+    top: 0;
+  }
+
+  /* The trip: half an ellipse from this mark's centre to the next one's. */
+  .arc {
+    position: absolute;
+    bottom: calc(100% - var(--mark) / 2);
+    left: calc(var(--mark) / 2);
+    display: block;
+    width: 100%;
+    height: var(--arc-h);
+    border: 2px dashed var(--accent);
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+
+  .tripText {
+    position: absolute;
+    bottom: calc(100% - var(--mark) / 2 + var(--arc-h) + 0.4rem);
+    left: calc(var(--mark) / 2);
+    width: 100%;
+    text-align: center;
+  }
+
+  .tripWord {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The pickup stands on the ground line, just past the last mark. */
+  .hops .pickup {
+    position: absolute;
+    bottom: calc(100% - var(--mark) / 2 - 4 * var(--unit));
+    left: calc(var(--mark) + var(--s-5));
+  }
+}

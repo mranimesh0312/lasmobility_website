@@ -1,0 +1,874 @@
+/* Three driver keys, the cab they are used in and the trip log they feed.
+   Read from the top on a phone; on a wide screen the keys sit beside the cab
+   and the log runs across under both. Every part keeps its size while the
+   demo is used: the words that change have their room reserved. */
+
+.demo {
+  /* A wire or a lamp with nothing on it: between the surface and the text.
+     Browsers that cannot mix colours get the quietest text colour. */
+  --idle: var(--fg-low);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .demo {
+    --idle: color-mix(in srgb, var(--fg-soft) 45%, var(--bg));
+  }
+}
+
+.title {
+  font-size: 1.125rem;
+  letter-spacing: -0.006em;
+}
+
+/* ---------- The drawings ---------- */
+
+/* Flat shapes in the site's own colours, like the vehicle drawings. Lines keep
+   their 2 px whatever size a drawing is shown at. */
+.fob,
+.draw {
+  flex: none;
+  max-width: none;
+  overflow: visible;
+}
+
+.fob *,
+.draw * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* The key: a plastic fob holding the round steel button. */
+.fobBody {
+  fill: var(--fg-soft);
+}
+
+.fobHole {
+  fill: var(--bg);
+}
+
+.fobCan {
+  fill: var(--fg-strong);
+}
+
+.fobRim {
+  fill: none;
+  stroke: var(--bg);
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+}
+
+/* What is fixed in the cab: dark housings, bare metal where a key or a hand goes. */
+.body {
+  fill: var(--bg-up-2);
+  stroke: var(--idle);
+  stroke-width: 1.5;
+}
+
+.screws {
+  fill: none;
+  stroke: var(--fg-low);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ring {
+  fill: var(--bg);
+  stroke: var(--fg-soft);
+  stroke-width: 2;
+  transition: stroke var(--med) var(--ease);
+}
+
+.contact,
+.barrel {
+  fill: var(--fg-soft);
+}
+
+/* The key that has been read sits on the reader. */
+.seated {
+  opacity: 0;
+  transition: opacity var(--med) var(--ease);
+}
+
+.draw[data-live] .seated {
+  opacity: 1;
+}
+
+.draw[data-live] .ring {
+  stroke: var(--accent);
+}
+
+/* One ring spreads from the contact as a key is read, once, and is gone. */
+.ping {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 48px 48px;
+}
+
+.draw[data-live] .ping {
+  animation: read 0.9s var(--ease) both;
+}
+
+@keyframes read {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+/* The ignition's slot points at O, and turns to I. */
+.slot {
+  fill: var(--bg);
+  transform-box: view-box;
+  transform-origin: 48px 50px;
+  transform: rotate(-50deg);
+  transition: transform var(--med) var(--ease);
+}
+
+.draw[data-live] .slot {
+  transform: rotate(50deg);
+}
+
+.markO,
+.markI,
+.tick,
+.print,
+.waves,
+.lead {
+  fill: none;
+  stroke: var(--idle);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke var(--med) var(--ease);
+}
+
+.markO {
+  stroke: var(--fg);
+}
+
+.draw[data-live] .markO {
+  stroke: var(--idle);
+}
+
+.lamp {
+  fill: var(--idle);
+  transition: fill var(--med) var(--ease);
+}
+
+/* Teal is what is live: a key being read, the ignition on, a report going out. */
+.draw[data-live] .lead,
+.draw[data-live] .markI,
+.draw[data-live] .waves {
+  stroke: var(--accent);
+}
+
+.draw[data-live] .lamp {
+  fill: var(--accent);
+}
+
+/* ---------- The keys ---------- */
+
+.rack,
+.cab {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-4);
+}
+
+.rack > .title,
+.cabHead {
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.key,
+.unit {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* A bordered tile is something to press: the three keys and the ignition. */
+.key,
+.turn {
+  border-color: var(--line-strong);
+  background: var(--field-bg);
+  transition:
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+/* Reached by Tab, a control is scrolled clear of the site's sticky header and
+   of the bar fixed to the foot of a phone screen, not left under them. */
+.key,
+.turn,
+.logFoot .again {
+  scroll-margin-block: 5.5rem;
+}
+
+.key {
+  align-content: center;
+  padding: var(--s-2) var(--s-1);
+}
+
+@media (hover: hover) {
+  .key:hover,
+  .turn:hover {
+    border-color: var(--fg);
+    background: var(--bg-up);
+  }
+}
+
+.key:active,
+.turn:active {
+  background: var(--bg-up-2);
+}
+
+.key[aria-pressed="true"],
+.turn[aria-checked="true"] {
+  border-color: var(--accent);
+  background: var(--bg-up);
+}
+
+.fob {
+  width: 2.25rem;
+  height: auto;
+  margin-bottom: var(--s-2);
+  transition: opacity var(--med) var(--ease);
+}
+
+/* Out of the rack: only its shadow is left on the hook. */
+.key[aria-pressed="true"] .fob {
+  opacity: 0.25;
+}
+
+.keyName {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.keyId,
+.keyState {
+  font-size: 0.9375rem;
+}
+
+.keyId {
+  color: var(--fg-soft);
+}
+
+/* ---------- The cab ---------- */
+
+.cab {
+  border-top: 1px solid var(--line);
+}
+
+.cabHead {
+  gap: var(--s-3);
+}
+
+.plateNo {
+  white-space: nowrap;
+}
+
+/* Two classes: this has to win over the drawing's own full-width rule. */
+.cabHead .art {
+  flex: none;
+  width: 3rem;
+}
+
+/* The reader, the ignition and the tracker, under the wiring that joins them.
+   The wiring is drawn here, not in a picture, so it follows the parts when
+   the layout changes: a drop from the run to the middle of each drawing, and
+   the run itself from one drop to the next. No gaps between the columns. */
+.bench {
+  --drop: 1.25rem;
+  --cx: 50%;
+  --wire-key: var(--idle);
+  --wire-turn: var(--idle);
+  --wire-out: var(--idle);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  padding-top: var(--drop);
+}
+
+.bench[data-key] {
+  --wire-key: var(--accent);
+  --wire-out: var(--accent);
+}
+
+.bench[data-on] {
+  --wire-turn: var(--accent);
+  --wire-out: var(--accent);
+}
+
+.unit {
+  position: relative;
+  align-content: start;
+  padding: 0 var(--s-1) var(--s-2);
+}
+
+.unit::before,
+.unit::after {
+  content: "";
+  position: absolute;
+  top: calc(-1px - var(--drop));
+  left: calc(var(--cx) - 1px);
+  background: var(--wire);
+  transition: background-color var(--med) var(--ease);
+}
+
+.unit::before {
+  width: 2px;
+  height: calc(var(--drop) + 1px);
+}
+
+/* The run reaches the next part's drop. The last part has nothing after it. */
+.unit::after {
+  right: calc(-2px - var(--cx));
+  height: 2px;
+  background: var(--run);
+}
+
+.unit:last-child::after {
+  display: none;
+}
+
+.unit:nth-child(1) {
+  --wire: var(--wire-key);
+  --run: var(--wire-key);
+}
+
+.unit:nth-child(2) {
+  --wire: var(--wire-turn);
+  --run: var(--wire-out);
+}
+
+.unit:nth-child(3) {
+  --wire: var(--wire-out);
+}
+
+.draw {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.unitName {
+  margin-top: var(--s-1);
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+/* Two lines, both kept: what the part shows now, and one line more. */
+.unitState {
+  min-height: 2.7em;
+  font-size: 0.9375rem;
+  color: var(--fg-soft);
+}
+
+.unitState > span {
+  display: block;
+}
+
+.unitState > span:first-child {
+  color: var(--fg);
+}
+
+/* "Press" under the ignition's state; the rest of the sentence where it fits. */
+.more {
+  display: none;
+}
+
+/* ---------- What just happened ---------- */
+
+/* One sentence, with room for two lines so nothing under it moves: two lines
+   of text, the padding and the 1 px rule above. */
+.status {
+  min-height: calc(2.9em + 2 * var(--s-3) + 1px);
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--line-strong);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--fg-strong);
+}
+
+/* ---------- The trip log ---------- */
+
+/* Phones: the heading and who the van is assigned to, the rows, then the
+   count and the button that clears it all. */
+.log {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "table"
+    "foot";
+  min-width: 0;
+  border-top: 1px solid var(--line-strong);
+  background: var(--bg-up);
+}
+
+.logHead {
+  grid-area: head;
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-4);
+}
+
+.assigned,
+.tally {
+  line-height: 1.4;
+  color: var(--fg-soft);
+}
+
+.assigned strong {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.logFoot {
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+/* Two classes: this has to win over the shared button's own rules. */
+.logFoot .again {
+  flex: none;
+}
+
+.table {
+  grid-area: table;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  line-height: 1.35;
+}
+
+.table th,
+.table td {
+  padding: 0;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.row,
+.blank {
+  border-bottom: 1px solid var(--line);
+}
+
+.table tbody > :last-child {
+  border-bottom: 0;
+}
+
+/* A new row is washed teal once, as it is written. */
+.row > td {
+  animation: written 1.4s var(--ease);
+}
+
+@keyframes written {
+  from {
+    background-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+}
+
+.no {
+  color: var(--fg-strong);
+}
+
+.table .no,
+.table .who {
+  font-weight: 700;
+}
+
+.who {
+  color: var(--fg-strong);
+}
+
+/* A name the key did not give: the assigned driver, or nobody. */
+.table .who[data-how="assigned"] {
+  font-weight: 400;
+  color: var(--fg);
+}
+
+.table .who[data-how="none"] {
+  font-weight: 400;
+  color: var(--fg-soft);
+}
+
+/* A filled dot for a trip that began with a key read, a ring for one that did not. */
+.by::before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.5rem;
+  border: 2px solid var(--fg-low);
+  border-radius: 50%;
+}
+
+.by[data-key]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.blank {
+  color: var(--fg-soft);
+}
+
+/* Phones: no room for five columns, so each trip is two lines and the column
+   names are kept for screen readers only. */
+@media (max-width: 47.99em) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .row,
+  .blank {
+    height: 4.25rem;
+    padding: 0 var(--s-4);
+  }
+
+  /* The first column is as wide as "No driver", so every row lines up. */
+  .row {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "no when len"
+      "who by by";
+    align-content: center;
+    gap: 0.2rem var(--s-2);
+  }
+
+  /* The count always takes two lines here, so it never changes height. */
+  .tally > span {
+    display: block;
+  }
+
+  .row > td {
+    display: block;
+    min-width: 0;
+  }
+
+  .no {
+    grid-area: no;
+  }
+
+  .when {
+    grid-area: when;
+  }
+
+  .len {
+    grid-area: len;
+    color: var(--fg-soft);
+  }
+
+  .who {
+    grid-area: who;
+  }
+
+  .by {
+    grid-area: by;
+    overflow: hidden;
+    font-size: 0.9375rem;
+    text-overflow: ellipsis;
+  }
+
+  .blank {
+    display: flex;
+    align-items: center;
+  }
+
+  .blank > td {
+    display: block;
+    white-space: normal;
+  }
+}
+
+/* The narrowest screens (a 320 px phone, or a page zoomed to 400%): two lines
+   cannot hold a trip without cutting words short, so each trip takes three:
+   the trip and its times, the driver, then how the driver was known. */
+@media (max-width: 22.49em) {
+  .row,
+  .blank {
+    height: 5.75rem;
+  }
+
+  .row {
+    grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "no when len"
+      "who who who"
+      "by by by";
+    gap: 0.15rem var(--s-2);
+  }
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 30em) {
+  .rack,
+  .cab {
+    padding: var(--s-5);
+  }
+
+  .status,
+  .logHead,
+  .logFoot {
+    padding-inline: var(--s-5);
+  }
+
+  .key {
+    padding-block: var(--s-3);
+  }
+
+  .fob {
+    width: 2.5rem;
+  }
+
+  .draw {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+@media (min-width: 30em) and (max-width: 47.99em) {
+  .row,
+  .blank {
+    padding-inline: var(--s-5);
+  }
+}
+
+/* The keys beside the cab; the log across the full width under both. */
+@media (min-width: 48em) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .rack,
+  .cab {
+    padding: var(--s-4) var(--s-4) var(--s-5);
+  }
+
+  .cab {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .status,
+  .log {
+    grid-column: 1 / -1;
+  }
+
+  .draw {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  /* The sentence fits one line from here up. */
+  .status {
+    min-height: calc(1.45em + 2 * var(--s-3) + 1px);
+  }
+
+  /* The heading and who the van is assigned to share a line. */
+  .logHead {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-6);
+  }
+
+  /* A real table from here up. */
+  .table {
+    table-layout: fixed;
+  }
+
+  .table th,
+  .table td {
+    height: 2.75rem;
+    padding: 0 var(--s-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+  }
+
+  .table th {
+    height: 2.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--fg-soft);
+  }
+
+  .table thead tr {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table th:first-child,
+  .table td:first-child {
+    padding-left: var(--s-5);
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: var(--s-5);
+  }
+
+  .table th:nth-child(1) {
+    width: 4.5rem;
+  }
+
+  .table th:nth-child(2) {
+    width: 9.5rem;
+  }
+
+  .table th:nth-child(3) {
+    width: 6.5rem;
+  }
+
+  .table th:nth-child(4) {
+    width: 7rem;
+  }
+
+  /* The column says "Trip"; the row keeps the number. */
+  .word {
+    display: none;
+  }
+}
+
+@media (min-width: 64em) {
+  .rack,
+  .cab {
+    padding: var(--s-4) var(--s-5) var(--s-5);
+  }
+
+  .keys {
+    gap: var(--s-3);
+  }
+
+  .fob {
+    width: 2.75rem;
+  }
+
+  .draw {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .more {
+    display: inline;
+  }
+
+  /* One line above the rows: the heading, the assigned driver, the count, the button. */
+  .log {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head foot"
+      "table table";
+  }
+
+  .logHead {
+    align-self: center;
+    padding-block: 0;
+  }
+
+  .logFoot {
+    gap: var(--s-5);
+    padding-block: var(--s-2);
+    border-top: 0;
+  }
+
+  .table th:nth-child(1) {
+    width: 6rem;
+  }
+
+  .table th:nth-child(2) {
+    width: 13rem;
+  }
+
+  .table th:nth-child(3) {
+    width: 9rem;
+  }
+
+  .table th:nth-child(4) {
+    width: 12rem;
+  }
+}
+
+/* Room to set each part beside its words: the drawings grow and the cab gets
+   shorter, so the first rows of the log are on a laptop's first screen. */
+@media (min-width: 80em) {
+  .demo {
+    grid-template-columns: 30rem minmax(0, 1fr);
+  }
+
+  .bench {
+    --draw: clamp(5rem, 20vw - 11rem, 7rem);
+    --pad: var(--s-2);
+    --cx: calc(var(--pad) + var(--draw) / 2);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    align-content: center;
+  }
+
+  .unit {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+    justify-items: start;
+    column-gap: var(--s-3);
+    padding: 0 var(--pad) var(--pad);
+    text-align: left;
+  }
+
+  .draw {
+    grid-row: 1 / -1;
+    width: var(--draw);
+    height: var(--draw);
+  }
+
+  .unitName {
+    grid-area: 2 / 2;
+    margin-top: 0;
+  }
+
+  .unitState {
+    grid-area: 3 / 2;
+  }
+}

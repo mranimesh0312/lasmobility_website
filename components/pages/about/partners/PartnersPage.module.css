@@ -1,0 +1,479 @@
+/* Partners.
+   The first screen is the heading and the start of the compatibility table.
+   The table is three ruled lists, one for each make of tracker. On phones
+   they stand one under the other, each row with its own name. On wide
+   screens they stand side by side and share one set of rows (a subgrid), with
+   the row names printed once on the left: one table.
+   Below: what the platform asks of whoever fits a tracker, and what it
+   gives installers, resellers and white-label franchises. */
+
+/* ---------- 1. The heading ---------- */
+
+.top {
+  padding-block: var(--s-5) var(--section);
+}
+
+.head {
+  display: grid;
+  /* One column that may shrink: a photograph frame with a long brief must not widen the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  margin-block: var(--s-5) var(--s-7);
+}
+
+.headCopy,
+.headSide {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-4);
+}
+
+.lead {
+  max-width: 36rem;
+}
+
+@media (min-width: 64em) {
+  .top {
+    padding-top: var(--s-6);
+  }
+
+  /* Without a photograph the heading takes the left half and the lead the
+     right, both resting on one line. */
+  .headCopy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s-8);
+    align-items: end;
+  }
+
+  /* With the photograph: words on the left, picture on the right. */
+  .head:has(.photo) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: end;
+  }
+
+  .head:has(.photo) .headCopy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- The table ---------- */
+
+/* The table's name: a plain line over the heavy rule that opens it. */
+.tableTitle {
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--fg-strong);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.matrix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--s-7);
+  padding-top: var(--s-6);
+}
+
+/* Row names on the left: only where the makes stand side by side. */
+.rowNames {
+  display: none;
+}
+
+.makeHead {
+  display: grid;
+  align-content: end;
+  gap: var(--s-1);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.makeHead h3 {
+  font-size: var(--step-h2);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+}
+
+/* One reading: its name on the left, the answer on the right. */
+.cell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--s-4);
+  align-items: start;
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.cell dt {
+  line-height: 1.45;
+}
+
+.cell dd {
+  display: grid;
+  gap: 0.1rem;
+  line-height: 1.45;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.mark svg {
+  flex: none;
+  color: var(--accent);
+}
+
+/* "No" is said plainly and quietly. Red and amber are for alerts. */
+.cell[data-ok="no"] .mark {
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+.cell[data-ok="no"] .mark svg {
+  color: var(--fg-low);
+}
+
+.note {
+  /* Lines up with the word, clear of the mark. */
+  padding-left: calc(20px + var(--s-2));
+  color: var(--fg-soft);
+}
+
+.tableNote {
+  max-width: var(--measure);
+  margin-top: var(--s-6);
+  line-height: 1.6;
+  color: var(--fg-soft);
+}
+
+/* Markers for the business. Printed only while developing. */
+.needs {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+  line-height: 1.7;
+}
+
+@media (min-width: 64em) {
+  /* One table. Each make is a column; its head and its readings sit on the
+     rows of the table itself, so every row is as tall as its tallest cell. */
+  @supports (grid-template-rows: subgrid) {
+    .matrix {
+      grid-template-columns: minmax(0, 1.15fr) repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto repeat(var(--rows), auto);
+      row-gap: 0;
+      padding-top: 0;
+    }
+
+    /* Each holds one column that may shrink: a long name must not push the
+       rules of its column past the edge of the table. */
+    .rowNames,
+    .make {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reads {
+      display: grid;
+      grid-row: 2 / -1;
+      grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Sized so the longest name fits its column at every width from here up. */
+    .makeHead h3 {
+      font-size: min(var(--step-h2), 0.25rem + 3vw);
+    }
+
+    .makeHead,
+    .rowNames span:first-child {
+      padding: var(--s-6) var(--s-5) var(--s-4) 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .rowNames span:first-child {
+      align-self: stretch;
+      display: grid;
+      align-content: end;
+      color: var(--fg-soft);
+    }
+
+    .rowNames span,
+    .cell {
+      padding: var(--s-4) var(--s-5) var(--s-4) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rowNames span {
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--fg-strong);
+    }
+
+    .cell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* The row is named on the left, so the name in each cell is for a screen reader only. */
+    .cell dt {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .matrix .cell:last-child,
+    .rowNames span:last-child {
+      border-bottom: 2px solid var(--fg-strong);
+    }
+  }
+
+  /* Without subgrid: the three lists side by side, each row keeping its name. */
+  @supports not (grid-template-rows: subgrid) {
+    .matrix {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--s-7);
+    }
+  }
+}
+
+/* ---------- 2. Fitting: steps in a row ---------- */
+
+.fitHead {
+  display: grid;
+  gap: var(--s-4);
+  margin-bottom: var(--s-7);
+}
+
+.fitHead h2 {
+  max-width: 16ch;
+}
+
+.steps {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.step p {
+  max-width: var(--measure);
+  line-height: 1.6;
+}
+
+@media (min-width: 40em) and (max-width: 63.99em) {
+  .step {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    column-gap: var(--s-6);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 64em) {
+  .fitHead {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s-8);
+    align-items: end;
+  }
+
+  /* Two by two, parted by hairlines. */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .step {
+    padding: var(--s-6) var(--s-7) var(--s-6) 0;
+  }
+
+  .step:nth-child(even) {
+    padding-left: var(--s-7);
+    border-left: 1px solid var(--line);
+  }
+
+  .step:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 85em) {
+  /* Left to right in one row, in the order they are done. Only where each
+     of the four columns is wide enough to read. */
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .step,
+  .step:nth-child(even) {
+    padding: var(--s-6) var(--s-6) 0 0;
+    border-bottom: 0;
+  }
+
+  .step + .step,
+  .step:nth-child(even) + .step {
+    padding-left: var(--s-6);
+    border-left: 1px solid var(--line);
+  }
+
+  /* The names share one row and the texts the next, so a name that takes
+     two lines does not push its own text out of line with the others. */
+  @supports (grid-template-rows: subgrid) {
+    .steps {
+      grid-template-rows: auto auto;
+    }
+
+    .step {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+  }
+}
+
+/* ---------- 3. Working with us: a heading on the left, named rows on the right ---------- */
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "copy"
+    "rows"
+    "reach";
+  gap: var(--s-6);
+}
+
+.workCopy {
+  grid-area: copy;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-4);
+}
+
+.workCopy h2 {
+  max-width: 14ch;
+}
+
+.workRows {
+  grid-area: rows;
+}
+
+.rows {
+  border-top: 2px solid var(--fg-strong);
+}
+
+.row {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.row dt {
+  font-size: var(--step-h3);
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: var(--fg-strong);
+}
+
+.row dd {
+  max-width: var(--measure);
+  line-height: 1.6;
+}
+
+/* The way to reach us: the button, and the address under it. */
+.reach {
+  grid-area: reach;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-3);
+}
+
+.reach p {
+  color: var(--fg-soft);
+}
+
+.reach p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--fg-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.3em;
+}
+
+.reach p a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 40em) {
+  .row {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    column-gap: var(--s-6);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 64em) {
+  /* The heading and the way to reach us on the left, the rows on the right. */
+  .work {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "copy rows"
+      "reach rows";
+    gap: var(--s-5) var(--s-8);
+    align-items: start;
+  }
+
+  .row {
+    padding-block: var(--s-6);
+  }
+}
+
+/* ---------- 4. Keep reading ---------- */
+
+.next {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.nextTitle {
+  font-size: var(--step-h3);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+@media (min-width: 64em) {
+  .next {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+
+  .nextTitle {
+    padding-top: var(--s-5);
+  }
+}
