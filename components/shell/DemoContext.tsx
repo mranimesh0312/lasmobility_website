@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import { useJumpLinks } from "@/lib/useJumpLinks";
 
 /** The dialog and its form load the first time someone asks for a demo. */
 const DemoDialog = dynamic(() => import("./DemoDialog"), { ssr: false });
@@ -24,6 +25,9 @@ export default function DemoProvider({ children }: { children: ReactNode }) {
     mounted: false,
   });
   const [chat, setChat] = useState({ open: false, mounted: false });
+
+  // The shell is on every page, so this is where in-page jump links are looked after.
+  useJumpLinks();
 
   const openDemo = useCallback((source = "") => {
     setChat((c) => ({ ...c, open: false }));

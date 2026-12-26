@@ -1,0 +1,329 @@
+/* The organisation on the platform: a frame (the franchise), the company
+   account, a vehicle group per branch, and one role's permissions. Boxes and
+   straight connectors only. On phones the branches hang from a rail down the
+   left; on wide screens they sit side by side under the account. */
+
+.org {
+  min-width: 0;
+}
+
+.cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding-bottom: var(--s-4);
+}
+
+.capNames {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-3);
+}
+
+.capTitle {
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  color: var(--fg-strong);
+}
+
+.capContext {
+  color: var(--fg-soft);
+}
+
+.frame {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+.frameHead {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.kind {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--fg-soft);
+}
+
+.frameName,
+.name {
+  font-weight: 700;
+  font-variation-settings: "wdth" var(--wide);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: var(--fg-strong);
+}
+
+.frameName {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.name {
+  font-size: var(--step-h3);
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.traits li {
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  line-height: 1.35;
+}
+
+.what {
+  margin-top: var(--s-2);
+  line-height: 1.45;
+}
+
+/* ---------- Account and branches ---------- */
+
+.tree {
+  --rail: var(--s-4);
+  --step: var(--s-6);
+  padding: var(--s-5) var(--s-4);
+}
+
+.account {
+  position: relative;
+  padding: var(--s-4);
+  border-radius: var(--radius-lg);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.account .kind,
+.account .name {
+  color: inherit;
+}
+
+.branches {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5) 0 0 var(--step);
+}
+
+.branch {
+  position: relative;
+  padding: var(--s-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-up);
+}
+
+/* The rail from the account, and a tick across to each branch. */
+.branch::before,
+.branch::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--rail) - var(--step) - 1px);
+}
+
+.branch::before {
+  top: 1.75rem;
+  width: calc(var(--step) - var(--rail));
+  border-top: 2px solid var(--line-strong);
+}
+
+.branch::after {
+  top: calc(var(--s-4) * -1 - 1px);
+  bottom: -1px;
+  border-left: 2px solid var(--line-strong);
+}
+
+.branch:first-child::after {
+  top: calc(var(--s-5) * -1 - 1px);
+}
+
+.branch:last-child::after {
+  bottom: auto;
+  height: calc(1.75rem + var(--s-4) + 3px);
+}
+
+/* ---------- One role, and what holds for everyone ---------- */
+
+.lower {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--s-5) var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.matrix {
+  width: 100%;
+  margin-top: var(--s-4);
+  table-layout: fixed;
+}
+
+.matrix th,
+.matrix td {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.3;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.matrix th:first-child {
+  width: 34%;
+  padding-right: var(--s-2);
+  text-align: left;
+}
+
+.matrix thead th {
+  border-bottom-color: var(--line-strong);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+.matrix tbody th {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+/* A tick has to be told from a dash at a glance, so it is drawn heavier here. */
+.matrix td svg {
+  margin-inline: auto;
+  color: var(--accent);
+  stroke-width: 2.6;
+}
+
+.no {
+  display: block;
+  width: 0.625rem;
+  height: 2px;
+  margin-inline: auto;
+  background: var(--fg-low);
+}
+
+.special {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+  color: var(--fg-soft);
+}
+
+.special svg {
+  flex: none;
+  margin-top: 0.15em;
+}
+
+.base {
+  align-self: start;
+  border-top: 1px solid var(--line-strong);
+}
+
+.base > div {
+  display: grid;
+  gap: 0.15rem;
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.base dt {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.base dd {
+  color: var(--fg-soft);
+}
+
+@media (min-width: 36em) {
+  .frameHead,
+  .lower {
+    padding-inline: var(--s-5);
+  }
+
+  .tree {
+    padding-inline: var(--s-5);
+  }
+}
+
+@media (min-width: 56em) {
+  /* The name keeps one line; the traits take what is left and wrap. */
+  .frameHead {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--s-6);
+  }
+
+  .traits {
+    justify-content: flex-end;
+  }
+
+  .tree {
+    --gap: var(--s-5);
+    display: grid;
+    justify-items: center;
+    padding-block: var(--s-6);
+  }
+
+  .account {
+    width: min(100%, 34rem);
+  }
+
+  /* The stem from the account down to the bar the branches hang from. */
+  .account::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: calc(50% - 1px);
+    height: var(--step);
+    border-left: 2px solid var(--line-strong);
+  }
+
+  .branches {
+    position: relative;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    width: 100%;
+    margin-top: var(--step);
+    padding: var(--step) 0 0;
+  }
+
+  .branches::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: calc((100% - 2 * var(--gap)) / 6 - 1px);
+    left: calc((100% - 2 * var(--gap)) / 6 - 1px);
+    border-top: 2px solid var(--line-strong);
+  }
+
+  .branch::before,
+  .branch:first-child::before {
+    top: calc(var(--step) * -1);
+    left: calc(50% - 1px);
+    width: 0;
+    height: var(--step);
+    border-top: 0;
+    border-left: 2px solid var(--line-strong);
+  }
+
+  .branch::after {
+    display: none;
+  }
+
+  .lower {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--s-8);
+  }
+}

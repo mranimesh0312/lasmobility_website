@@ -205,6 +205,16 @@ table {
   border-radius: var(--radius);
 }
 
+/* A region or heading that takes focus as the target of a jump link is not a
+   control: no ring. The next Tab lands on the first control inside it. */
+main:focus-visible,
+section:focus-visible,
+h1:focus-visible,
+h2:focus-visible,
+h3:focus-visible {
+  outline: none;
+}
+
 /* ---------- Layout primitives ---------- */
 
 .wrap {
