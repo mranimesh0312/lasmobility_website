@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import { useEffect, useRef, useState } from "react";
 import RoadLine from "@/components/art/RoadLine";
 import Vehicle from "@/components/art/Vehicle";
@@ -156,7 +156,7 @@ export default function TruckDay() {
   const step = DAY[active];
 
   return (
-    <section className={`section ${s.day}`} data-tone="ink" aria-labelledby="day-title">
+    <section className="section" data-tone="ink" aria-labelledby="day-title">
       <div className="wrap">
         <div className={`intro ${s.intro}`}>
           <h2 id="day-title">One truck, one day.</h2>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import type { ReactNode } from "react";
 import Crumbs, { type Crumb } from "@/components/ui/Crumbs";
 import Icon from "@/components/ui/Icon";

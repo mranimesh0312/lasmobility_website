@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import Vehicle, { VEHICLE_UNITS } from "@/components/art/Vehicle";
 import Icon from "@/components/ui/Icon";
 import { INDUSTRIES } from "@/data/site";
@@ -11,7 +11,7 @@ import s from "./IndustriesRoad.module.css";
 export default function IndustriesRoad() {
   const longest = Math.max(...INDUSTRIES.map((i) => VEHICLE_UNITS[i.vehicle]));
   return (
-    <section className={`section ${s.industries}`} data-tone="mist" aria-labelledby="industries-title">
+    <section className="section" data-tone="mist" aria-labelledby="industries-title">
       <div className="wrap">
         <div className={`intro ${s.intro}`}>
           <h2 id="industries-title">Whatever you run, it is on this road.</h2>

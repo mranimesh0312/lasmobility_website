@@ -12,6 +12,11 @@
   color: var(--mist);
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* A row reached with the keyboard stops clear of the bar above it and the
+     actions below it, both of which stay on screen while the list scrolls. */
+  --menu-foot: 13rem;
+  scroll-padding-top: calc(var(--header-h) + 0.5rem);
+  scroll-padding-bottom: calc(var(--menu-foot) + env(safe-area-inset-bottom, 0px));
 }
 
 .menu[open] {
@@ -170,6 +175,10 @@
 }
 
 @media (min-width: 40em) {
+  .menu {
+    --menu-foot: 6rem;
+  }
+
   .foot {
     grid-template-columns: auto auto 1fr;
     align-items: center;

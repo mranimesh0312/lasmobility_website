@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import Icon from "@/components/ui/Icon";
 import FilmPlayer from "./FilmPlayer";
 import s from "./Film.module.css";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import { COMPANY_LINKS, FEATURES } from "@/data/site";
 import ArrowText from "../ArrowText";
 import { INDUSTRY_CONTENT } from "../content";

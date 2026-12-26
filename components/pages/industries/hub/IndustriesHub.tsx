@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import { Fragment, type CSSProperties } from "react";
 import Vehicle, { VEHICLE_UNITS } from "@/components/art/Vehicle";
 import Button from "@/components/ui/Button";

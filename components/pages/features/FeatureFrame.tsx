@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import type { ReactNode } from "react";
 import DemoButton from "@/components/shell/DemoButton";
 import DemoCall from "@/components/shell/DemoCall";
@@ -119,7 +119,7 @@ export default function FeatureFrame({ content, demo, planned }: FeatureFramePro
 
       {/* 3. The problem, in the visitor's words. */}
       <Later>
-        <section className={`section ${s.problem}`} data-tone="mist" aria-labelledby="problem-title">
+        <section className="section" data-tone="mist" aria-labelledby="problem-title">
           <div className={`wrap ${s.problemGrid}`} data-signs={signs.length ? "" : undefined}>
             <h2 id="problem-title" className={s.problemTitle}>
               {content.problem.title}
@@ -145,7 +145,7 @@ export default function FeatureFrame({ content, demo, planned }: FeatureFramePro
 
       {/* 4. How it works: the steps in order along one line. A real ordered list, no printed numerals. */}
       <Later>
-        <section className={`section ${s.how}`} data-tone="ink" aria-labelledby="how-title">
+        <section className="section" data-tone="ink" aria-labelledby="how-title">
           <div className="wrap">
             <h2 id="how-title" className={s.howTitle}>
               {content.how.title}
@@ -215,7 +215,7 @@ export default function FeatureFrame({ content, demo, planned }: FeatureFramePro
       {/* 6. Related features: plain links, name, one line, arrow. */}
       {related.length ? (
         <Later>
-          <section className={`section-tight ${s.related}`} data-tone="mist" aria-labelledby="related-title">
+          <section className="section-tight" data-tone="mist" aria-labelledby="related-title">
             <div className={`wrap ${s.relGrid}`}>
               <div className={s.relHead}>
                 <h2 id="related-title">{planned ? planned.today.title : "Related features"}</h2>
@@ -246,7 +246,7 @@ export default function FeatureFrame({ content, demo, planned }: FeatureFramePro
 
       {/* 7. Questions a fleet manager would ask. */}
       <Later>
-        <section className={`section ${s.questions}`} data-tone="white" aria-labelledby="questions-title">
+        <section className="section" data-tone="white" aria-labelledby="questions-title">
           <div className={`wrap ${s.qGrid}`}>
             <div className={s.qHead}>
               <h2 id="questions-title">Questions about {lowerFirst(name)}</h2>

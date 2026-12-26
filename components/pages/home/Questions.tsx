@@ -32,7 +32,7 @@ const ITEMS: FaqItem[] = [
 
 export default function Questions() {
   return (
-    <section className={`section ${s.questions}`} data-tone="white" aria-labelledby="questions-title">
+    <section className="section" data-tone="white" aria-labelledby="questions-title">
       <div className={`wrap ${s.grid}`}>
         <div className={s.copy}>
           <h2 id="questions-title">Questions, answered plainly.</h2>

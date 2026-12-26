@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import DemoCall from "@/components/shell/DemoCall";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";

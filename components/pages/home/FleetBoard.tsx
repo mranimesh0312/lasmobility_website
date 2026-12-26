@@ -40,7 +40,7 @@ export default function FleetBoard() {
   }, []);
 
   return (
-    <section className={`section ${s.board}`} data-tone="night" id="fleet-board" aria-labelledby="board-title">
+    <section className="section" data-tone="night" id="fleet-board" aria-labelledby="board-title">
       <div className="wrap">
         <div className={s.head}>
           <div className="intro">

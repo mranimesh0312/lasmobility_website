@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import Icon from "@/components/ui/Icon";
 import Need from "@/components/ui/Need";
 import PhotoSlot from "@/components/ui/PhotoSlot";

@@ -11,7 +11,7 @@ const FIGURES = [
 
 export default function Numbers() {
   return (
-    <section className={`section-tight ${s.numbers}`} data-tone="mist" aria-labelledby="numbers-title">
+    <section className="section-tight" data-tone="mist" aria-labelledby="numbers-title">
       <div className={`wrap ${s.grid}`}>
         <div className={s.intro}>
           <h2 id="numbers-title">What is in the product today.</h2>

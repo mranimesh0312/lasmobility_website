@@ -33,7 +33,7 @@ export const OPERATION_PAGES: OperationContent[] = [
     ...base("logistics-delivery"),
     title: "One truck run, out and back.",
     lead: "Follow a box truck from the depot to a customer yard and home again, stage by stage, with what the platform had on record by the time it was back.",
-    metaTitle: "Logistics and delivery: one truck run on the platform",
+    metaTitle: "Logistics and delivery: one truck run",
     description:
       "How one truck run is recorded, from the depot to the customer yard and back: ignition, trips, geofence entries, fuel level and alerts at every stage.",
     run: {

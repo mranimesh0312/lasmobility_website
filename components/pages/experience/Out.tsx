@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import type { ReactNode } from "react";
 import DemoButton from "@/components/shell/DemoButton";
 import Button from "@/components/ui/Button";

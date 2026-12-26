@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import Icon from "@/components/ui/Icon";
 import Later from "@/components/ui/Later";
 import Need from "@/components/ui/Need";
@@ -66,7 +66,7 @@ export default function ThankYou() {
       </section>
 
       <Later>
-        <section className={`section-tight ${s.more}`} data-tone="mist" aria-labelledby="more-title">
+        <section className="section-tight" data-tone="mist" aria-labelledby="more-title">
           <div className={`wrap ${s.moreGrid}`}>
             <h2 id="more-title" className={s.moreTitle}>
               While you wait.

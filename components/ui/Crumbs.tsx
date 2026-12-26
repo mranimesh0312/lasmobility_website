@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import { SITE } from "@/data/site";
 import s from "./Crumbs.module.css";
 

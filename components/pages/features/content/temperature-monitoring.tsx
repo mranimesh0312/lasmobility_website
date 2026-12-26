@@ -29,7 +29,7 @@ const content: FeatureContent = {
   title: "Temperature for the whole trip.",
   lead: "Up to four probes in the cargo space report through the tracker. Each gets its own minimum and maximum, and an alert is recorded when a reading leaves them or a probe goes silent.",
   description:
-    "Cargo temperature from up to four probes per vehicle: a minimum and maximum for each, alerts for readings outside them and for probes that send no data. Try the demo.",
+    "Cargo temperature from up to four probes per vehicle: a minimum and maximum each, and alerts when a reading leaves them or a probe goes silent. Try the demo.",
 
   demo: {
     title: "One run, three probes",

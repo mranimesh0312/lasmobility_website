@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Icon from "@/components/ui/Icon";
 import { CHAT_ANSWERS, CHAT_FALLBACK, findAnswer, type ChatAnswer } from "@/data/chatAnswers";

@@ -18,7 +18,7 @@ const LEDGER = [
 
 export default function RentStrip() {
   return (
-    <section className={`section ${s.rent}`} data-tone="white" aria-labelledby="rent-title">
+    <section className="section" data-tone="white" aria-labelledby="rent-title">
       <div className={`wrap ${s.grid}`}>
         <div className={s.copy}>
           <p className="label">Rent360</p>

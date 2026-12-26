@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import RoadLine from "@/components/art/RoadLine";
 import Vehicle from "@/components/art/Vehicle";
 import Logo from "@/components/brand/Logo";

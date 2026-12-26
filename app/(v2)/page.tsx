@@ -22,13 +22,13 @@ export default function HomePage() {
     <>
       <Hero />
       <Numbers />
-      <Later><TruckDay /></Later>
-      <Later><FleetBoard /></Later>
-      <Later><RentStrip /></Later>
-      <Later><IndustriesRoad /></Later>
-      <Later><AiSection /></Later>
-      <Later><Questions /></Later>
-      <Later><DemoCall source="home" /></Later>
+      <Later paintLate><TruckDay /></Later>
+      <Later paintLate><FleetBoard /></Later>
+      <Later paintLate><RentStrip /></Later>
+      <Later paintLate><IndustriesRoad /></Later>
+      <Later paintLate><AiSection /></Later>
+      <Later paintLate><Questions /></Later>
+      <Later paintLate><DemoCall source="home" /></Later>
     </>
   );
 }

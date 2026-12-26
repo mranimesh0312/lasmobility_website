@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import { notFound } from "next/navigation";
 import RoadLine from "@/components/art/RoadLine";
 import Vehicle from "@/components/art/Vehicle";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import Faq, { FaqJsonLd, type FaqItem } from "@/components/ui/Faq";
 import Icon from "@/components/ui/Icon";
 import { featureBySlug } from "@/data/site";

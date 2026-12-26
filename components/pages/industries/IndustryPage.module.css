@@ -143,6 +143,7 @@
 
 .feature {
   display: inline-block;
+  min-height: var(--tap);
   padding-block: 0.75rem;
   font-weight: 700;
   line-height: 1.25;
@@ -291,6 +292,8 @@
    up the difference and the margin gives the space back. */
 .onwardLink {
   --pad: max(0px, calc((var(--tap) - 1.06em) / 2));
+  box-sizing: border-box;
+  min-height: var(--tap);
   padding-block: var(--pad);
   margin-block: calc(-1 * var(--pad));
   font-size: var(--step-h2);

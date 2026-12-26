@@ -27,7 +27,7 @@ const ROWS = [
 
 export default function AiSection() {
   return (
-    <section className={`section ${s.ai}`} data-tone="ink" aria-labelledby="ai-title">
+    <section className="section" data-tone="ink" aria-labelledby="ai-title">
       <div className={`wrap ${s.grid}`}>
         <div className={s.copy}>
           <h2 id="ai-title">

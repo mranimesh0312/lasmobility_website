@@ -68,6 +68,14 @@ export default function V2Layout({ children }: { children: ReactNode }) {
   preload("/fonts/Archivo-v2.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang="en">
+      <head>
+        {/* Sections below the first screen are sent as parts that a few lines of
+            inline script put in place. With scripts switched off, this shows
+            them where they are, so the whole page can still be read. */}
+        <noscript>
+          <style>{`div[hidden][id^="S:"]{display:block!important}`}</style>
+        </noscript>
+      </head>
       <body data-tone="night">
         <a className="skip-link" href="#main">
           Skip to content

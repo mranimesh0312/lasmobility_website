@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/brand/Logo";
 import Icon from "@/components/ui/Icon";

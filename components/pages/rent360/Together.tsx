@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/NavLink";
 import Icon from "@/components/ui/Icon";
 import s from "./Together.module.css";
 
