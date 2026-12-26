@@ -147,14 +147,16 @@ export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps)
           Book a demo
           <Icon name="arrow-right" size={20} />
         </button>
-        <a className={s.footLink} href={COMPANY.phoneHref}>
-          <Icon name="phone" size={20} />
-          Call {COMPANY.phone}
-        </a>
-        <a className={s.footLink} href={SITE.appLoginUrl}>
-          <Icon name="external" size={20} />
-          Log in to the app
-        </a>
+        <div className={s.footLinks}>
+          <a className={s.footLink} href={COMPANY.phoneHref}>
+            <Icon name="phone" size={20} />
+            Call {COMPANY.phone}
+          </a>
+          <a className={s.footLink} href={SITE.appLoginUrl}>
+            <Icon name="external" size={20} />
+            Log in to the app
+          </a>
+        </div>
       </div>
         </>
       ) : null}

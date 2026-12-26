@@ -10,18 +10,15 @@
   border: 0;
   background: var(--bg);
   color: var(--fg);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  /* A row reached with the keyboard stops clear of the bar above it and the
-     actions below it, both of which stay on screen while the list scrolls. */
-  --menu-foot: 13rem;
-  scroll-padding-top: calc(var(--header-h) + 0.5rem);
-  scroll-padding-bottom: calc(var(--menu-foot) + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
 }
 
+/* Three rows: the bar, the list, the actions. Only the list scrolls, so a row
+   reached with the keyboard can never end up under the bar or the actions,
+   however tall those are. */
 .menu[open] {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   animation: open var(--med) var(--ease);
 }
 
@@ -36,9 +33,6 @@
 }
 
 .top {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -74,6 +68,9 @@
 }
 
 .nav {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--s-3);
   padding: var(--s-4) var(--gutter) var(--s-6);
 }
 
@@ -142,13 +139,18 @@
 }
 
 .foot {
-  position: sticky;
-  bottom: 0;
   display: grid;
   gap: var(--s-2);
-  padding: var(--s-4) var(--gutter) calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
+  padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
   background: var(--bg);
   border-top: 1px solid var(--line-strong);
+}
+
+/* Call and Log in share a line where both fit, and stack where they do not. */
+.footLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-5);
 }
 
 .demo {
@@ -175,17 +177,38 @@
 }
 
 @media (min-width: 40em) {
-  .menu {
-    --menu-foot: 6rem;
-  }
-
   .foot {
-    grid-template-columns: auto auto 1fr;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    column-gap: var(--s-6);
+    gap: var(--s-2) var(--s-6);
   }
 
   .demo {
     padding-inline: 1.5rem;
+  }
+}
+
+/* A screen too short to keep the bar and the actions fixed (a phone on its
+   side): the whole menu scrolls as one page instead. */
+@media (max-height: 30rem) {
+  .menu {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-top: calc(var(--header-h) + 0.5rem);
+  }
+
+  .menu[open] {
+    display: block;
+  }
+
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .nav {
+    overflow: visible;
   }
 }
