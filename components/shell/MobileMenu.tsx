@@ -60,8 +60,12 @@ export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps)
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) d.showModal();
-    else if (!open && d.open) d.close();
+    if (open && !d.open) {
+      d.showModal();
+      // The browser would put focus on the first link (the logo) and may ring it. The menu
+      // itself takes focus instead; the first Tab then goes to the logo as before.
+      d.focus({ preventScroll: true });
+    } else if (!open && d.open) d.close();
   }, [open]);
 
   // Leaving the phone layout with the menu open would strand a modal.
@@ -76,7 +80,7 @@ export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps)
   const current = (href: string) => (pathname === href ? ("page" as const) : undefined);
 
   return (
-    <dialog ref={ref} className={s.menu} data-tone="night" aria-label="Menu" onClose={onClose}>
+    <dialog ref={ref} className={s.menu} data-tone="night" aria-label="Menu" tabIndex={-1} onClose={onClose}>
       {open || used ? (
         <>
       <div className={s.top}>
@@ -135,27 +139,31 @@ export default function MobileMenu({ open, onClose, pathname }: MobileMenuProps)
       </nav>
 
       <div className={s.foot}>
-        <ThemeSwitch variant="row" />
-        <button
-          type="button"
-          className={s.demo}
-          onClick={() => {
-            onClose();
-            openDemo("menu");
-          }}
-        >
-          Book a demo
-          <Icon name="arrow-right" size={20} />
-        </button>
-        <div className={s.footLinks}>
-          <a className={s.footLink} href={COMPANY.phoneHref}>
+        <div className={s.footMain}>
+          <button
+            type="button"
+            className={s.demo}
+            onClick={() => {
+              onClose();
+              openDemo("menu");
+            }}
+          >
+            Book a demo
+            <Icon name="arrow-right" size={20} />
+          </button>
+          <a className={s.call} href={COMPANY.phoneHref}>
             <Icon name="phone" size={20} />
-            Call {COMPANY.phone}
+            <span>
+              Call<span className={s.callNumber}> {COMPANY.phone}</span>
+            </span>
           </a>
+        </div>
+        <div className={s.footMore}>
           <a className={s.footLink} href={SITE.appLoginUrl}>
             <Icon name="external" size={20} />
             Log in to the app
           </a>
+          <ThemeSwitch variant="pair" />
         </div>
       </div>
         </>

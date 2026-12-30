@@ -23,7 +23,7 @@ interface ChatPanelProps {
 
 export default function ChatPanel({ open, onClose }: ChatPanelProps) {
   const ref = useRef<HTMLDialogElement>(null);
-  const logRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const nextId = useRef(1);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -42,9 +42,17 @@ export default function ChatPanel({ open, onClose }: ChatPanelProps) {
     }
   }, [open]);
 
+  // After a question, the question itself goes to the top of the box with its
+  // answer under it, so a long answer is read from its start, not its end.
   useEffect(() => {
-    const log = logRef.current;
-    if (log) log.scrollTop = log.scrollHeight;
+    const box = scrollRef.current;
+    if (!box || !turns.length) return;
+    const asked = box.querySelectorAll<HTMLElement>('[data-from="you"]');
+    const last = asked[asked.length - 1];
+    if (!last) return;
+    const top = box.scrollTop + last.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.scrollTo({ top, behavior: still ? "auto" : "smooth" });
   }, [turns]);
 
   function ask(text: string, known?: ChatAnswer) {
@@ -93,52 +101,54 @@ export default function ChatPanel({ open, onClose }: ChatPanelProps) {
         </button>
       </div>
 
-      <div className={s.log} ref={logRef} role="log" aria-live="polite" aria-label="Conversation" tabIndex={0}>
-        {turns.length === 0 ? (
-          <p className={s.empty}>
-            Pick a question or type your own. For anything else, call{" "}
-            <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>.
-          </p>
-        ) : (
-          turns.map((t) => (
-            <div key={t.id} className={s.turn} data-from={t.from}>
-              <span className="visually-hidden">{t.from === "you" ? "You asked: " : "Answer: "}</span>
-              <p>{t.text}</p>
-              {t.answer?.link ? (
-                <Link className={s.more} href={t.answer.link.href} onClick={onClose}>
-                  {t.answer.link.label}
-                  <Icon name="arrow-right" size={16} />
-                </Link>
-              ) : null}
-              {t.answer?.offerDemo || t.fallback ? (
-                <button
-                  type="button"
-                  className={s.more}
-                  onClick={() => {
-                    onClose();
-                    openDemo("questions box");
-                  }}
-                >
-                  Leave your number
-                  <Icon name="arrow-right" size={16} />
-                </button>
-              ) : null}
-            </div>
-          ))
-        )}
-      </div>
+      <div className={s.scroll} ref={scrollRef} role="group" aria-label="Conversation and common questions" tabIndex={0}>
+        <div className={s.log} role="log" aria-live="polite" aria-label="Conversation">
+          {turns.length === 0 ? (
+            <p className={s.empty}>
+              Pick a question or type your own. For anything else, call{" "}
+              <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>.
+            </p>
+          ) : (
+            turns.map((t) => (
+              <div key={t.id} className={s.turn} data-from={t.from}>
+                <span className="visually-hidden">{t.from === "you" ? "You asked: " : "Answer: "}</span>
+                <p>{t.text}</p>
+                {t.answer?.link ? (
+                  <Link className={s.more} href={t.answer.link.href} onClick={onClose}>
+                    {t.answer.link.label}
+                    <Icon name="arrow-right" size={16} />
+                  </Link>
+                ) : null}
+                {t.answer?.offerDemo || t.fallback ? (
+                  <button
+                    type="button"
+                    className={s.more}
+                    onClick={() => {
+                      onClose();
+                      openDemo("questions box");
+                    }}
+                  >
+                    Leave your number
+                    <Icon name="arrow-right" size={16} />
+                  </button>
+                ) : null}
+              </div>
+            ))
+          )}
+        </div>
 
-      {suggestions.length ? (
-        <ul className={s.suggest} aria-label="Common questions" data-compact={turns.length ? "" : undefined}>
-          {suggestions.map((a) => (
-            <li key={a.id}>
-              <button type="button" onClick={() => ask(a.question, a)}>
-                {a.question}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+        {suggestions.length ? (
+          <ul className={s.suggest} aria-label="Common questions">
+            {suggestions.map((a) => (
+              <li key={a.id}>
+                <button type="button" onClick={() => ask(a.question, a)}>
+                  {a.question}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
 
       <form className={s.ask} onSubmit={onSubmit}>
         <label className="visually-hidden" htmlFor="chat-input">

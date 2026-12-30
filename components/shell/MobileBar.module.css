@@ -82,6 +82,11 @@
   box-shadow: 0 0 0 5px var(--surface-0);
 }
 
+/* The questions box stands in this corner while it is open. */
+:global(body:has(dialog[aria-labelledby="chat-title"][open])) .corner {
+  visibility: hidden;
+}
+
 @media (max-width: 47.99em) {
   .bar {
     display: flex;

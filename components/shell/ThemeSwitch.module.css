@@ -38,39 +38,29 @@
   display: block;
 }
 
-/* ---------- Two named choices, in the phone menu ---------- */
+/* ---------- Both modes side by side, in the phone menu ---------- */
 
-.row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-  min-height: var(--control-h);
-}
-
-.rowLabel {
-  font-weight: 500;
-  color: var(--fg-soft);
-}
-
-.options {
+.pair {
   display: inline-flex;
-  padding: 3px;
+  flex: none;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
 }
 
 .option {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  min-width: 5.75rem;
-  min-height: var(--tap);
-  padding-inline: 0.9rem;
-  border-radius: 2px;
-  font-weight: 600;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
   color: var(--fg-soft);
+}
+
+.option:first-child {
+  border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px);
+}
+
+.option:last-child {
+  border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0;
 }
 
 /* The chosen one is marked from the page's mode, so it is right at first paint. */

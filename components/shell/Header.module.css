@@ -177,7 +177,6 @@
    light, with the theme's line round it and a shadow under it. */
 
 .pop {
-  --pop-shadow: 0 2px 6px rgb(var(--black-rgb) / 0.3), 0 28px 56px -20px rgb(var(--black-rgb) / 0.75);
   position: absolute;
   top: calc(100% + var(--s-2));
   left: 0;
@@ -195,10 +194,6 @@
     width var(--med) var(--ease),
     height var(--med) var(--ease);
   animation: popIn var(--med) var(--ease);
-}
-
-:global([data-theme="light"]) .pop {
-  --pop-shadow: 0 2px 6px rgb(var(--ink-rgb) / 0.08), 0 28px 56px -20px rgb(var(--ink-rgb) / 0.32);
 }
 
 .pop[hidden],

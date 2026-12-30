@@ -9,11 +9,16 @@
   color: var(--fg);
   overflow: auto;
   overscroll-behavior: contain;
-  box-shadow: 0 40px 80px -30px rgb(var(--black-rgb) / 0.7);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--pop-shadow);
 }
 
+/* The second line is for browsers that hand the page's variables to the
+   backdrop; the first is what the others use. */
 .dialog::backdrop {
   background: rgb(0 0 0 / 0.62);
+  background: var(--scrim, rgb(0 0 0 / 0.62));
 }
 
 .dialog[open] {

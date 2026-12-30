@@ -56,8 +56,8 @@ export function useTheme(): Theme {
 }
 
 interface ThemeSwitchProps {
-  /** icon: one button for the header. row: two named choices for the phone menu. */
-  variant?: "icon" | "row";
+  /** icon: one button for the header. pair: both modes side by side, for the phone menu. */
+  variant?: "icon" | "pair";
   className?: string;
 }
 
@@ -90,21 +90,32 @@ export default function ThemeSwitch({ variant = "icon", className }: ThemeSwitch
     };
   }, [variant]);
 
-  if (variant === "row") {
+  if (variant === "pair") {
     return (
-      <div className={className ? `${s.row} ${className}` : s.row} role="group" aria-label="Colour mode">
-        <span className={s.rowLabel}>Colour mode</span>
-        <span className={s.options}>
-          <button type="button" className={s.option} data-mode="dark" aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}>
-            <Icon name="moon" size={20} />
-            Dark
-          </button>
-          <button type="button" className={s.option} data-mode="light" aria-pressed={theme === "light"} onClick={() => setTheme("light")}>
-            <Icon name="sun" size={20} />
-            Light
-          </button>
-        </span>
-      </div>
+      <span className={className ? `${s.pair} ${className}` : s.pair} role="group" aria-label="Colour mode">
+        <button
+          type="button"
+          className={s.option}
+          data-mode="dark"
+          aria-pressed={theme === "dark"}
+          title="Dark mode"
+          onClick={() => setTheme("dark")}
+        >
+          <Icon name="moon" size={20} />
+          <span className="visually-hidden">Dark mode</span>
+        </button>
+        <button
+          type="button"
+          className={s.option}
+          data-mode="light"
+          aria-pressed={theme === "light"}
+          title="Light mode"
+          onClick={() => setTheme("light")}
+        >
+          <Icon name="sun" size={20} />
+          <span className="visually-hidden">Light mode</span>
+        </button>
+      </span>
     );
   }
 

@@ -438,8 +438,7 @@ dialog {
     color: var(--fg);
     box-shadow:
       0 0 0 1px var(--line-strong),
-      0 2px 6px rgb(var(--black-rgb) / 0.2),
-      0 24px 48px -16px rgb(var(--black-rgb) / 0.5);
+      var(--pop-shadow);
     opacity: 0;
     transition:
       opacity var(--fast) var(--ease),

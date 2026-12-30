@@ -121,6 +121,10 @@
   --text-secondary: #BAC1CC;
   --text-muted: #939BA7;
   --nav-bg: rgb(var(--surface-0-rgb) / 0.95);
+  /* What lifts a popup off the page (menu card, dialog, questions box,
+     dropdown list), and what dims the page behind a dialog. */
+  --pop-shadow: 0 2px 6px rgb(var(--black-rgb) / 0.3), 0 28px 56px -20px rgb(var(--black-rgb) / 0.75);
+  --scrim: rgb(var(--black-rgb) / 0.62);
 }
 
 /* Light: the old site's light set. */
@@ -146,6 +150,8 @@
   --text-secondary: #475569;
   --text-muted: #94A3B8;
   --nav-bg: rgb(var(--white-rgb) / 0.92);
+  --pop-shadow: 0 2px 6px rgb(var(--ink-rgb) / 0.08), 0 28px 56px -20px rgb(var(--ink-rgb) / 0.32);
+  --scrim: rgb(var(--ink-rgb) / 0.5);
 }
 
 /* ---------- 2. Surface tones ----------

@@ -13,6 +13,12 @@
   overflow: hidden;
 }
 
+/* The menu takes focus when it opens; it fills the screen, so a ring round it says nothing. */
+.menu:focus,
+.menu:focus-visible {
+  outline: none;
+}
+
 /* Three rows: the bar, the list, the actions. Only the list scrolls, so a row
    reached with the keyboard can never end up under the bar or the actions,
    however tall those are. */
@@ -138,6 +144,8 @@
   color: var(--accent) !important;
 }
 
+/* Two slim rows, so the list above keeps most of the screen: the two actions,
+   then the way into the app and the colour mode. */
 .foot {
   display: grid;
   gap: var(--s-2);
@@ -146,24 +154,52 @@
   border-top: 1px solid var(--line-strong);
 }
 
-/* Call and Log in share a line where both fit, and stack where they do not. */
-.footLinks {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--s-5);
+.footMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-2);
 }
 
-.demo {
+.demo,
+.call {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-height: var(--control-h);
+  gap: 0.55rem;
+  min-height: 3rem;
   border-radius: var(--radius);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.demo {
   background: var(--brand-primary);
   color: var(--on-accent);
-  font-weight: 600;
-  font-size: 1.0625rem;
+}
+
+.call {
+  padding-inline: 1.1rem;
+  border: 1px solid var(--line-strong);
+  color: var(--fg-strong);
+  text-decoration: none;
+}
+
+/* On a phone the word is enough: a tap dials. The number is still read out,
+   and is written out where there is room for it. */
+.callNumber {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.footMore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
 }
 
 .footLink {
@@ -176,16 +212,35 @@
   text-decoration: none;
 }
 
-@media (min-width: 40em) {
+/* A tablet has the width for one row. */
+@media (min-width: 48em) {
   .foot {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: var(--s-2) var(--s-6);
+    gap: var(--s-5);
+  }
+
+  .footMain {
+    display: flex;
+    gap: var(--s-3);
   }
 
   .demo {
     padding-inline: 1.5rem;
+  }
+
+  .footMore {
+    flex: 1;
+  }
+}
+
+@media (min-width: 56em) {
+  .callNumber {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
 }
 
